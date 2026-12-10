@@ -28,7 +28,8 @@
     + '.pol-ring-bg{fill:none;stroke:rgba(212,160,23,.2);stroke-width:11}'
     + '.pol-ring-fg{fill:none;stroke:#d4a017;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.3,1)}'
     + '.pol-final-pct{font-size:34px;font-weight:900;color:#8a5a00;text-shadow:0 2px 8px rgba(212,160,23,.35)}'
-    + '.pol-final .sg-big{font-size:26px;font-weight:900;color:#0a2f8f}'
+    + '.pol-final .sg-big{font-size:26px;font-weight:900;color:#0a2f8f;background:none!important;'
+    + '-webkit-text-fill-color:#0a2f8f!important;text-shadow:0 1px 0 rgba(255,255,255,.9)}'
     + '.pol-final-msg{font-size:22px;font-weight:900;color:#b45309;animation:polPulse2 1.8s ease-in-out infinite}'
     + '@keyframes polPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}';
   var st = document.createElement('style');
