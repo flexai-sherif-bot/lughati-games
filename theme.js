@@ -7,6 +7,10 @@
   for (var k in t) {
     if (k.charAt(0) === "-") root.setProperty(k, t[k]);
   }
+  if (t["--th-bg0"]) {
+    root.setProperty("--ds-page", t["--th-bg0"]);
+    document.body.style.background = t["--th-bg0"];
+  }
   window.SITE_CONFIG = window.SITE_CONFIG || {};
   if (t.colors) window.SITE_CONFIG.theme = { colors: t.colors, grads: t.grads || [] };
 })();
