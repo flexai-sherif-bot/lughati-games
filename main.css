@@ -6473,3 +6473,16 @@ main.file-card{position:relative;z-index:1}
 @media (max-width:640px){
   .sg-opt{font-size:21px !important;min-height:64px;padding:13px 14px !important}
 }
+
+/* ==== وضوح لوحة الأرقام وزرّي الألعاب ==== */
+.sg-tile{background:#fff6d8!important;color:#151132!important;-webkit-text-fill-color:#151132!important;
+ border:2px solid #b9b2d6!important;font-weight:900!important;text-shadow:none!important;opacity:1!important}
+.sg-tile:hover{background:#ffe9a8!important;border-color:#c99a00!important}
+.sg-tile-right{background:#dcfce7!important;color:#0f6b33!important;-webkit-text-fill-color:#0f6b33!important;
+ border-color:#12813c!important;box-shadow:0 0 0 2px rgba(18,129,60,.35)!important}
+.sg-tile-wrong{background:#fee2e2!important;color:#a51b1b!important;-webkit-text-fill-color:#a51b1b!important;
+ border-color:#c81e1e!important;box-shadow:0 0 0 2px rgba(200,30,30,.35)!important}
+.sg-tabs .sg-tab{background:#0d2f78!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:2px solid #ffd84d!important;font-weight:900!important;text-shadow:none!important}
+.sg-tabs .sg-tab.sg-on{background:#ffd84d!important;color:#1a1305!important;-webkit-text-fill-color:#1a1305!important;border-color:#b98700!important}
+@media(max-width:640px){.sg-tile{font-size:20px!important;min-height:44px}}
