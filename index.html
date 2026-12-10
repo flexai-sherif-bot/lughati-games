@@ -233,7 +233,10 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
       if(ok){ shown++; grids[d.grid.dataset.k]=true; }
     });
     document.querySelectorAll('.grid').forEach(function(g){
-      g.style.display = (!t || grids[g.dataset.k]) ? '' : 'none';
+      var hide = t && !grids[g.dataset.k];
+      g.style.display = hide ? 'none' : '';
+      var p = g.previousElementSibling;
+      while (p && p.classList.contains('unit')) { p.style.display = hide ? 'none' : ''; p = p.previousElementSibling; }
     });
     if(cnt) cnt.textContent = t ? (shown+' درسًا') : '';
     if(nores) nores.style.display = (t && shown===0) ? 'block' : 'none';
