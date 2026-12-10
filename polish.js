@@ -59,6 +59,28 @@
     }
   }
 
+
+  // إعادة حركة دخول السؤال عند تغيّر نصّه
+  var lastQ = '';
+  function qReveal() {
+    var box = document.querySelector('.sg-qbox,.sg-qwrap');
+    if (!box) return;
+    var txt = (box.innerText || '').slice(0, 160);
+    if (txt === lastQ) return;
+    lastQ = txt;
+    box.classList.remove('pol-qin');
+    void box.offsetWidth;
+    box.classList.add('pol-qin');
+    var opts = box.parentElement ? box.parentElement.querySelectorAll('.sg-opt') : [];
+    [].forEach.call(opts, function (o, i) {
+      o.classList.remove('pol-oin');
+      void o.offsetWidth;
+      o.style.animationDelay = (0.05 + i * 0.06).toFixed(2) + 's';
+      o.classList.add('pol-oin');
+    });
+  }
+  var qObs = new MutationObserver(function () { qReveal(); });
+
   var seen = new WeakSet();
   var obs = new MutationObserver(function (muts) {
     muts.forEach(function (m) {
@@ -86,6 +108,8 @@
   function start() {
     if (!document.body) return;
     obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    qObs.observe(document.body, { subtree: true, childList: true, characterData: true });
+    qReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
