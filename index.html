@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب لغتي الجميلة</title>
+<link rel="stylesheet" href="main.css">
+<style>
+ body{font-family:"Tahoma","Segoe UI",sans-serif;background:#f4efec;margin:0;padding:24px;color:#1f2937}
+ h1{font-size:28px;margin:0 0 6px}
+ p.sub{margin:0 0 24px;color:#4b5563}
+ .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+ a.card{display:block;background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:#1f2937;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+ a.card b{display:block;font-size:18px;margin-bottom:6px}
+ a.card span{font-size:13px;color:#6b7280}
+</style>
+</head>
+<body>
+<h1>ألعاب لغتي الجميلة</h1>
+<p class="sub">إعداد أ/ شريف الدمرداش</p>
+<div class="grid" id="grid"></div>
+<script>
+fetch('lessons.json').then(r=>r.json()).then(list=>{
+  document.getElementById('grid').innerHTML=list.map(l=>`<a class="card" href="${l.slug}/"><b>${l.title}</b><span>${l.count} سؤالًا</span></a>`).join('');
+});
+</script>
+</body>
+</html>
