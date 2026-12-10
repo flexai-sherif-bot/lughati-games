@@ -81,6 +81,38 @@
   }
   var qObs = new MutationObserver(function () { qReveal(); });
 
+
+  function celebrate(el) {
+    if (!el || el.dataset.polRight === '1') return;
+    el.dataset.polRight = '1';
+    var b = el.getBoundingClientRect();
+    burst(b.left + b.width / 2, b.top + b.height / 2, ['⭐', '✨', '🌟', '💫'], 9);
+    var host = el.closest('.sg-qbox,.sg-qwrap,.sg-board') || document.body;
+    host.classList.remove('pol-flash');
+    void host.offsetWidth;
+    host.classList.add('pol-flash');
+  }
+  function markWrong(el) {
+    if (!el || el.dataset.polWrong === '1') return;
+    el.dataset.polWrong = '1';
+    puff(el, 'rgba(220,38,38,.5)');
+  }
+  function cheer(el) {
+    if (!el || el.dataset.polWin === '1') return;
+    el.dataset.polWin = '1';
+    confetti(40);
+  }
+  function scan() {
+    var opts = document.querySelectorAll('.sg-opt');
+    for (var i = 0; i < opts.length; i += 1) {
+      var c = opts[i].className || '';
+      if (c.indexOf('sg-right') > -1) celebrate(opts[i]);
+      else if (c.indexOf('sg-wrong') > -1) markWrong(opts[i]);
+    }
+    var wins = document.querySelectorAll('.sg-win');
+    for (var j = 0; j < wins.length; j += 1) cheer(wins[j]);
+  }
+
   var seen = new WeakSet();
   var obs = new MutationObserver(function (muts) {
     muts.forEach(function (m) {
@@ -88,27 +120,16 @@
       if (!el || el.nodeType !== 1) return;
       var cls = (el.className || '').toString();
       if (!cls) return;
-      if (/\bsg-right\b/.test(cls) && !seen.has(el)) {
-        seen.add(el);
-        var b = el.getBoundingClientRect();
-        burst(b.left + b.width / 2, b.top + b.height / 2, ['⭐', '✨', '🌟', '💫'], 9);
-        var host = el.closest('.sg-qbox,.sg-qwrap,.sg-board') || document.body;
-        host.classList.remove('pol-flash');
-        void host.offsetWidth;
-        host.classList.add('pol-flash');
-      } else if (/\bsg-wrong\b/.test(cls) && !seen.has(el)) {
-        seen.add(el);
-        puff(el, 'rgba(220,38,38,.5)');
-      } else if (/\bsg-win\b/.test(cls) && !seen.has(el)) {
-        seen.add(el);
-        confetti(40);
-      }
+      if (/\bsg-right\b/.test(cls)) celebrate(el);
+      else if (/\bsg-wrong\b/.test(cls)) markWrong(el);
+      else if (/\bsg-win\b/.test(cls)) cheer(el);
     });
   });
   function start() {
     if (!document.body) return;
     obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
     qObs.observe(document.body, { subtree: true, childList: true, characterData: true });
+    setInterval(scan, 400);
     qReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
