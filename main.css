@@ -6421,3 +6421,8 @@ body::after{
 }
 main.file-card{position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){body::after{animation:none}}
+
+/* إعادة حركة دخول السؤال والخيارات عند كل سؤال جديد */
+.pol-qin{animation:polQIn .34s cubic-bezier(.2,.7,.3,1) both}
+.pol-oin{animation:polOptIn .3s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion: reduce){.pol-qin,.pol-oin{animation:none !important}}
