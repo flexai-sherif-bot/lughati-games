@@ -3,31 +3,31 @@ window.LESSON_SRC = {
  "title": "ألعاب درس نص الاستماع: ناقل الأمراض",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. نص الاستماع: ناقل الأمراض. العب وتعلّم.",
  "theme": {
-  "--th-bg0": "#02303a",
-  "--th-bg": "#0e7490",
-  "--th-panel": "#0c6478",
-  "--th-ink": "#02303a",
+  "--th-bg0": "#3f0713",
+  "--th-bg": "#a81c3c",
+  "--th-panel": "#931631",
+  "--th-ink": "#3f0713",
   "--th-accent": "#ffd84d",
   "--th-accent2": "#ffb703",
-  "--th-accent3": "#06b6d4",
+  "--th-accent3": "#f43f5e",
   "--th-accent4": "#ffe9a8",
-  "--th-sky": "#22d3ee",
-  "name": "تركوازي وذهبي",
+  "--th-sky": "#fb7185",
+  "name": "قرمزي وذهبي",
   "colors": [
    "#ffd84d",
    "#ffb703",
-   "#06b6d4",
-   "#22d3ee",
-   "#0e7490",
-   "#0c6478",
+   "#f43f5e",
+   "#fb7185",
+   "#a81c3c",
+   "#931631",
    "#ffe9a8",
-   "#02303a"
+   "#3f0713"
   ],
   "grads": [
-   "linear-gradient(135deg,#0e7490,#06b6d4)",
-   "linear-gradient(135deg,#0c6478,#22d3ee)",
-   "linear-gradient(135deg,#ffb703,#06b6d4)",
-   "linear-gradient(135deg,#02303a,#0e7490)"
+   "linear-gradient(135deg,#a81c3c,#f43f5e)",
+   "linear-gradient(135deg,#931631,#fb7185)",
+   "linear-gradient(135deg,#ffb703,#f43f5e)",
+   "linear-gradient(135deg,#3f0713,#a81c3c)"
   ]
  },
  "questions": [
