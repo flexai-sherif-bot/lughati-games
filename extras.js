@@ -170,8 +170,8 @@
     + '.lg-sc{flex:1;text-align:center;border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.07)}'
     + '.lg-sc b{display:block;font-size:20px}.lg-sc span{font-size:11px;opacity:.85}'
     + '.lg-g b{color:#6ee7a8}.lg-r b{color:#fca5a5}.lg-t b{color:#ffd84d}'
-    + '.lg-games{position:fixed;inset-inline-start:10px;bottom:150px;z-index:60;display:flex;flex-direction:column;gap:6px}'
-    + '.lg-gbtn{position:static!important;font-size:12px!important;padding:6px 11px!important}'
+    + '.lg-games{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;position:static!important;inset:auto!important;z-index:auto!important}'
+    + '.lg-gbtn{position:static!important}'
     + '.lg-gsheet{width:min(520px,100%)}'
     + '.lg-ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}'
     + '.lg-ghead h3{margin:0}'
@@ -194,9 +194,19 @@
 
   function games() {
     var box = document.createElement('div'); box.className = 'lg-games';
-    var a = document.createElement('button'); a.type = 'button'; a.className = 'lg-wsbtn lg-gbtn'; a.innerHTML = '🔗 توصيل'; a.onclick = connectGame;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-wsbtn lg-gbtn'; b.innerHTML = '🔀 حرّك الكلمات'; b.onclick = wordsGame;
-    box.appendChild(a); box.appendChild(b); document.body.appendChild(box);
+    var a = document.createElement('button'); a.type = 'button'; a.className = 'sg-tab lg-gbtn'; a.innerHTML = '🔗 توصيل'; a.onclick = connectGame;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sg-tab lg-gbtn'; b.innerHTML = '🔀 حرّك الكلمات'; b.onclick = wordsGame;
+    box.appendChild(a); box.appendChild(b);
+    function place() {
+      var tabs = document.querySelector('.sg-tabs');
+      if (tabs && tabs.parentNode) {
+        if (box.parentNode !== tabs.parentNode || box.previousSibling !== tabs) {
+          tabs.parentNode.insertBefore(box, tabs.nextSibling);
+        }
+      } else if (!box.parentNode) { document.body.appendChild(box); }
+    }
+    place();
+    setInterval(place, 700);
     if (location.hash === '#connect') setTimeout(connectGame, 500);
     else if (location.hash === '#words') setTimeout(wordsGame, 500);
   }
@@ -226,7 +236,7 @@
   function connectGame() {
     var all = pairsData();
     if (all.length < 3) { var m0 = modal('🔗 لعبة التوصيل', 'lg-connect'); m0.body.innerHTML = '<p class="lg-note">لا توجد أزواج كافية في هذا الدرس لهذه اللعبة.</p>'; return; }
-    var pick = shuffle(all).slice(0, Math.min(6, all.length));
+    var pick = shuffle(all).slice(0, Math.min(10, all.length));
     var m = modal('🔗 لعبة التوصيل', 'lg-connect');
     var body = m.body;
     body.innerHTML = '<p class="lg-note">اختر كلمة من اليمين ثم ما يناسبها من اليسار.</p>' +
@@ -283,8 +293,20 @@
   function sentences() {
     var out = [];
     var L = window.LESSON_SRC || {};
+    function clean(t) {
+      return String(t).replace(/[«»"]/g, '').replace(/\s*ص\s*[٠-٩0-9\-–]+\s*\.?/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/\.\.\.|…/g, ' ').trim();
+    }
+    function chunks(t) {
+      var parts = clean(t).split(/[.!؟؛:]+|\s-\s|،\s(?=[^،]{25,})/);
+      var res = [];
+      parts.forEach(function (x) {
+        var w = x.trim().split(/\s+/).filter(Boolean);
+        if (w.length >= 4 && w.length <= 12) res.push(w.join(' '));
+      });
+      return res;
+    }
     (L.questions || []).forEach(function (q) {
-      if (q && q.why) out.push(String(q.why));
+      if (q && q.why) chunks(q.why).forEach(function (c) { out.push(c); });
     });
     pairsData().forEach(function (p) {
       [p.left, p.right].forEach(function (t) {
@@ -300,7 +322,7 @@
   function wordsGame() {
     var all = sentences();
     if (all.length < 3) { var m1 = modal('🔀 حرّك الكلمات', 'lg-words'); m1.body.innerHTML = '<p class="lg-note">لا توجد جمل كافية في هذا الدرس لهذه اللعبة.</p>'; return; }
-    var pick = shuffle(all).slice(0, Math.min(5, all.length));
+    var pick = shuffle(all).slice(0, Math.min(8, all.length));
     var m = modal('🔀 حرّك الكلمات', 'lg-words');
     var body = m.body, idx = 0, cur = [], ans = [], right = 0;
     body.innerHTML = '<p class="lg-note">رتّب الكلمات لتكوين الجملة كما في الدرس.</p>' +
