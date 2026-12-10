@@ -67,6 +67,11 @@ body{
 .unit{font-size:16px;color:#bfe0ff;margin:14px 0 8px;font-weight:700;background:rgba(255,255,255,.07);
   display:inline-block;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:12px 0 6px}
+.search{position:sticky;top:10px;z-index:6;display:flex;gap:10px;align-items:center;justify-content:center;margin:18px auto 6px;max-width:760px;padding:10px 14px;border-radius:18px;background:rgba(6,20,60,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,216,77,.35);box-shadow:0 16px 34px -22px rgba(0,0,0,.9)}
+.search input{flex:1;min-width:0;border:0;outline:0;border-radius:12px;padding:12px 14px;font-family:inherit;font-weight:700;font-size:15px;color:#0a1f55;background:#fff}
+.search input::placeholder{color:#7c86a8}
+.search-count{font-weight:900;font-size:13px;color:#ffd84d;white-space:nowrap}
+.nores{display:none;text-align:center;font-weight:800;margin:26px auto;color:#ffd84d}
 .card{position:relative;display:block;text-decoration:none;color:#fff;border-radius:20px;padding:18px 18px 16px;overflow:hidden;
   background:linear-gradient(155deg,var(--c1) 0%,color-mix(in srgb,var(--c1) 70%,#000) 100%);
   border:2px solid var(--c3);box-shadow:0 10px 24px rgba(0,0,0,.4);
@@ -121,6 +126,8 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
       </div>
     </div>
   </div>
+<div class="search"><input id="lesson-q" type="search" placeholder="ابحث باسم الدرس أو الصف..." aria-label="بحث"><span class="search-count" id="lesson-count"></span></div>
+<div class="nores" id="lesson-nores">مفيش درس بالاسم ده — جرّب كلمة تانية.</div>
 <h2 class="grade">الثالث الابتدائي</h2>
 <h3 class="term">الفصل الدراسي الأول</h3>
 <div class="unit">الوَحْدَةُ الأُولى: التَّعامُلُ مَعَ الآخَرينَ</div>
@@ -206,5 +213,33 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
     <div>ألعاب تعليمية لكل دروس لغتي الجميلة — الصفوف من الأول إلى السادس الابتدائي</div>
   </footer>
 </div>
-</body>
+<script>
+(function(){
+  var q=document.getElementById('lesson-q');
+  var cnt=document.getElementById('lesson-count');
+  var nores=document.getElementById('lesson-nores');
+  if(!q) return;
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var i=0;
+  cards.forEach(function(c){ var g=c.parentElement; if(!g.dataset.k){ g.dataset.k='g'+(i++); } });
+  function norm(t){ return (t||'').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); }
+  var data=cards.map(function(c){ return {el:c, txt:norm(c.textContent), grid:c.parentElement}; });
+  function run(){
+    var t=norm(q.value.trim());
+    var shown=0, grids={};
+    data.forEach(function(d){
+      var ok=!t||d.txt.indexOf(t)>-1;
+      d.el.style.display=ok?'':'none';
+      if(ok){ shown++; grids[d.grid.dataset.k]=true; }
+    });
+    document.querySelectorAll('.grid').forEach(function(g){
+      g.style.display = (!t || grids[g.dataset.k]) ? '' : 'none';
+    });
+    if(cnt) cnt.textContent = t ? (shown+' درسًا') : '';
+    if(nores) nores.style.display = (t && shown===0) ? 'block' : 'none';
+  }
+  q.addEventListener('input',run);
+  q.addEventListener('search',run);
+}());
+</script>\n</body>
 </html>
