@@ -3,40 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ألعاب لغتي الجميلة</title>
-<link rel="stylesheet" href="main.css">
+<title>ألعاب لغتي الجميلة — أ/ شريف الدمرداش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
- body{font-family:"Tahoma","Segoe UI",sans-serif;background:#0a2a66;margin:0;padding:24px;color:#fff}
- h1{font-size:30px;margin:0 0 4px;color:#ffc21a}
- p.sub{margin:0 0 22px;color:#cfe0ff;font-size:15px}
- h2{font-size:22px;margin:26px 0 8px;color:#ffc21a;border-bottom:2px solid rgba(255,194,26,.35);padding-bottom:6px}
- h3{font-size:17px;margin:14px 0 8px;color:#bcd4ff}
- .unit{font-size:15px;color:#ffd766;margin:10px 0 6px;font-weight:bold}
- .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-bottom:10px}
- a.card{display:block;background:linear-gradient(135deg,#123f8f,#1d64c9);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;text-decoration:none;color:#fff}
- a.card b{display:block;font-size:17px;margin-bottom:6px;line-height:1.5}
- a.card span{font-size:13px;color:#ffd766}
- footer{margin-top:30px;color:#9fb8e6;font-size:13px;text-align:center}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Tahoma',sans-serif;
+  color:#fff; min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 0%, #1d4ed8 0%, transparent 45%),
+    radial-gradient(circle at 85% 8%, #7c3aed 0%, transparent 40%),
+    radial-gradient(circle at 50% 100%, #0b6b52 0%, transparent 45%),
+    linear-gradient(160deg,#030f3a 0%,#0a2a8a 55%,#061a4d 100%);
+}
+.shp{position:absolute;right:var(--x);top:var(--y);font-size:var(--s);opacity:.75;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:float var(--d) ease-in-out infinite alternate;pointer-events:none;z-index:0}
+@keyframes float{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(14px) rotate(8deg)}}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 18px 40px}
+.hero{
+  position:relative;text-align:center;border-radius:28px;padding:26px 18px 22px;margin-bottom:26px;
+  background:linear-gradient(160deg,rgba(255,216,77,.16),rgba(255,255,255,.05));
+  border:3px solid #ffd84d; box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 0 60px rgba(255,216,77,.08);
+}
+.hero .hi{font-size:20px;font-weight:700;color:#ffe9a8;letter-spacing:.5px}
+.name{margin:6px 0 2px;font-family:'Aref Ruqaa',serif;font-weight:700;line-height:1.25;
+  font-size:clamp(34px,7vw,62px);color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.name .big{
+  display:inline-block;font-size:clamp(56px,13vw,132px);line-height:1.05;
+  background:linear-gradient(180deg,#fff7cc,#ffd84d 45%,#fb8500);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 6px 14px rgba(251,133,0,.45));padding:0 6px
+}
+.welcome{margin:8px auto 0;max-width:720px;font-size:clamp(15px,2.4vw,19px);line-height:1.9;color:#e8f0ff;font-weight:700}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{background:linear-gradient(135deg,#ffd84d,#ffb703);color:#0a1f55;font-weight:900;
+  border-radius:999px;padding:8px 18px;font-size:15px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.grade{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,4.6vw,38px);color:#ffd84d;margin:34px 0 6px;
+  text-shadow:0 0 18px rgba(255,216,77,.35);border-bottom:3px solid rgba(255,216,77,.35);padding-bottom:8px}
+.term{font-size:19px;color:#ffe9a8;margin:18px 0 6px;font-weight:900}
+.unit{font-size:16px;color:#bfe0ff;margin:14px 0 8px;font-weight:700;background:rgba(255,255,255,.07);
+  display:inline-block;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:12px 0 6px}
+.card{position:relative;display:block;text-decoration:none;color:#fff;border-radius:20px;padding:18px 18px 16px;overflow:hidden;
+  background:linear-gradient(155deg,var(--c1) 0%,color-mix(in srgb,var(--c1) 70%,#000) 100%);
+  border:2px solid var(--c3);box-shadow:0 10px 24px rgba(0,0,0,.4);
+  transition:transform .18s ease, box-shadow .18s ease;min-height:132px}
+.card:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 18px 34px rgba(0,0,0,.5)}
+.card-glow{position:absolute;inset:auto -30% -60% -30%;height:120px;background:radial-gradient(circle,var(--c2),transparent 70%);opacity:.45}
+.card b{position:relative;display:block;font-size:17px;line-height:1.7;margin-bottom:10px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.card-meta{position:relative;display:inline-block;background:var(--c3);color:#0a1f55;font-weight:900;
+  border-radius:999px;padding:3px 12px;font-size:13px}
+.card-go{position:relative;display:block;margin-top:12px;font-size:14px;font-weight:800;color:#fff;opacity:.9}
+footer{margin-top:34px;text-align:center;color:#c9dcff;font-size:14px;line-height:2;position:relative;z-index:2}
+footer .credits{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-weight:700}
+@media (max-width:600px){
+  .wrap{padding:16px 12px 30px}
+  .hero{padding:20px 12px 18px;border-radius:22px}
+  .grid{grid-template-columns:1fr}
+  .card{min-height:auto;padding:16px}
+  .shp{font-size:calc(var(--s) * .7)}
+}
 </style>
 </head>
 <body>
-<h1>ألعاب لغتي الجميلة</h1>
-<p class="sub">'+cfg["teacher"]+' — ألعاب تعليمية لكل درس</p>
-<h2>الثالث الابتدائي</h2>
-<h3>الفصل الدراسي الأول</h3>
+<span class="shp" style="--x:4%;--y:8%;--d:7s;--s:42px">⭐</span><span class="shp" style="--x:92%;--y:12%;--d:9s;--s:38px">✏️</span><span class="shp" style="--x:12%;--y:72%;--d:8s;--s:40px">📚</span><span class="shp" style="--x:86%;--y:68%;--d:10s;--s:42px">💡</span><span class="shp" style="--x:46%;--y:4%;--d:11s;--s:34px">✨</span><span class="shp" style="--x:70%;--y:26%;--d:9s;--s:30px">🎓</span><span class="shp" style="--x:22%;--y:40%;--d:12s;--s:32px">🖍️</span><span class="shp" style="--x:96%;--y:44%;--d:8s;--s:34px">⭐</span><span class="shp" style="--x:2%;--y:52%;--d:10s;--s:30px">💡</span><span class="shp" style="--x:58%;--y:88%;--d:9s;--s:36px">📚</span><span class="shp" style="--x:30%;--y:90%;--d:11s;--s:34px">✏️</span><span class="shp" style="--x:78%;--y:84%;--d:8s;--s:30px">✨</span><span class="shp" style="--x:8%;--y:26%;--d:13s;--s:26px">✨</span><span class="shp" style="--x:64%;--y:62%;--d:12s;--s:26px">⭐</span>
+<div class="wrap">
+  <div class="hero">
+    <div class="hi">أهلًا بكم في موقع الألعاب التعليمية</div>
+    <div class="name">الأستاذ شريف <span class="big">الدمرداش</span></div>
+    <div class="welcome">هنا تتعلّم لغتي الجميلة باللعب والمرح؛ أسئلةٌ ممتعة، وعجلةٌ تختار لك السؤال، ونجومٌ تجمعها مع زملائك.
+    اختر درسك وابدأ رحلتك نحو التفوق.</div>
+    <div class="chips"><span class="chip">8 درسًا</span><span class="chip">1188 سؤالًا</span><span class="chip">لغتي الجميلة ١٤٤٨</span></div>
+  </div>
+<h2 class="grade">الثالث الابتدائي</h2>
+<h3 class="term">الفصل الدراسي الأول</h3>
+<div class="unit">الوَحْدَةُ الأُولى: التَّعامُلُ مَعَ الآخَرينَ</div>
+<div class="grid">
+<a class="card" href="g3-s1-u1-l0/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ: دَليلُ الوَحْدَةِ، وَالنَّشاطاتُ التَّهْيِئِيَّةُ، وَنَصُّ الاِسْتِماعِ، وَالنَّشيدُ</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+<a class="card" href="g3-s1-u1-l1/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: عادِلٌ في الطَّائِرَةِ</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+<a class="card" href="g3-s1-u1-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الثّاني: عامٌ دِراسِيٌّ جَديدٌ</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+</div>
 <div class="unit">الوحدة الرابعة: وسائل الاتصالات</div>
 <div class="grid">
-<a class="card" href="g3-s1-u4-satellites/"><b>ألعاب درس الأقمار الصناعية</b><span>180 سؤالًا</span></a>
+<a class="card" href="g3-s1-u4-satellites/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الأقمار الصناعية</b><span class="card-meta">180 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
 </div>
-<h2>الرابع الابتدائي</h2>
-<h3>الفصل الدراسي الأول</h3>
+<h2 class="grade">الرابع الابتدائي</h2>
+<h3 class="term">الفصل الدراسي الأول</h3>
 <div class="unit">الوحدة الأولى: صحتي وبيئتي</div>
 <div class="grid">
-<a class="card" href="g4-s1-u1-l1/"><b>ألعاب درس مدخل الوحدة: أنشطة تمهيدية</b><span>158 سؤالًا</span></a>
-<a class="card" href="g4-s1-u1-l2/"><b>ألعاب درس مشروع الوحدة: معاهدة الحفاظ على البيئة</b><span>120 سؤالًا</span></a>
-<a class="card" href="g4-s1-u1-l3/"><b>ألعاب درس نص الاستماع: ناقل الأمراض</b><span>130 سؤالًا</span></a>
-<a class="card" href="g4-s1-u1-l4/"><b>ألعاب درس نص الفهم القرائي: التصحر وأثره في البيئة</b><span>150 سؤالًا</span></a>
+<a class="card" href="g4-s1-u1-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس مدخل الوحدة: أنشطة تمهيدية</b><span class="card-meta">158 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+<a class="card" href="g4-s1-u1-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس مشروع الوحدة: معاهدة الحفاظ على البيئة</b><span class="card-meta">120 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+<a class="card" href="g4-s1-u1-l3/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الاستماع: ناقل الأمراض</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
+<a class="card" href="g4-s1-u1-l4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الفهم القرائي: التصحر وأثره في البيئة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
 </div>
-<footer>'+cfg["supervisor"]+' — '+cfg["deputy"]+' — '+cfg["principal"]+'</footer>
+  <footer>
+    <div class="credits">إعداد أ/ شريف الدمرداش — المشرف التربوي أ/ كارم إمبابي — وكيل المدرسة: أ/ عبد الرحمن الحداد — مدير المدرسة: أ/ سعد الشهراني</div>
+    <div>ألعاب تعليمية لكل دروس لغتي الجميلة — الصفوف من الأول إلى السادس الابتدائي</div>
+  </footer>
+</div>
 </body>
 </html>
