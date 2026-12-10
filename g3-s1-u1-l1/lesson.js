@@ -3,31 +3,31 @@ window.LESSON_SRC = {
  "title": "ألعاب درس الدَّرْسُ الأَوَّلُ: عادِلٌ في الطَّائِرَةِ",
  "intro": "لغتي، الثالث الابتدائي، الوَحْدَةُ الأُولى: التَّعامُلُ مَعَ الآخَرينَ. الدَّرْسُ الأَوَّلُ: عادِلٌ في الطَّائِرَةِ. العب وتعلّم.",
  "theme": {
-  "--th-bg0": "#030f3a",
-  "--th-bg": "#0a2a8a",
-  "--th-panel": "#0d2f78",
-  "--th-ink": "#0a1f55",
+  "--th-bg0": "#062338",
+  "--th-bg": "#0369a1",
+  "--th-panel": "#075985",
+  "--th-ink": "#062338",
   "--th-accent": "#ffd84d",
   "--th-accent2": "#ffb703",
-  "--th-accent3": "#fb8500",
+  "--th-accent3": "#0ea5e9",
   "--th-accent4": "#ffe9a8",
   "--th-sky": "#38bdf8",
-  "name": "أزرق وذهبي",
+  "name": "سماوي وذهبي",
   "colors": [
    "#ffd84d",
    "#ffb703",
-   "#fb8500",
+   "#0ea5e9",
    "#38bdf8",
-   "#0a2a8a",
-   "#0d2f78",
+   "#0369a1",
+   "#075985",
    "#ffe9a8",
-   "#030f3a"
+   "#062338"
   ],
   "grads": [
-   "linear-gradient(135deg,#0a2a8a,#fb8500)",
-   "linear-gradient(135deg,#0d2f78,#38bdf8)",
-   "linear-gradient(135deg,#ffb703,#fb8500)",
-   "linear-gradient(135deg,#030f3a,#0a2a8a)"
+   "linear-gradient(135deg,#0369a1,#0ea5e9)",
+   "linear-gradient(135deg,#075985,#38bdf8)",
+   "linear-gradient(135deg,#ffb703,#0ea5e9)",
+   "linear-gradient(135deg,#062338,#0369a1)"
   ]
  },
  "questions": [
