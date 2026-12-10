@@ -6403,3 +6403,21 @@ html body h1.file-title {
 @media (prefers-reduced-motion: reduce){
   .sg-qbox,.sg-qwrap,.sg-opt,.sg-win-card::before{animation:none !important}
 }
+
+/* ===== خلفية متحركة هادية خلف البطاقة ===== */
+@keyframes polDrift{
+  0%{transform:translate3d(-2%,-1%,0) scale(1)}
+  50%{transform:translate3d(2%,1.5%,0) scale(1.05)}
+  100%{transform:translate3d(-1%,2%,0) scale(1.02)}
+}
+body::after{
+  content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(36% 40% at 16% 20%,rgba(212,160,23,.22),transparent 66%),
+    radial-gradient(40% 36% at 84% 78%,rgba(246,211,101,.18),transparent 70%),
+    radial-gradient(46% 46% at 52% 52%,rgba(255,255,255,.10),transparent 72%);
+  animation:polDrift 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+main.file-card{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){body::after{animation:none}}
