@@ -225,7 +225,7 @@
 
   function connectGame() {
     var all = pairsData();
-    if (all.length < 3) { alert('لا توجد أزواج كافية في هذا الدرس لهذه اللعبة.'); return; }
+    if (all.length < 3) { var m0 = modal('🔗 لعبة التوصيل', 'lg-connect'); m0.body.innerHTML = '<p class="lg-note">لا توجد أزواج كافية في هذا الدرس لهذه اللعبة.</p>'; return; }
     var pick = shuffle(all).slice(0, Math.min(6, all.length));
     var m = modal('🔗 لعبة التوصيل', 'lg-connect');
     var body = m.body;
@@ -295,7 +295,7 @@
 
   function wordsGame() {
     var all = sentences();
-    if (all.length < 3) { alert('لا توجد جمل كافية في هذا الدرس لهذه اللعبة.'); return; }
+    if (all.length < 3) { var m1 = modal('🔀 حرّك الكلمات', 'lg-words'); m1.body.innerHTML = '<p class="lg-note">لا توجد جمل كافية في هذا الدرس لهذه اللعبة.</p>'; return; }
     var pick = shuffle(all).slice(0, Math.min(5, all.length));
     var m = modal('🔀 حرّك الكلمات', 'lg-words');
     var body = m.body, idx = 0, cur = [], ans = [], right = 0;
