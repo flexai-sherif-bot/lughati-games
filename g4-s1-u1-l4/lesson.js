@@ -3,31 +3,31 @@ window.LESSON_SRC = {
  "title": "ألعاب درس نص الفهم القرائي: التصحر وأثره في البيئة",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. نص الفهم القرائي: التصحر وأثره في البيئة. العب وتعلّم.",
  "theme": {
-  "--th-bg0": "#3b0a0a",
-  "--th-bg": "#8f1d1d",
-  "--th-panel": "#7a1616",
-  "--th-ink": "#3b0a0a",
-  "--th-accent": "#ffd166",
-  "--th-accent2": "#fbbf24",
-  "--th-accent3": "#f59e0b",
-  "--th-accent4": "#fecaca",
-  "--th-sky": "#fda4af",
-  "name": "أحمر دافئ",
+  "--th-bg0": "#3f0713",
+  "--th-bg": "#a81c3c",
+  "--th-panel": "#931631",
+  "--th-ink": "#3f0713",
+  "--th-accent": "#ffd84d",
+  "--th-accent2": "#ffb703",
+  "--th-accent3": "#f43f5e",
+  "--th-accent4": "#fecdd3",
+  "--th-sky": "#fb7185",
+  "name": "قرمزي وذهبي",
   "colors": [
-   "#ffd166",
-   "#fbbf24",
-   "#f59e0b",
-   "#fda4af",
-   "#8f1d1d",
-   "#7a1616",
-   "#fecaca",
-   "#3b0a0a"
+   "#ffd84d",
+   "#ffb703",
+   "#f43f5e",
+   "#fb7185",
+   "#a81c3c",
+   "#931631",
+   "#fecdd3",
+   "#3f0713"
   ],
   "grads": [
-   "linear-gradient(135deg,#8f1d1d,#f59e0b)",
-   "linear-gradient(135deg,#7a1616,#fda4af)",
-   "linear-gradient(135deg,#fbbf24,#f59e0b)",
-   "linear-gradient(135deg,#3b0a0a,#8f1d1d)"
+   "linear-gradient(135deg,#a81c3c,#f43f5e)",
+   "linear-gradient(135deg,#931631,#fb7185)",
+   "linear-gradient(135deg,#ffb703,#f43f5e)",
+   "linear-gradient(135deg,#3f0713,#a81c3c)"
   ]
  },
  "questions": [
