@@ -2,6 +2,34 @@
 window.LESSON_SRC = {
  "title": "ألعاب درس مدخل الوحدة: أنشطة تمهيدية",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. مدخل الوحدة: أنشطة تمهيدية. العب وتعلّم.",
+ "theme": {
+  "--th-bg0": "#04261c",
+  "--th-bg": "#0b6b52",
+  "--th-panel": "#0a5741",
+  "--th-ink": "#04261c",
+  "--th-accent": "#ffe066",
+  "--th-accent2": "#f9c74f",
+  "--th-accent3": "#2ec4a6",
+  "--th-accent4": "#b7f0d8",
+  "--th-sky": "#6ee7b7",
+  "name": "أخضر وذهبي",
+  "colors": [
+   "#ffe066",
+   "#f9c74f",
+   "#2ec4a6",
+   "#6ee7b7",
+   "#0b6b52",
+   "#0a5741",
+   "#b7f0d8",
+   "#04261c"
+  ],
+  "grads": [
+   "linear-gradient(135deg,#0b6b52,#2ec4a6)",
+   "linear-gradient(135deg,#0a5741,#6ee7b7)",
+   "linear-gradient(135deg,#f9c74f,#2ec4a6)",
+   "linear-gradient(135deg,#04261c,#0b6b52)"
+  ]
+ },
  "questions": [
   {
    "cat": "فهم المقروء",
