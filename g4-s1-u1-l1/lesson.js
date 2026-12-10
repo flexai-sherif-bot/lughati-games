@@ -3,31 +3,31 @@ window.LESSON_SRC = {
  "title": "ألعاب درس مدخل الوحدة: أنشطة تمهيدية",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. مدخل الوحدة: أنشطة تمهيدية. العب وتعلّم.",
  "theme": {
-  "--th-bg0": "#032b1e",
-  "--th-bg": "#05724b",
-  "--th-panel": "#046241",
-  "--th-ink": "#032b1e",
+  "--th-bg0": "#2b0a55",
+  "--th-bg": "#6d28d9",
+  "--th-panel": "#5b21b6",
+  "--th-ink": "#2b0a55",
   "--th-accent": "#ffd84d",
   "--th-accent2": "#ffb703",
-  "--th-accent3": "#10b981",
+  "--th-accent3": "#a855f7",
   "--th-accent4": "#ffe9a8",
-  "--th-sky": "#34d399",
-  "name": "أخضر زمردي وذهبي",
+  "--th-sky": "#c084fc",
+  "name": "بنفسجي وذهبي",
   "colors": [
    "#ffd84d",
    "#ffb703",
-   "#10b981",
-   "#34d399",
-   "#05724b",
-   "#046241",
+   "#a855f7",
+   "#c084fc",
+   "#6d28d9",
+   "#5b21b6",
    "#ffe9a8",
-   "#032b1e"
+   "#2b0a55"
   ],
   "grads": [
-   "linear-gradient(135deg,#05724b,#10b981)",
-   "linear-gradient(135deg,#046241,#34d399)",
-   "linear-gradient(135deg,#ffb703,#10b981)",
-   "linear-gradient(135deg,#032b1e,#05724b)"
+   "linear-gradient(135deg,#6d28d9,#a855f7)",
+   "linear-gradient(135deg,#5b21b6,#c084fc)",
+   "linear-gradient(135deg,#ffb703,#a855f7)",
+   "linear-gradient(135deg,#2b0a55,#6d28d9)"
   ]
  },
  "questions": [
