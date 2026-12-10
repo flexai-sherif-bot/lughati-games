@@ -5444,8 +5444,8 @@ body,
   background:
     linear-gradient(
       135deg,
-      var(--th-accent2,#ffb703),
-      var(--th-accent3,#fb8500));
+      var(--th-accent,#ffd84d),
+      var(--th-accent2,#ffb703));
   color: var(--th-ink,#0a1f55);
   text-shadow: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
