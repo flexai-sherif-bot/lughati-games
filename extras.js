@@ -282,9 +282,13 @@
   /* ---------- 5) حرّك الكلمات ---------- */
   function sentences() {
     var out = [];
+    var L = window.LESSON_SRC || {};
+    (L.questions || []).forEach(function (q) {
+      if (q && q.why) out.push(String(q.why));
+    });
     pairsData().forEach(function (p) {
       [p.left, p.right].forEach(function (t) {
-        var w = String(t).replace(/[«»"]/g, '').split(/\s+/).filter(Boolean);
+        var w = String(t).replace(/[«»"]/g, '').replace(/\s*ص\s*[٠-٩0-9\-–]+\s*\.?/g, ' ').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean);
         if (w.length >= 4 && w.length <= 12) out.push(t);
       });
     });
