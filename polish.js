@@ -23,14 +23,15 @@
     + 'background:conic-gradient(from 0deg,rgba(246,211,101,0),rgba(246,211,101,.75),rgba(212,160,23,0) 40%,rgba(246,211,101,.6),rgba(246,211,101,0));'
     + 'filter:blur(12px);opacity:.6;animation:polSpinSlow 8s linear infinite}'
     + '.pol-final>*{position:relative;z-index:1}'
-    + '.pol-final-ring{position:relative;width:138px;height:138px;display:grid;place-items:center}'
+    + '.pol-final-ring{position:relative;width:124px;height:124px;display:grid;place-items:center;margin-top:2px}'
     + '.pol-final-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}'
     + '.pol-ring-bg{fill:none;stroke:rgba(212,160,23,.2);stroke-width:11}'
     + '.pol-ring-fg{fill:none;stroke:#d4a017;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.3,1)}'
-    + '.pol-final-pct{font-size:34px;font-weight:900;color:#8a5a00;text-shadow:0 2px 8px rgba(212,160,23,.35)}'
+    + '.pol-final-pct{font-size:31px;font-weight:900;color:#8a5a00;text-shadow:0 2px 8px rgba(212,160,23,.35)}'
+    + '.pol-final-cap{font-size:17px;font-weight:800;letter-spacing:.5px;color:#9a6a00;opacity:.95}'
     + '.pol-final .sg-big{font-size:26px;font-weight:900;color:#0a2f8f!important;background:none!important;'
     + '-webkit-text-fill-color:#0a2f8f!important;text-shadow:0 1px 0 rgba(255,255,255,.9)}'
-    + '.pol-final-msg{font-size:22px;font-weight:900;color:#b45309;animation:polPulse2 1.8s ease-in-out infinite}'
+    + '.pol-final-msg{font-size:25px;font-weight:900;color:#b45309;margin-top:2px;animation:polPulse2 1.8s ease-in-out infinite}'
     + '@keyframes polPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}';
   var st = document.createElement('style');
   st.textContent = CSS;
@@ -154,7 +155,11 @@
       + '<circle class="pol-ring-bg" cx="60" cy="60" r="50"></circle>'
       + '<circle class="pol-ring-fg" cx="60" cy="60" r="50"></circle></svg>'
       + '<span class="pol-final-pct">' + arNum(pct) + '\u066A</span>';
-    host.insertBefore(ring, host.firstChild);
+    var cap = document.createElement('div');
+    cap.className = 'pol-final-cap';
+    cap.textContent = 'النتيجة النهائية';
+    host.insertBefore(cap, host.firstChild);
+    host.insertBefore(ring, host.firstChild.nextSibling);
     var fg = ring.querySelector('.pol-ring-fg');
     var C = 2 * Math.PI * 50;
     fg.style.strokeDasharray = C.toFixed(1);
