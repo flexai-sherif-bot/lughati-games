@@ -289,7 +289,7 @@
     pairsData().forEach(function (p) {
       [p.left, p.right].forEach(function (t) {
         var w = String(t).replace(/[«»"]/g, '').replace(/\s*ص\s*[٠-٩0-9\-–]+\s*\.?/g, ' ').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean);
-        if (w.length >= 4 && w.length <= 12) out.push(t);
+        if (w.length >= 4 && w.length <= 12) out.push(w.join(' '));
       });
     });
     var seen = {}, uniq = [];
