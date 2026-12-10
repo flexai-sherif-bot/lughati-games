@@ -12,6 +12,11 @@
     document.body.style.background = t["--th-bg0"];
     document.documentElement.style.background = t["--th-bg0"];
   }
+  if (t["--th-bg0"]) {
+    var st = document.createElement("style");
+    st.textContent = "html,body,#root{background:" + t["--th-bg0"] + " !important;background-image:none !important;}";
+    document.head.appendChild(st);
+  }
   window.SITE_CONFIG = window.SITE_CONFIG || {};
   if (t.colors) window.SITE_CONFIG.theme = { colors: t.colors, grads: t.grads || [] };
 })();
