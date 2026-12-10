@@ -10,7 +10,7 @@ window.LESSON_SRC = {
   "--th-accent": "#ffd84d",
   "--th-accent2": "#ffb703",
   "--th-accent3": "#fb8500",
-  "--th-accent4": "#ffd166",
+  "--th-accent4": "#ffe9a8",
   "--th-sky": "#38bdf8",
   "name": "أزرق وذهبي",
   "colors": [
@@ -20,7 +20,7 @@ window.LESSON_SRC = {
    "#38bdf8",
    "#0a2a8a",
    "#0d2f78",
-   "#ffd166",
+   "#ffe9a8",
    "#030f3a"
   ],
   "grads": [
