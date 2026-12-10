@@ -6371,3 +6371,35 @@ html body h1.file-title {
   .sg-btn::after{display:none}
   .sg-tile:hover,.sg-opt:hover,.sg-btn:hover{transform:none}
 }
+
+/* ===== حركة دخول السؤال والخيارات ===== */
+@keyframes polQIn{from{opacity:0;transform:translateY(10px) scale(.995);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes polOptIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sg-qbox,.sg-qwrap{animation:polQIn .34s cubic-bezier(.2,.7,.3,1) both}
+.sg-options>.sg-opt,.sg-opt{animation:polOptIn .3s cubic-bezier(.2,.7,.3,1) both}
+.sg-opt:nth-child(1){animation-delay:.04s}
+.sg-opt:nth-child(2){animation-delay:.1s}
+.sg-opt:nth-child(3){animation-delay:.16s}
+.sg-opt:nth-child(4){animation-delay:.22s}
+.sg-opt:nth-child(5){animation-delay:.28s}
+.sg-opt:nth-child(6){animation-delay:.34s}
+
+/* شاشة الفوز: هالة ذهبية دوّارة */
+.sg-win-card{position:relative;overflow:hidden}
+.sg-win-card::before{
+  content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(246,211,101,.0),rgba(246,211,101,.45),rgba(212,160,23,.0) 45%,rgba(246,211,101,.35),rgba(246,211,101,0));
+  animation:polSpinSlow 9s linear infinite;
+}
+.sg-win-card>*{position:relative;z-index:1}
+
+/* لوحة الترتيب: ألوان المراكز */
+.sg-rank-row:nth-child(1) .sg-mark,.sg-rank-top .sg-mark{color:#b8860b}
+.sg-rank-row{box-shadow:0 6px 18px -16px rgba(28,22,48,.5)}
+.sg-students{gap:8px}
+.sg-name,.sg-name-small{border-radius:999px;padding-inline:10px;transition:transform .15s ease,box-shadow .2s ease}
+.sg-name:hover,.sg-name-small:hover{transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(28,22,48,.6)}
+
+@media (prefers-reduced-motion: reduce){
+  .sg-qbox,.sg-qwrap,.sg-opt,.sg-win-card::before{animation:none !important}
+}
