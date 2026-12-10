@@ -2,6 +2,34 @@
 window.LESSON_SRC = {
  "title": "ألعاب درس مشروع الوحدة: معاهدة الحفاظ على البيئة",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. مشروع الوحدة: معاهدة الحفاظ على البيئة. العب وتعلّم.",
+ "theme": {
+  "--th-bg0": "#2b0b52",
+  "--th-bg": "#5b21b6",
+  "--th-panel": "#48128f",
+  "--th-ink": "#2b0b52",
+  "--th-accent": "#ffd166",
+  "--th-accent2": "#fbbf24",
+  "--th-accent3": "#f472b6",
+  "--th-accent4": "#e9d5ff",
+  "--th-sky": "#c4b5fd",
+  "name": "بنفسجي ووردي",
+  "colors": [
+   "#ffd166",
+   "#fbbf24",
+   "#f472b6",
+   "#c4b5fd",
+   "#5b21b6",
+   "#48128f",
+   "#e9d5ff",
+   "#2b0b52"
+  ],
+  "grads": [
+   "linear-gradient(135deg,#5b21b6,#f472b6)",
+   "linear-gradient(135deg,#48128f,#c4b5fd)",
+   "linear-gradient(135deg,#fbbf24,#f472b6)",
+   "linear-gradient(135deg,#2b0b52,#5b21b6)"
+  ]
+ },
  "questions": [
   {
    "cat": "فهم المقروء",
