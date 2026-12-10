@@ -9,14 +9,14 @@ window.LESSON_SRC = {
   "--th-ink": "#3b0a0a",
   "--th-accent": "#ffd166",
   "--th-accent2": "#fbbf24",
-  "--th-accent3": "#fb7185",
+  "--th-accent3": "#f59e0b",
   "--th-accent4": "#fecaca",
   "--th-sky": "#fda4af",
   "name": "أحمر دافئ",
   "colors": [
    "#ffd166",
    "#fbbf24",
-   "#fb7185",
+   "#f59e0b",
    "#fda4af",
    "#8f1d1d",
    "#7a1616",
@@ -24,9 +24,9 @@ window.LESSON_SRC = {
    "#3b0a0a"
   ],
   "grads": [
-   "linear-gradient(135deg,#8f1d1d,#fb7185)",
+   "linear-gradient(135deg,#8f1d1d,#f59e0b)",
    "linear-gradient(135deg,#7a1616,#fda4af)",
-   "linear-gradient(135deg,#fbbf24,#fb7185)",
+   "linear-gradient(135deg,#fbbf24,#f59e0b)",
    "linear-gradient(135deg,#3b0a0a,#8f1d1d)"
   ]
  },
