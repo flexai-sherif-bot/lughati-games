@@ -12892,12 +12892,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: small ? "sg-name sg-name-small" : "sg-name", children: NAME });
   }
   function Credits() {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sg-credits", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: NAME }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: SUP }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: DEP }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: PRIN })
-    ] });
+    var lines = (CFG.credits && CFG.credits.length) ? CFG.credits : [NAME, SUP, DEP, PRIN];
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sg-credits", children: lines.map(function (t, i) {
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: t }, i);
+    }) });
   }
   function Match() {
     const [left, setLeft] = (0, import_react30.useState)(null);
