@@ -57,7 +57,7 @@ button[disabled]{opacity:.6;cursor:wait}
   <div class="foot">الصفحة محمية بكلمة سر للمعلم والطلاب.<br>بعد الدخول مرة واحدة، يفضل الجهاز مفتوحًا.</div>
 </div>
 <script>
-var HASH="99a7e0c28653f73f9ed3f2ddcbdffd4ec38bd99bb92fd06b45c78014bac52f9f";
+var HASHES=["612d8026dde179b4122a5bb6a2c452156e363d29d0029eb444d67e5d339fd7c4"];
 var KEY='lughati_ok_v1';
 function qs(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';}
 function go(){var n=qs('next');if(!n||n.indexOf('/lughati-games/')!==0||/login\.html/.test(n)){return '/lughati-games/';}return n;}
@@ -75,8 +75,8 @@ document.getElementById('f').addEventListener('submit',async function(e){
   b.disabled=true;
   var h=await sha256(v.trim());
   if(h===null){m.textContent='المتصفح لا يدعم التحقق هنا. افتح الصفحة على https.';b.disabled=false;return;}
-  if(h===HASH){
-    try{localStorage.setItem(KEY,HASH);}catch(err){}
+  if(HASHES.indexOf(h)>-1){
+    try{localStorage.setItem(KEY,h);}catch(err){}
     m.className='msg ok';m.textContent='تم الدخول... جارٍ التحويل';
     location.replace(go());
   }else{
@@ -85,7 +85,7 @@ document.getElementById('f').addEventListener('submit',async function(e){
     document.getElementById('p').focus();
   }
 });
-try{ if(localStorage.getItem(KEY)===HASH){location.replace(go());} }catch(err){}
+try{ if(HASHES.indexOf(localStorage.getItem(KEY))>-1){location.replace(go());} }catch(err){}
 </script>
 </body>
 </html>
