@@ -12867,8 +12867,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var faces = ["\u{1F604}", "\u{1F60A}", "\u{1F601}", "\u{1F973}"];
   var sadFace = "\u{1F622}";
   var ar2 = (n) => n.toLocaleString("ar-EG");
-  var colors = ["#1769d6", "#0a8f8a", "#d96a00", "#0e7fb8", "#2f5fd0", "#c2410c", "#0f766e", "#1d4ed8"];
-  var grads = [
+  var colors = (CFG.theme && CFG.theme.colors) || ["#1769d6", "#0a8f8a", "#d96a00", "#0e7fb8", "#2f5fd0", "#c2410c", "#0f766e", "#1d4ed8"];
+  var grads = (CFG.theme && CFG.theme.grads) || [
     "linear-gradient(135deg,#0a3a9e,#1d9bf0)",
     "linear-gradient(135deg,#0b6e6e,#22c1b0)",
     "linear-gradient(135deg,#b45309,#f59e0b)",
