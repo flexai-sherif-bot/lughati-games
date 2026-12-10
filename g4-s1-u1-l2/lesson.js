@@ -3,31 +3,31 @@ window.LESSON_SRC = {
  "title": "ألعاب درس مشروع الوحدة: معاهدة الحفاظ على البيئة",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. مشروع الوحدة: معاهدة الحفاظ على البيئة. العب وتعلّم.",
  "theme": {
-  "--th-bg0": "#02303a",
-  "--th-bg": "#0e7490",
-  "--th-panel": "#0c6478",
-  "--th-ink": "#02303a",
+  "--th-bg0": "#032b1e",
+  "--th-bg": "#05724b",
+  "--th-panel": "#046241",
+  "--th-ink": "#032b1e",
   "--th-accent": "#ffd84d",
   "--th-accent2": "#ffb703",
-  "--th-accent3": "#06b6d4",
+  "--th-accent3": "#10b981",
   "--th-accent4": "#ffe9a8",
-  "--th-sky": "#22d3ee",
-  "name": "تركوازي وذهبي",
+  "--th-sky": "#34d399",
+  "name": "أخضر زمردي وذهبي",
   "colors": [
    "#ffd84d",
    "#ffb703",
-   "#06b6d4",
-   "#22d3ee",
-   "#0e7490",
-   "#0c6478",
+   "#10b981",
+   "#34d399",
+   "#05724b",
+   "#046241",
    "#ffe9a8",
-   "#02303a"
+   "#032b1e"
   ],
   "grads": [
-   "linear-gradient(135deg,#0e7490,#06b6d4)",
-   "linear-gradient(135deg,#0c6478,#22d3ee)",
-   "linear-gradient(135deg,#ffb703,#06b6d4)",
-   "linear-gradient(135deg,#02303a,#0e7490)"
+   "linear-gradient(135deg,#05724b,#10b981)",
+   "linear-gradient(135deg,#046241,#34d399)",
+   "linear-gradient(135deg,#ffb703,#10b981)",
+   "linear-gradient(135deg,#032b1e,#05724b)"
   ]
  },
  "questions": [
