@@ -32,6 +32,10 @@
     + '.pol-final .sg-big{font-size:26px;font-weight:900;color:#0a2f8f!important;background:none!important;'
     + '-webkit-text-fill-color:#0a2f8f!important;text-shadow:0 1px 0 rgba(255,255,255,.9)}'
     + '.pol-final-msg{font-size:25px;font-weight:900;color:#b45309;margin-top:2px;animation:polPulse2 1.8s ease-in-out infinite}'
+    + '.pol-final-meta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin-top:6px;'
+    + 'padding-top:8px;border-top:1px dashed rgba(180,83,9,.35);width:100%}'
+    + '.pol-final-meta span{font-size:16px;font-weight:800;color:#7c4a02;background:rgba(255,255,255,.7);'
+    + 'border:1px solid rgba(212,160,23,.35);border-radius:999px;padding:3px 12px}'
     + '@keyframes polPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}';
   var st = document.createElement('style');
   st.textContent = CSS;
@@ -169,6 +173,23 @@
     msg.className = 'pol-final-msg';
     msg.textContent = pct >= 90 ? 'بطل! أداء مبهر \uD83C\uDFC6' : pct >= 80 ? 'ممتاز جدًا \uD83C\uDF1F' : pct >= 50 ? 'أحسنت، تقدّم جيد \uD83D\uDC4D' : 'حاول مرة تانية، أنت تقدر \uD83D\uDCAA';
     host.appendChild(msg);
+    var turn = document.querySelector('.sg-turn');
+    var nm = '';
+    if (turn) {
+      var tt = (turn.innerText || '').split(':');
+      if (tt.length > 1) nm = tt.slice(1).join(':').replace(/[<>]/g, '').trim();
+    }
+    var ds = '';
+    try {
+      ds = new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e1) {
+      try { ds = new Date().toLocaleDateString('ar-SA'); } catch (e2) { ds = ''; }
+    }
+    var meta = document.createElement('div');
+    meta.className = 'pol-final-meta';
+    meta.innerHTML = (nm ? '<span class="pol-final-name">\u0627\u0644\u0637\u0627\u0644\u0628: ' + nm + '</span>' : '')
+      + (ds ? '<span class="pol-final-date">' + ds + '</span>' : '');
+    if (meta.innerHTML) host.appendChild(meta);
     confetti(70);
     setTimeout(function () { confetti(35); }, 750);
   }
