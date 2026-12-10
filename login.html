@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
 body{
   font-family:'Cairo','Tahoma',sans-serif;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;
   background:
@@ -18,32 +18,61 @@ body{
     radial-gradient(circle at 85% 8%, #7c3aed 0%, transparent 40%),
     radial-gradient(circle at 50% 100%, #0b6b52 0%, transparent 45%),
     linear-gradient(160deg,#030f3a 0%,#0a2a8a 55%,#061a4d 100%);
+  background-attachment:fixed;
 }
+body::after{
+  content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(36% 40% at 18% 22%,rgba(255,216,77,.20),transparent 66%),
+    radial-gradient(40% 36% at 82% 76%,rgba(124,58,237,.22),transparent 70%),
+    radial-gradient(46% 46% at 50% 50%,rgba(255,255,255,.07),transparent 72%);
+  animation:drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,1.5%,0) scale(1.05)}100%{transform:translate3d(-1%,2%,0) scale(1.02)}}
+.deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.deco span{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:.75;animation:float var(--d) ease-in-out infinite alternate;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+@keyframes float{from{transform:translateY(-8px) rotate(-4deg)}to{transform:translateY(10px) rotate(4deg)}}
 .card{
-  position:relative;width:100%;max-width:430px;border-radius:30px;padding:30px 24px 26px;text-align:center;
-  background:linear-gradient(160deg,rgba(255,216,77,.18),rgba(255,255,255,.05));
-  border:3px solid #ffd84d;box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 0 60px rgba(255,216,77,.08);
+  position:relative;z-index:2;width:100%;max-width:430px;border-radius:30px;padding:30px 24px 26px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,216,77,.20),rgba(255,255,255,.06));
+  border:3px solid #ffd84d;box-shadow:0 22px 54px rgba(0,0,0,.5), inset 0 0 60px rgba(255,216,77,.10);
+  backdrop-filter:blur(6px);
+  animation:rise .6s cubic-bezier(.2,.7,.3,1) both, glow 4.5s ease-in-out .6s infinite;
 }
-.badge{font-size:44px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 0 14px rgba(255,216,77,.8))}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 22px 54px rgba(0,0,0,.5), 0 0 0 0 rgba(255,216,77,.30), inset 0 0 60px rgba(255,216,77,.10)}
+50%{box-shadow:0 22px 54px rgba(0,0,0,.5), 0 0 0 14px rgba(255,216,77,0), inset 0 0 60px rgba(255,216,77,.16)}}
+.badge{font-size:46px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 0 16px rgba(255,216,77,.9));animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 h1{margin:6px 0 4px;font-family:'Aref Ruqaa','Cairo',serif;font-size:clamp(22px,6vw,32px);line-height:1.5;
   background:linear-gradient(180deg,#fff6cc 0%,#ffd84d 45%,#ffb703 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 10px rgba(255,216,77,.85)) drop-shadow(0 0 26px rgba(251,133,0,.6))}
 .nm{margin:0 0 18px;font-family:'Aref Ruqaa',serif;font-size:17px;color:#fff;opacity:.95}
 label{display:block;text-align:right;font-size:14px;margin:0 4px 8px;color:#ffe9a8}
-input{width:100%;padding:14px 16px;border-radius:16px;border:2px solid rgba(255,216,77,.6);background:rgba(0,0,0,.35);
-  color:#fff;font-family:'Cairo',sans-serif;font-size:17px;text-align:center;letter-spacing:2px;outline:none}
-input:focus{border-color:#ffd84d;box-shadow:0 0 0 4px rgba(255,216,77,.22)}
-button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:16px;cursor:pointer;
+input{width:100%;padding:14px 16px;border-radius:16px;border:2px solid rgba(255,216,77,.6);background:rgba(0,0,0,.38);
+  color:#fff;font-family:'Cairo',sans-serif;font-size:17px;text-align:center;letter-spacing:2px;outline:none;
+  transition:border-color .2s ease, box-shadow .25s ease, transform .15s ease}
+input:focus{border-color:#ffd84d;box-shadow:0 0 0 4px rgba(255,216,77,.22), 0 0 26px rgba(255,216,77,.28);transform:translateY(-1px)}
+button{position:relative;overflow:hidden;width:100%;margin-top:16px;padding:14px;border:0;border-radius:16px;cursor:pointer;
   font-family:'Cairo',sans-serif;font-weight:900;font-size:19px;color:#241a00;
-  background:linear-gradient(180deg,#fff6cc,#ffd84d 45%,#ffb703);box-shadow:0 10px 24px rgba(255,183,3,.35)}
-button:active{transform:translateY(1px)}
+  background:linear-gradient(180deg,#fff6cc,#ffd84d 45%,#ffb703);box-shadow:0 12px 26px rgba(255,183,3,.38);
+  transition:transform .15s ease, box-shadow .2s ease}
+button::after{content:"";position:absolute;top:-40%;left:0;width:45%;height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);opacity:0;pointer-events:none}
+button:hover{transform:translateY(-2px);box-shadow:0 18px 32px rgba(255,183,3,.5)}
+button:hover::after{opacity:1;animation:sheen .9s ease}
+@keyframes sheen{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(220%) skewX(-18deg)}}
+button:active{transform:translateY(1px) scale(.99)}
 button[disabled]{opacity:.6;cursor:wait}
 .msg{min-height:22px;margin-top:12px;font-size:15px;font-weight:700;color:#ffb4b4}
 .msg.ok{color:#9dffc4}
-.foot{margin-top:14px;font-size:12px;opacity:.65;line-height:1.7}
+.foot{margin-top:14px;font-size:12px;opacity:.7;line-height:1.7}
+@media (prefers-reduced-motion: reduce){.card,.badge,body::after,.deco span{animation:none !important}button::after{display:none}}
 </style>
 </head>
 <body>
+<div class="deco"><span style="--x:6%;--y:12%;--d:7s;--s:34px">⭐</span><span style="--x:90%;--y:16%;--d:9s;--s:30px">✏️</span><span style="--x:12%;--y:78%;--d:8s;--s:32px">📚</span><span style="--x:86%;--y:72%;--d:10s;--s:34px">💡</span><span style="--x:48%;--y:6%;--d:11s;--s:26px">✨</span><span style="--x:72%;--y:40%;--d:9s;--s:24px">🎓</span></div>
+
 <div class="card">
   <div class="badge">📚</div>
   <h1>ألعاب لغتي الجميلة</h1>
