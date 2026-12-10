@@ -13,7 +13,24 @@
     + '.pol-confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9998;'
     + 'animation:polFall linear forwards}'
     + '@keyframes polFall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}'
-    + '.pol-flash{animation:polFlash .6s ease}@keyframes polFlash{0%{filter:brightness(1)}35%{filter:brightness(1.12)}100%{filter:brightness(1)}}';
+    + '.pol-flash{animation:polFlash .6s ease}@keyframes polFlash{0%{filter:brightness(1)}35%{filter:brightness(1.12)}100%{filter:brightness(1)}}'
+    + '.pol-final{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 20px 20px;'
+    + 'border-radius:28px;background:linear-gradient(180deg,#fffdf6,#fff3cd);border:2px solid rgba(212,160,23,.5);'
+    + 'box-shadow:0 26px 64px -32px rgba(28,22,48,.55),0 0 0 8px rgba(255,255,255,.55) inset;font-size:38px;line-height:1.2;'
+    + 'animation:polFinalIn .65s cubic-bezier(.2,.8,.3,1) both}'
+    + '@keyframes polFinalIn{0%{opacity:0;transform:translateY(20px) scale(.93)}100%{opacity:1;transform:none}}'
+    + '.pol-final::before{content:"";position:absolute;inset:-3px;border-radius:30px;z-index:0;'
+    + 'background:conic-gradient(from 0deg,rgba(246,211,101,0),rgba(246,211,101,.75),rgba(212,160,23,0) 40%,rgba(246,211,101,.6),rgba(246,211,101,0));'
+    + 'filter:blur(12px);opacity:.6;animation:polSpinSlow 8s linear infinite}'
+    + '.pol-final>*{position:relative;z-index:1}'
+    + '.pol-final-ring{position:relative;width:138px;height:138px;display:grid;place-items:center}'
+    + '.pol-final-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}'
+    + '.pol-ring-bg{fill:none;stroke:rgba(212,160,23,.2);stroke-width:11}'
+    + '.pol-ring-fg{fill:none;stroke:#d4a017;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.3,1)}'
+    + '.pol-final-pct{font-size:34px;font-weight:900;color:#8a5a00;text-shadow:0 2px 8px rgba(212,160,23,.35)}'
+    + '.pol-final .sg-big{font-size:26px;font-weight:900;color:#0a2f8f}'
+    + '.pol-final-msg{font-size:22px;font-weight:900;color:#b45309;animation:polPulse2 1.8s ease-in-out infinite}'
+    + '@keyframes polPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}';
   var st = document.createElement('style');
   st.textContent = CSS;
   document.head.appendChild(st);
@@ -102,7 +119,56 @@
     el.dataset.polWin = '1';
     confetti(40);
   }
+  function toInt(s) {
+    var map = { '\u0660': '0', '\u0661': '1', '\u0662': '2', '\u0663': '3', '\u0664': '4', '\u0665': '5', '\u0666': '6', '\u0667': '7', '\u0668': '8', '\u0669': '9' };
+    var out = '';
+    for (var i = 0; i < s.length; i += 1) {
+      var c = s.charAt(i);
+      out += (map[c] !== undefined ? map[c] : c);
+    }
+    return parseInt(out, 10) || 0;
+  }
+  function arNum(n) {
+    var d = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+    return String(n).replace(/\d/g, function (x) { return d.charAt(+x); });
+  }
+
+  // شاشة النتيجة النهائية: حلقة نسبة + رسالة تشجيع + احتفال
+  function enhanceFinal() {
+    var host = document.querySelector('.sg-stars');
+    if (!host || host.dataset.polFinal === '1') return;
+    var big = host.querySelector('.sg-big');
+    if (!big) return;
+    var nums = (big.textContent || '').match(/[\u0660-\u06690-9]+/g) || [];
+    if (nums.length < 2) return;
+    var score = toInt(nums[0]);
+    var total = toInt(nums[1]);
+    if (!total) return;
+    host.dataset.polFinal = '1';
+    host.classList.add('pol-final');
+    var pct = Math.round(score * 100 / total);
+    var ring = document.createElement('div');
+    ring.className = 'pol-final-ring';
+    ring.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true">'
+      + '<circle class="pol-ring-bg" cx="60" cy="60" r="50"></circle>'
+      + '<circle class="pol-ring-fg" cx="60" cy="60" r="50"></circle></svg>'
+      + '<span class="pol-final-pct">' + arNum(pct) + '\u066A</span>';
+    host.insertBefore(ring, host.firstChild);
+    var fg = ring.querySelector('.pol-ring-fg');
+    var C = 2 * Math.PI * 50;
+    fg.style.strokeDasharray = C.toFixed(1);
+    fg.style.strokeDashoffset = C.toFixed(1);
+    setTimeout(function () { fg.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1); }, 120);
+    var msg = document.createElement('div');
+    msg.className = 'pol-final-msg';
+    msg.textContent = pct >= 90 ? 'بطل! أداء مبهر \uD83C\uDFC6' : pct >= 80 ? 'ممتاز جدًا \uD83C\uDF1F' : pct >= 50 ? 'أحسنت، تقدّم جيد \uD83D\uDC4D' : 'حاول مرة تانية، أنت تقدر \uD83D\uDCAA';
+    host.appendChild(msg);
+    confetti(70);
+    setTimeout(function () { confetti(35); }, 750);
+  }
+
   function scan() {
+    enhanceFinal();
     var opts = document.querySelectorAll('.sg-opt');
     for (var i = 0; i < opts.length; i += 1) {
       var c = opts[i].className || '';
@@ -131,6 +197,7 @@
     qObs.observe(document.body, { subtree: true, childList: true, characterData: true });
     setInterval(scan, 400);
     qReveal();
+    enhanceFinal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
