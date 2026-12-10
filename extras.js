@@ -170,12 +170,171 @@
     + '.lg-sc{flex:1;text-align:center;border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.07)}'
     + '.lg-sc b{display:block;font-size:20px}.lg-sc span{font-size:11px;opacity:.85}'
     + '.lg-g b{color:#6ee7a8}.lg-r b{color:#fca5a5}.lg-t b{color:#ffd84d}'
-    + '@media print{.lg-pill,.lg-wsbtn,.lg-ov{display:none!important}}';
+    + '.lg-games{position:fixed;inset-inline-start:10px;bottom:150px;z-index:60;display:flex;flex-direction:column;gap:6px}'
+    + '.lg-gbtn{position:static!important;font-size:12px!important;padding:6px 11px!important}'
+    + '.lg-gsheet{width:min(520px,100%)}'
+    + '.lg-ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}'
+    + '.lg-ghead h3{margin:0}'
+    + '.lg-cwrap{position:relative;display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}'
+    + '.lg-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}'
+    + '.lg-col{flex:1;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}'
+    + '.lg-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,216,77,.35);color:#ffe9a8;border-radius:12px;'
+    + 'padding:9px 10px;font-family:Tahoma,sans-serif;font-size:13px;line-height:1.5;text-align:center;cursor:pointer}'
+    + '.lg-chip.lg-sel{border-color:#ffd84d;background:rgba(255,216,77,.22)}'
+    + '.lg-chip.lg-sel2{border-color:#ffd84d}'
+    + '.lg-chip.lg-ok{border-color:#6ee7a8;background:rgba(110,231,168,.18);cursor:default}'
+    + '.lg-chip.lg-bad{border-color:#fca5a5;background:rgba(252,165,165,.18)}'
+    + '.lg-gfoot{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}'
+    + '.lg-miss,.lg-prog{font-size:12px;opacity:.85}'
+    + '.lg-wline{min-height:52px;border:1px dashed rgba(255,216,77,.45);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}'
+    + '.lg-pool{display:flex;flex-wrap:wrap;gap:6px}'
+    + '.lg-fb{margin-top:10px;font-size:14px;font-weight:700;min-height:20px}'
+    + '.lg-fb1{color:#6ee7a8}.lg-fb2{color:#fca5a5}'
+    + '@media print{.lg-games{display:none!important}}';
+
+  function games() {
+    var box = document.createElement('div'); box.className = 'lg-games';
+    var a = document.createElement('button'); a.type = 'button'; a.className = 'lg-wsbtn lg-gbtn'; a.innerHTML = '🔗 توصيل'; a.onclick = connectGame;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-wsbtn lg-gbtn'; b.innerHTML = '🔀 حرّك الكلمات'; b.onclick = wordsGame;
+    box.appendChild(a); box.appendChild(b); document.body.appendChild(box);
+    if (location.hash === '#connect') setTimeout(connectGame, 500);
+    else if (location.hash === '#words') setTimeout(wordsGame, 500);
+  }
 
   function css() { var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
 
+
+  /* ---------- 4) لعبة التوصيل ---------- */
+  function pairsData() {
+    var L = window.LESSON_SRC || {};
+    var out = [];
+    (L.pairs || []).forEach(function (x) { if (x && x.left && x.right) out.push({ left: String(x.left), right: String(x.right) }); });
+    return out;
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function modal(title, cls) {
+    var ov = document.createElement('div'); ov.className = 'lg-ov lg-game';
+    var sheet = document.createElement('div'); sheet.className = 'lg-sheet lg-gsheet ' + (cls || '');
+    sheet.innerHTML = '<div class="lg-ghead"><h3>' + title + '</h3><button class="lg-b lg-x">إغلاق</button></div><div class="lg-gbody"></div>';
+    ov.appendChild(sheet); document.body.appendChild(ov);
+    ov.querySelector('.lg-x').onclick = function () { ov.remove(); };
+    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    return { ov: ov, sheet: sheet, body: sheet.querySelector('.lg-gbody') };
+  }
+
+  function connectGame() {
+    var all = pairsData();
+    if (all.length < 3) { alert('لا توجد أزواج كافية في هذا الدرس لهذه اللعبة.'); return; }
+    var pick = shuffle(all).slice(0, Math.min(6, all.length));
+    var m = modal('🔗 لعبة التوصيل', 'lg-connect');
+    var body = m.body;
+    body.innerHTML = '<p class="lg-note">اختر كلمة من اليمين ثم ما يناسبها من اليسار.</p>' +
+      '<div class="lg-cwrap"><svg class="lg-lines"></svg>' +
+      '<div class="lg-col lg-cr"></div><div class="lg-col lg-cl"></div></div>' +
+      '<div class="lg-gfoot"><span class="lg-miss">أخطاء: ٠</span><button class="lg-b lg-again">إعادة</button></div>';
+    var svg = body.querySelector('.lg-lines'), colR = body.querySelector('.lg-cr'), colL = body.querySelector('.lg-cl');
+    var miss = 0, sel = null, done = 0;
+    function missUp() { miss++; body.querySelector('.lg-miss').textContent = 'أخطاء: ' + miss; }
+    function draw(a, b) {
+      var wrap = body.querySelector('.lg-cwrap').getBoundingClientRect();
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', ra.left - wrap.left); l.setAttribute('y1', ra.top + ra.height / 2 - wrap.top);
+      l.setAttribute('x2', rb.right - wrap.left); l.setAttribute('y2', rb.top + rb.height / 2 - wrap.top);
+      l.setAttribute('stroke', '#ffd84d'); l.setAttribute('stroke-width', '3'); l.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(l);
+    }
+    function build() {
+      colR.innerHTML = ''; colL.innerHTML = ''; svg.innerHTML = ''; sel = null; done = 0;
+      shuffle(pick).forEach(function (p) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-chip lg-chipR'; b.textContent = p.left;
+        b.dataset.k = p.right; colR.appendChild(b);
+      });
+      shuffle(pick).forEach(function (p) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-chip lg-chipL'; b.textContent = p.right;
+        b.dataset.k = p.left; colL.appendChild(b);
+      });
+    }
+    function tapR(b) {
+      if (b.classList.contains('lg-ok')) return;
+      colR.querySelectorAll('.lg-chip').forEach(function (x) { x.classList.remove('lg-sel'); });
+      b.classList.add('lg-sel'); sel = b;
+    }
+    function tapL(b) {
+      if (b.classList.contains('lg-ok')) return;
+      if (!sel) { b.classList.add('lg-sel2'); setTimeout(function () { b.classList.remove('lg-sel2'); }, 500); return; }
+      if (sel.dataset.k === b.dataset.k) {
+        sel.classList.add('lg-ok'); sel.classList.remove('lg-sel'); b.classList.add('lg-ok');
+        draw(sel, b); sel = null; done++;
+        if (done === pick.length) { body.querySelector('.lg-miss').textContent = 'خلصت! أخطاء: ' + miss; }
+      } else { missUp(); b.classList.add('lg-bad'); sel.classList.add('lg-bad'); var s0 = sel;
+        setTimeout(function () { b.classList.remove('lg-bad'); if (s0) s0.classList.remove('lg-bad'); }, 420); }
+    }
+    body.querySelector('.lg-cwrap').addEventListener('click', function (e) {
+      var b = e.target.closest('.lg-chip'); if (!b) return;
+      if (b.classList.contains('lg-chipR')) tapR(b); else tapL(b);
+    });
+    body.querySelector('.lg-again').onclick = function () { pick = shuffle(pick); build(); };
+    build();
+  }
+
+  /* ---------- 5) حرّك الكلمات ---------- */
+  function sentences() {
+    var out = [];
+    pairsData().forEach(function (p) {
+      [p.left, p.right].forEach(function (t) {
+        var w = String(t).replace(/[«»"]/g, '').split(/\s+/).filter(Boolean);
+        if (w.length >= 4 && w.length <= 12) out.push(t);
+      });
+    });
+    var seen = {}, uniq = [];
+    out.forEach(function (t) { if (!seen[t]) { seen[t] = 1; uniq.push(t); } });
+    return uniq;
+  }
+
+  function wordsGame() {
+    var all = sentences();
+    if (all.length < 3) { alert('لا توجد جمل كافية في هذا الدرس لهذه اللعبة.'); return; }
+    var pick = shuffle(all).slice(0, Math.min(5, all.length));
+    var m = modal('🔀 حرّك الكلمات', 'lg-words');
+    var body = m.body, idx = 0, cur = [], ans = [], right = 0;
+    body.innerHTML = '<p class="lg-note">رتّب الكلمات لتكوين الجملة كما في الدرس.</p>' +
+      '<div class="lg-wline"></div><div class="lg-pool"></div>' +
+      '<div class="lg-gfoot"><span class="lg-prog"></span><button class="lg-b lg-check">تحقّق</button><button class="lg-b lg-again">إعادة</button></div>' +
+      '<div class="lg-fb"></div>';
+    var line = body.querySelector('.lg-wline'), pool = body.querySelector('.lg-pool'), fb = body.querySelector('.lg-fb');
+    function load() {
+      cur = []; ans = []; fb.textContent = ''; fb.className = 'lg-fb';
+      body.querySelector('.lg-prog').textContent = 'الجملة ' + (idx + 1) + ' من ' + pick.length + ' · صح: ' + right;
+      line.innerHTML = ''; pool.innerHTML = '';
+      var words = pick[idx].split(/\s+/).filter(Boolean);
+      var order = words.map(function (w, i) { return i; });
+      shuffle(order).forEach(function (i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-chip'; b.textContent = words[i];
+        b.dataset.i = i; pool.appendChild(b);
+      });
+    }
+    function move(b, toLine) {
+      if (toLine) { line.appendChild(b); b.classList.add('lg-online'); } else { pool.appendChild(b); b.classList.remove('lg-online'); }
+    }
+    pool.addEventListener('click', function (e) { var b = e.target.closest('.lg-chip'); if (b) move(b, true); });
+    line.addEventListener('click', function (e) { var b = e.target.closest('.lg-chip'); if (b) move(b, false); });
+    body.querySelector('.lg-check').onclick = function () {
+      var words = pick[idx].split(/\s+/).filter(Boolean);
+      var got = Array.prototype.map.call(line.children, function (b) { return b.textContent; });
+      if (!got.length) { fb.textContent = 'رتّب الكلمات أولًا.'; fb.className = 'lg-fb lg-fb2'; return; }
+      if (got.join(' ') === words.join(' ')) {
+        right++; fb.textContent = '✅ إجابة صحيحة'; fb.className = 'lg-fb lg-fb1';
+        setTimeout(function () { idx++; if (idx < pick.length) load(); else { fb.textContent = '🎉 خلصت! صح: ' + right + ' من ' + pick.length; fb.className = 'lg-fb lg-fb1'; } }, 700);
+      } else { fb.textContent = '❌ رتّبها من جديد'; fb.className = 'lg-fb lg-fb2'; }
+    };
+    body.querySelector('.lg-again').onclick = function () { pick = shuffle(pick); idx = 0; right = 0; load(); };
+    load();
+  }
+
   function boot() {
-    css(); pwa();
+    css(); pwa(); games();
     var tries = 0;
     (function tick() {
       hookStudents();

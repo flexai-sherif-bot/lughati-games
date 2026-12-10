@@ -1,5 +1,5 @@
 // ===== عامل الخدمة: تشغيل الألعاب المحفوظة دون إنترنت =====
-var CACHE = 'lughati-v1';
+var CACHE = 'lughati-v2';
 var SHELL = ['./', './index.html', './main.css', './config.js', './theme.js', './prep.js', './polish.js',
   './extras.js', './gate.js', './lessons.json', './manifest.webmanifest'];
 
