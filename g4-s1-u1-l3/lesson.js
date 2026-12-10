@@ -2,6 +2,34 @@
 window.LESSON_SRC = {
  "title": "ألعاب درس نص الاستماع: ناقل الأمراض",
  "intro": "لغتي، الصف الرابع الابتدائي، الوحدة الأولى: صحتي وبيئتي. نص الاستماع: ناقل الأمراض. العب وتعلّم.",
+ "theme": {
+  "--th-bg0": "#03302d",
+  "--th-bg": "#0f766e",
+  "--th-panel": "#0b5f59",
+  "--th-ink": "#03302d",
+  "--th-accent": "#ffe066",
+  "--th-accent2": "#f9c74f",
+  "--th-accent3": "#14b8a6",
+  "--th-accent4": "#ccfbf1",
+  "--th-sky": "#5eead4",
+  "name": "تركوازي وذهبي",
+  "colors": [
+   "#ffe066",
+   "#f9c74f",
+   "#14b8a6",
+   "#5eead4",
+   "#0f766e",
+   "#0b5f59",
+   "#ccfbf1",
+   "#03302d"
+  ],
+  "grads": [
+   "linear-gradient(135deg,#0f766e,#14b8a6)",
+   "linear-gradient(135deg,#0b5f59,#5eead4)",
+   "linear-gradient(135deg,#f9c74f,#14b8a6)",
+   "linear-gradient(135deg,#03302d,#0f766e)"
+  ]
+ },
  "questions": [
   {
    "cat": "فهم المقروء",
