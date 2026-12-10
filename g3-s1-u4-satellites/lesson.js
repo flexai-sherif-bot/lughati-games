@@ -2,6 +2,34 @@
 window.LESSON_SRC = {
  "title": "ألعاب درس الأقمار الصناعية",
  "intro": "لغتي، الصف الثالث الابتدائي، الوحدة الرابعة: وسائل الاتصالات. العب وتعلّم مع دانية ووالدها.",
+ "theme": {
+  "--th-bg0": "#030f3a",
+  "--th-bg": "#0a2a8a",
+  "--th-panel": "#0d2f78",
+  "--th-ink": "#0a1f55",
+  "--th-accent": "#ffd84d",
+  "--th-accent2": "#ffb703",
+  "--th-accent3": "#fb8500",
+  "--th-accent4": "#ffd166",
+  "--th-sky": "#38bdf8",
+  "name": "أزرق وذهبي",
+  "colors": [
+   "#ffd84d",
+   "#ffb703",
+   "#fb8500",
+   "#38bdf8",
+   "#0a2a8a",
+   "#0d2f78",
+   "#ffd166",
+   "#030f3a"
+  ],
+  "grads": [
+   "linear-gradient(135deg,#0a2a8a,#fb8500)",
+   "linear-gradient(135deg,#0d2f78,#38bdf8)",
+   "linear-gradient(135deg,#ffb703,#fb8500)",
+   "linear-gradient(135deg,#030f3a,#0a2a8a)"
+  ]
+ },
  "questions": [
   {
    "cat": "فهم المقروء",
