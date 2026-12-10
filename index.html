@@ -25,27 +25,39 @@ body{
 @keyframes float{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(14px) rotate(8deg)}}
 .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 18px 40px}
 .hero{
-  position:relative;text-align:center;border-radius:28px;padding:26px 18px 22px;margin-bottom:26px;
-  background:linear-gradient(160deg,rgba(255,216,77,.16),rgba(255,255,255,.05));
+  position:relative;border-radius:30px;padding:22px;margin-bottom:26px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;
+  background:linear-gradient(160deg,rgba(255,216,77,.18),rgba(255,255,255,.05));
   border:3px solid #ffd84d; box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 0 60px rgba(255,216,77,.08);
+  overflow:hidden;
 }
-.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
-  background:linear-gradient(160deg,#ffd84d,#fb8500);border:4px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.4);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.avatar .ph{font-size:46px;line-height:1}
-.hero .hi{font-size:20px;font-weight:700;color:#ffe9a8;letter-spacing:.5px}
-.name{margin:6px 0 2px;font-family:'Aref Ruqaa',serif;font-weight:700;line-height:1.25;
-  font-size:clamp(34px,7vw,62px);color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)}
-.name .big{
-  display:inline-block;font-size:clamp(56px,13vw,132px);line-height:1.05;
-  background:linear-gradient(180deg,#fff7cc,#ffd84d 45%,#fb8500);
+.hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:180px;
+  background:radial-gradient(circle,#ffd84d55,transparent 70%);pointer-events:none}
+.hero-txt{position:relative;z-index:2;text-align:center}
+.hi{font-size:clamp(15px,2.6vw,20px);font-weight:700;color:#ffe9a8;letter-spacing:.5px}
+.nm{margin:8px 0 0;font-family:'Aref Ruqaa',serif;font-weight:700;line-height:1.2;
+  font-size:clamp(26px,4.6vw,44px);color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.big{
+  display:block;margin:2px auto 6px;font-family:'Aref Ruqaa',serif;font-weight:700;
+  font-size:clamp(58px,15vw,150px);line-height:1.05;letter-spacing:2px;
+  background:linear-gradient(180deg,#fffbe0 0%,#ffd84d 42%,#fb8500 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:none;filter:drop-shadow(0 6px 14px rgba(251,133,0,.45));padding:0 6px
+  filter:drop-shadow(0 8px 18px rgba(251,133,0,.5));padding:0 10px
 }
-.welcome{margin:8px auto 0;max-width:720px;font-size:clamp(15px,2.4vw,19px);line-height:1.9;color:#e8f0ff;font-weight:700}
+.orn{display:block;color:#ffd84d;font-size:clamp(18px,3vw,26px);letter-spacing:14px;opacity:.9;margin-top:-6px}
+.welcome{margin:12px auto 0;max-width:640px;font-size:clamp(14px,2.2vw,18px);line-height:1.9;color:#e8f0ff;font-weight:700}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .chip{background:linear-gradient(135deg,#ffd84d,#ffb703);color:#0a1f55;font-weight:900;
   border-radius:999px;padding:8px 18px;font-size:15px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.hero-fig{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}
+.hero-fig .frame{position:relative;width:100%;max-width:330px;border-radius:26px;overflow:hidden;
+  border:4px solid #ffd84d;box-shadow:0 16px 34px rgba(0,0,0,.5);transform:rotate(-2deg);
+  background:linear-gradient(160deg,#0b2a6b,#06204f)}
+.hero-fig img{display:block;width:100%;height:auto}
+.hero-fig .mini{position:absolute;width:92px;height:92px;border-radius:50%;object-fit:cover;
+  border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.hero-fig .mini.m1{bottom:-14px;left:-8px}
+.hero-fig .mini.m2{top:-16px;right:-10px;width:74px;height:74px}
 .grade{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,4.6vw,38px);color:#ffd84d;margin:34px 0 6px;
   text-shadow:0 0 18px rgba(255,216,77,.35);border-bottom:3px solid rgba(255,216,77,.35);padding-bottom:8px}
 .term{font-size:19px;color:#ffe9a8;margin:18px 0 6px;font-weight:900}
@@ -63,10 +75,16 @@ body{
   border-radius:999px;padding:3px 12px;font-size:13px}
 .card-go{position:relative;display:block;margin-top:12px;font-size:14px;font-weight:800;color:#fff;opacity:.9}
 footer{margin-top:34px;text-align:center;color:#c9dcff;font-size:14px;line-height:2;position:relative;z-index:2}
-footer .credits{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;font-weight:700}
+footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:18px 14px 20px}
+  .hero-fig{order:-1}
+  .hero-fig .frame{max-width:240px}
+  .hero-fig .mini{width:70px;height:70px}
+  .hero-fig .mini.m2{width:58px;height:58px}
+}
 @media (max-width:600px){
   .wrap{padding:16px 12px 30px}
-  .hero{padding:20px 12px 18px;border-radius:22px}
   .grid{grid-template-columns:1fr}
   .card{min-height:auto;padding:16px}
   .shp{font-size:calc(var(--s) * .7)}
@@ -77,12 +95,22 @@ footer .credits{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;
 <div class="deco"><span class="shp" style="--x:4%;--y:8%;--d:7s;--s:42px">⭐</span><span class="shp" style="--x:92%;--y:12%;--d:9s;--s:38px">✏️</span><span class="shp" style="--x:12%;--y:72%;--d:8s;--s:40px">📚</span><span class="shp" style="--x:86%;--y:68%;--d:10s;--s:42px">💡</span><span class="shp" style="--x:46%;--y:4%;--d:11s;--s:34px">✨</span><span class="shp" style="--x:70%;--y:26%;--d:9s;--s:30px">🎓</span><span class="shp" style="--x:22%;--y:40%;--d:12s;--s:32px">🖍️</span><span class="shp" style="--x:96%;--y:44%;--d:8s;--s:34px">⭐</span><span class="shp" style="--x:2%;--y:52%;--d:10s;--s:30px">💡</span><span class="shp" style="--x:58%;--y:88%;--d:9s;--s:36px">📚</span><span class="shp" style="--x:30%;--y:90%;--d:11s;--s:34px">✏️</span><span class="shp" style="--x:78%;--y:84%;--d:8s;--s:30px">✨</span><span class="shp" style="--x:8%;--y:26%;--d:13s;--s:26px">✨</span><span class="shp" style="--x:64%;--y:62%;--d:12s;--s:26px">⭐</span></div>
 <div class="wrap">
   <div class="hero">
-    <div class="avatar"><span class="ph">🎓</span></div>
-    <div class="hi">أهلًا بكم في موقع الألعاب التعليمية</div>
-    <div class="name">الأستاذ شريف <span class="big">الدمرداش</span></div>
-    <div class="welcome">هنا تتعلّم لغتي الجميلة باللعب والمرح؛ أسئلةٌ ممتعة، وعجلةٌ تختار لك السؤال، ونجومٌ تجمعها مع زملائك.
-    اختر درسك وابدأ رحلتك نحو التفوق.</div>
-    <div class="chips"><span class="chip">10 درسًا</span><span class="chip">1488 سؤالًا</span><span class="chip">لغتي الجميلة ١٤٤٨</span></div>
+    <div class="hero-txt">
+      <div class="hi">أهلًا بكم في موقع الألعاب التعليمية</div>
+      <div class="nm">أ/ شريف</div>
+      <span class="big">الدمرداش</span>
+      <span class="orn">✦ ❖ ✦</span>
+      <div class="welcome">هنا تتعلّم لغتي الجميلة باللعب والمرح؛ أسئلةٌ ممتعة، وعجلةٌ تختار لك السؤال، ونجومٌ تجمعها مع زملائك.
+      اختر درسك وابدأ رحلتك نحو التفوق.</div>
+      <div class="chips"><span class="chip">10 درسًا</span><span class="chip">1488 سؤالًا</span><span class="chip">لغتي الجميلة ١٤٤٨</span></div>
+    </div>
+    <div class="hero-fig">
+      <div class="frame">
+        <img src="img/teacher.webp" alt="أ/ شريف الدمرداش">
+        <img class="mini m1" src="img/cartoon3.webp" alt="">
+        <img class="mini m2" src="img/cartoon2.webp" alt="">
+      </div>
+    </div>
   </div>
 <h2 class="grade">الثالث الابتدائي</h2>
 <h3 class="term">الفصل الدراسي الأول</h3>
@@ -108,7 +136,7 @@ footer .credits{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;
 <a class="card" href="g4-s1-u1-l4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الفهم القرائي: التصحر وأثره في البيئة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
 </div>
   <footer>
-    <div class="credits">إعداد أ/ شريف الدمرداش — المشرف التربوي أ/ كارم إمبابي — وكيل المدرسة: أ/ عبد الرحمن الحداد — مدير المدرسة: أ/ سعد الشهراني</div>
+    <div class="credits">إعداد أ/ شريف الدمرداش</div>
     <div>ألعاب تعليمية لكل دروس لغتي الجميلة — الصفوف من الأول إلى السادس الابتدائي</div>
   </footer>
 </div>
