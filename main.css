@@ -6488,3 +6488,4 @@ main.file-card{position:relative;z-index:1}
 @media(max-width:640px){.sg-tile{font-size:20px!important;min-height:44px}}
 .sg-big{color:#151132!important;-webkit-text-fill-color:#151132!important;background:rgba(255,255,255,.9)!important;
  border-radius:14px!important;padding:8px 14px!important;text-shadow:none!important;opacity:1!important}
+.sg-qbox{color:#151132!important;-webkit-text-fill-color:#151132!important;background:rgba(255,255,255,.92)!important;text-shadow:none!important}
