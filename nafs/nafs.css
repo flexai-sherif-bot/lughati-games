@@ -100,3 +100,5 @@ footer{margin-top:26px;text-align:center;color:#9fb6d8;font-size:12px;line-heigh
   .grid{grid-template-columns:1fr}
   .stem{font-size:16px}
 }
+.navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back.home{border-color:rgba(34,211,238,.55);color:#a5f3fc}

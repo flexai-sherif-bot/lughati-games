@@ -123,7 +123,9 @@
     var bar = el('div','bar');
     bar.appendChild(el('span','brand','نافس'));
     var b = el('a','back','← رجوع'); b.href='../';
-    bar.appendChild(b);
+    var h = el('a','back home','\u2302 الرئيسية'); h.href='/lughati-games/';
+    var navrow = el('div','navrow'); navrow.appendChild(b); navrow.appendChild(h);
+    bar.appendChild(navrow);
     var p = el('div');
     p.appendChild(bar);
     p.appendChild(el('div','sub', sub || SRC.title || ''));
