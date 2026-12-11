@@ -210,8 +210,16 @@
     if(SRC.source) app.appendChild(el('div','srcnote', SRC.source));
   }
 
+  var PAGEREF = /^\s*ص\s*[٠-٩0-9]+\s*\.?\s*$/;
+  function cleanWhy(w){
+    w = (w || '').trim();
+    if (!w) return '';
+    if (PAGEREF.test(w)) return '';
+    return w.replace(/^\s*ص\s*[٠-٩0-9]+\s*\.?\s*/, '').trim();
+  }
   function afterAnswer(panel, ok, why){
     if(ok){ score++; play('ok'); } else { play('no'); }
+    why = cleanWhy(why);
     if(why) panel.appendChild(el('div','why', why));
     var b = el('button','next','التالي ←');
     b.onclick = function(){
