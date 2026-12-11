@@ -1,7 +1,8 @@
 (function(){
   'use strict';
   var SRC = window.LESSON_SRC || {};
-  var Q = (SRC.questions || []).filter(function(q){ return q && q.q && q.correct && (q.wrongs||[]).length >= 2; });
+  var Q = (SRC.questions || []).map(function(q){ if(q && !q.wrongs && q.wrong) q.wrongs = q.wrong; return q; })
+          .filter(function(q){ return q && q.q && q.correct && (q.wrongs||[]).length >= 2; });
   var P = (SRC.pairs || []).filter(function(p){ return p && p.left && p.right; });
   var app = document.getElementById('app');
   var SND = {ok:'/lughati-games/sounds/cheer.mp3', no:'/lughati-games/sounds/sad.mp3', end:'/lughati-games/sounds/champ_intro.mp3'};
@@ -40,7 +41,7 @@
     app.innerHTML='';
     app.appendChild(header(SRC.title || ''));
     var panel = el('div','panel');
-    panel.appendChild(el('div','qhead','<span>اختر نوع التدريب</span><span>'+(P.length>=6?'٥ أنواع':'نوع واحد')+'</span>'));
+    panel.appendChild(el('div','qhead','<span>اختر نوع التدريب</span><span>'+MODES.length+' أنواع</span>'));
     var m = el('div','modes');
     MODES.forEach(function(mode){
       var b = el('button','mode', mode.name + '<small>' + mode.hint + '</small>');
@@ -268,5 +269,6 @@
     app.appendChild(el('div','panel','مفيش بيانات كفاية للتدريب هنا.'));
     return;
   }
-  renderMenu();
+  var want=(location.search.match(/[?&]m=([a-z]+)/)||[])[1];
+  if(want && MODES.some(function(m){return m.id===want;})) start(want); else renderMenu();
 })();
