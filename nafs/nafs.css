@@ -53,7 +53,7 @@ h1{font-family:'Aref Ruqaa','Cairo',serif;font-size:clamp(22px,5.4vw,34px);margi
 .sub{color:#dbeafe;font-size:14px;font-weight:700;opacity:.92;margin-bottom:6px}
 
 /* ===== game ===== */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;position:sticky;top:0;z-index:60;padding:8px 0 6px;background:linear-gradient(180deg,rgba(6,18,52,.92),rgba(6,18,52,0))}
 .brand{font-family:'Aref Ruqaa',serif;font-size:26px;font-weight:700;line-height:1.4;
   background:linear-gradient(180deg,#fff8d6,#ffd84d 50%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel{background:rgba(255,255,255,.06);border:1.6px solid rgba(255,216,77,.35);border-radius:22px;

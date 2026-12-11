@@ -230,19 +230,27 @@
   else start();
 }());
 
-/* ===== زر «الرئيسية» في كل صفحة لعبة (يرجع لصفحة الموقع الرئيسية) ===== */
+/* ===== شريط ثابت في كل شاشات اللعبة: «⌂ الرئيسية» + «← رجوع» ===== */
 (function () {
-  if (document.querySelector('.homefab')) return;
-  var CSS = '.homefab{position:fixed;top:12px;left:12px;z-index:9000;display:inline-block;color:#ffd84d;text-decoration:none;'
-    + 'font-family:"Cairo","Tahoma",sans-serif;font-weight:900;font-size:14px;background:rgba(255,255,255,.1);'
-    + 'border:1px solid rgba(255,216,77,.45);border-radius:999px;padding:7px 16px;backdrop-filter:blur(6px);'
-    + 'box-shadow:0 6px 18px -10px rgba(0,0,0,.6)}'
-    + '.homefab:hover{background:rgba(255,255,255,.2)}'
-    + '@media (max-width:520px){.homefab{font-size:13px;padding:6px 13px;top:10px;left:10px}}';
+  if (document.querySelector('.gamebar')) return;
+  var CSS = '.gamebar{position:fixed;top:12px;left:12px;z-index:9000;display:flex;gap:8px;align-items:center}'
+    + '.gamebar a{display:inline-block;color:#ffd84d;text-decoration:none;font-family:"Cairo","Tahoma",sans-serif;'
+    + 'font-weight:900;font-size:14px;line-height:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,216,77,.45);'
+    + 'border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgba(0,0,0,.6);cursor:pointer}'
+    + '.gamebar a:hover{background:rgba(255,255,255,.22)}'
+    + '.gamebar a.home{border-color:rgba(34,211,238,.55);color:#a5f3fc}'
+    + '@media (max-width:520px){.gamebar a{font-size:12.5px;padding:7px 12px}.gamebar{top:8px;left:8px;gap:6px}}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-  var a = document.createElement('a');
-  a.className = 'homefab'; a.href = '/lughati-games/';
-  a.textContent = '\u2302 الرئيسية';
-  a.setAttribute('aria-label', 'الصفحة الرئيسية');
-  document.body.appendChild(a);
+  var bar = document.createElement('div'); bar.className = 'gamebar';
+  var home = document.createElement('a'); home.className = 'home'; home.href = '/lughati-games/';
+  home.textContent = '\u2302 الرئيسية'; home.setAttribute('aria-label', 'الصفحة الرئيسية');
+  var back = document.createElement('a'); back.className = 'back'; back.href = '#';
+  back.textContent = '\u2190 رجوع'; back.setAttribute('aria-label', 'رجوع');
+  back.onclick = function (ev) {
+    ev.preventDefault();
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = '/lughati-games/';
+  };
+  bar.appendChild(home); bar.appendChild(back);
+  document.body.appendChild(bar);
 })();
