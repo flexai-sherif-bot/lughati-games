@@ -5,17 +5,110 @@
           .filter(function(q){ return q && q.q && q.correct && (q.wrongs||[]).length >= 2; });
   var P = (SRC.pairs || []).filter(function(p){ return p && p.left && p.right; });
   var app = document.getElementById('app');
-  var SND = {ok:'/lughati-games/sounds/cheer.mp3', no:'/lughati-games/sounds/sad.mp3', end:'/lughati-games/sounds/champ_intro.mp3'};
-  var player = null;
+  // ===== نفس مجمّع أصوات ألعاب الدروس: 25 مقطع تشجيع + صوت الخطأ + صوت النهاية =====
+  var SBASE = '/lughati-games/sounds/';
+  var PRAISE = [SBASE + 'cheer.mp3'];
+  for (var _i = 3; _i <= 26; _i++) { PRAISE.push(SBASE + 'extra' + (_i < 10 ? '0' : '') + _i + '.mp3'); }
+  var SAD = SBASE + 'sad.mp3', END = SBASE + 'champ_intro.mp3';
+  var pool = PRAISE.map(function (src) { return { src: src, el: null }; });
+  var lastPick = -1, player = null;
   function play(kind){
     try{
-      if(player){ player.pause(); }
-      player = new Audio(SND[kind]); player.volume = .85; player.play().catch(function(){});
+      if(player){ try{ player.pause(); }catch(e){} }
+      if(kind === 'ok'){
+        var i = Math.floor(Math.random() * pool.length);
+        if(i === lastPick) i = (i + 1) % pool.length;
+        lastPick = i;
+        var slot = pool[i];
+        if(!slot.el){ slot.el = new Audio(slot.src); slot.el.volume = .85; slot.el.preload = 'auto'; }
+        player = slot.el;
+        try{ player.currentTime = 0; }catch(e){}
+        document.documentElement.setAttribute('data-nafs-snd', 'praise' + i + '/' + pool.length);
+      } else {
+        player = new Audio(kind === 'end' ? END : SAD);
+        player.volume = .85;
+        document.documentElement.setAttribute('data-nafs-snd', kind === 'end' ? 'end' : 'sad');
+      }
+      var pr = player.play(); if(pr && pr.catch) pr.catch(function(){});
     }catch(e){}
   }
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
   function pick(a,n){ return shuffle(a).slice(0,n); }
   function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+  // ===== مؤثرات الشاشة: نفس مؤثرات ألعاب الدروس (نجوم + وميض + نفخة + كونفيتي) =====
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var FX_CSS = ''
+    + '.pol-star{position:fixed;pointer-events:none;z-index:9999;font-size:22px;line-height:1;'
+    + 'transform:translate(-50%,-50%);animation:polStarFly .9s cubic-bezier(.2,.7,.3,1) forwards}'
+    + '@keyframes polStarFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}'
+    + '20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot))}}'
+    + '.pol-puff{position:fixed;pointer-events:none;z-index:9999;width:14px;height:14px;border-radius:50%;'
+    + 'transform:translate(-50%,-50%);animation:polPuff .5s ease-out forwards}'
+    + '@keyframes polPuff{0%{opacity:.7;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}'
+    + '.pol-confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9998;'
+    + 'animation:polFall linear forwards}'
+    + '@keyframes polFall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}'
+    + '.pol-flash{animation:polFlash .6s ease}@keyframes polFlash{0%{filter:brightness(1)}35%{filter:brightness(1.12)}100%{filter:brightness(1)}}';
+  (function(){ var st = document.createElement('style'); st.textContent = FX_CSS; document.head.appendChild(st); })();
+
+  function burst(x, y, glyphs, n){
+    for (var i = 0; i < n; i += 1){
+      var s = document.createElement('span');
+      s.className = 'pol-star';
+      s.textContent = glyphs[i % glyphs.length];
+      var a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      var r = 46 + Math.random() * 54;
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (Math.sin(a) * r - 24).toFixed(1) + 'px');
+      s.style.setProperty('--rot', Math.round(Math.random() * 180 - 90) + 'deg');
+      s.style.animationDelay = (Math.random() * 0.08).toFixed(2) + 's';
+      document.body.appendChild(s);
+      (function (node) { setTimeout(function () { node.remove(); }, 1150); }(s));
+    }
+  }
+  function puff(node, color){
+    var b = node.getBoundingClientRect();
+    var p = document.createElement('div');
+    p.className = 'pol-puff';
+    p.style.left = (b.left + b.width / 2) + 'px';
+    p.style.top = (b.top + b.height / 2) + 'px';
+    p.style.background = color;
+    document.body.appendChild(p);
+    setTimeout(function () { p.remove(); }, 560);
+  }
+  function confetti(n){
+    var colors = ['#d4a017', '#f6d365', '#17a34a', '#2563eb', '#dc2626', '#9333ea'];
+    for (var i = 0; i < n; i += 1){
+      var c = document.createElement('div');
+      c.className = 'pol-confetti';
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.6 + Math.random() * 1.6).toFixed(2) + 's';
+      c.style.animationDelay = (Math.random() * 0.5).toFixed(2) + 's';
+      document.body.appendChild(c);
+      (function (node) { setTimeout(function () { node.remove(); }, 3600); }(c));
+    }
+  }
+  function flash(node){
+    if (!node) return;
+    node.classList.remove('pol-flash');
+    void node.offsetWidth;
+    node.classList.add('pol-flash');
+  }
+  function fxAnswer(node, ok, host){
+    if (REDUCE || !node) return;
+    if (ok){
+      var b = node.getBoundingClientRect();
+      burst(b.left + b.width / 2, b.top + b.height / 2, ['\u2b50', '\u2728', '\ud83c\udf1f', '\ud83d\udcab'], 9);
+      flash(host || node);
+    } else {
+      puff(node, 'rgba(220,38,38,.5)');
+    }
+  }
+  function fxWin(){ if (REDUCE) return; confetti(70); setTimeout(function(){ confetti(35); }, 750); }
 
   var MODES = [];
   if(Q.length >= 10) MODES.push({id:'mcq', name:'اختيار من متعدد', hint:Q.length+' سؤالًا من بنك المهارة'});
@@ -138,6 +231,7 @@
         if(done) return; done=true;
         var ok = o === it.correct;
         b.className = 'opt ' + (ok?'ok':'no');
+        fxAnswer(b, ok, panel);
         Array.prototype.forEach.call(box.children, function(c){
           if(c.textContent === it.correct) c.className='opt ok';
           c.disabled=true;
@@ -158,6 +252,7 @@
       b.onclick = function(){
         if(done) return; done=true;
         var ok = (pair[1]==='true') === it.truth;
+        fxAnswer(b, ok, panel);
         afterAnswer(panel, ok, ok ? '' : (it.truth ? 'العبارة صحيحة.' : 'العبارة غير صحيحة.'));
       };
       box.appendChild(b);
@@ -174,6 +269,7 @@
         if(done) return; done=true;
         var ok = o === it.right;
         b.className='opt '+(ok?'ok':'no');
+        fxAnswer(b, ok, panel);
         Array.prototype.forEach.call(box.children,function(c){ if(c.textContent===it.right) c.className='opt ok'; c.disabled=true; });
         afterAnswer(panel, ok, ok?'':('الصح: '+it.right));
       };
@@ -208,10 +304,10 @@
           b.classList.add('done'); b.disabled = true;
           var lb = leftCol.querySelector('[data-left="'+CSS.escape(left)+'"]');
           if(lb){ lb.classList.add('done'); lb.disabled = true; }
-          score++; doneCount++; play('ok');
+          score++; doneCount++; play('ok'); fxAnswer(b, true, panel);
           if(doneCount === items.length) finishPairs(panel, items.length, mistakes);
         } else {
-          mistakes++; play('no');
+          mistakes++; play('no'); fxAnswer(b, false, panel);
           b.classList.add('bad'); setTimeout(function(){ b.classList.remove('bad'); }, 500);
         }
       }
@@ -230,6 +326,7 @@
   }
 
   function finishPairs(panel,total,mistakes){
+    fxWin();
     setTimeout(function(){
       app.innerHTML='';
       app.appendChild(header(SRC.title||''));
@@ -247,7 +344,7 @@
   }
 
   function finish(){
-    play('end');
+    play('end'); fxWin();
     app.innerHTML='';
     app.appendChild(header(SRC.title||''));
     var p = el('div','panel res');
