@@ -7,14 +7,15 @@
   if (!ex && !qs && !vd) return;
 
   var CSS = ''
-    + '.gamebar{flex-wrap:wrap;max-width:calc(100vw - 24px)}'
+    + '.lm-row{position:fixed;left:8px;right:8px;bottom:78px;z-index:9001;display:flex;gap:8px;justify-content:center}'
+    + '.lm-row .lm-btn{flex:1 1 0;max-width:150px;justify-content:center}'
     + '.lm-btn{display:inline-flex;align-items:center;gap:6px;font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:14px;'
     + 'color:#0a1f55;background:linear-gradient(135deg,#bfe0ff,#7cc4ff);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;'
     + 'box-shadow:0 6px 16px rgba(0,0,0,.35)}'
     + '.lm-btn.qs{background:linear-gradient(135deg,#ffe9a8,#ffd84d)}'
     + '.lm-btn.vd{background:linear-gradient(135deg,#c7f9d8,#63d69a)}'
     + '.lm-btn:active{transform:scale(.98)}'
-    + '@media(max-width:600px){.lm-btn{font-size:12.5px;padding:7px 11px;gap:4px}}'
+    + '@media(max-width:600px){.lm-btn{font-size:12.5px;padding:8px 10px;gap:4px}.lm-row{bottom:72px}}'
     + '.lm-fab{position:fixed;left:12px;bottom:64px;z-index:9990}'
     + '.lm-wrap{position:fixed;inset:0;z-index:99995;display:none;background:rgba(3,12,40,.96);'
     + 'font-family:Cairo,Tahoma,sans-serif}'
@@ -90,21 +91,27 @@
   if (qs) mk('qs', '📝 الأسئلة', function () { openDoc('questions'); });
   if (vd) mk('vd', '🎬 الفيديو', openVideo);
 
+  var row = null;
   function place() {
     var bar = document.querySelector('.gamebar');
-    btns.forEach(function (b) {
-      if (bar) { b.classList.remove('lm-fab'); if (b.parentNode !== bar) bar.appendChild(b); }
-      else {
-        b.classList.add('lm-fab');
-        b.style.bottom = (64 + btns.indexOf(b) * 52) + 'px';
-        if (!b.isConnected) document.body.appendChild(b);
+    btns.forEach(function (b) { b.classList.remove('lm-fab'); });
+    if (bar) {
+      if (!row) {
+        row = document.createElement('div'); row.className = 'lm-row';
+        document.body.appendChild(row);
       }
-    });
+      btns.forEach(function (b) { if (b.parentNode !== row) row.appendChild(b); });
+    } else {
+      btns.forEach(function (b, i) {
+        b.classList.add('lm-fab'); b.style.bottom = (64 + i * 52) + 'px';
+        if (!b.isConnected) document.body.appendChild(b);
+      });
+    }
   }
   var tries = 0;
   var iv = setInterval(function () {
     place();
-    var ok = btns.every(function (b) { return b.isConnected && (b.parentNode === document.querySelector('.gamebar') || b.classList.contains('lm-fab')); });
+    var ok = btns.every(function (b) { return b.isConnected && ((row && b.parentNode === row) || b.classList.contains('lm-fab')); });
     if (ok || ++tries > 20) clearInterval(iv);
   }, 250);
   place();
