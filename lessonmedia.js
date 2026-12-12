@@ -43,9 +43,7 @@
     var t = (kind === 'questions') ? 'أسئلة الدرس — ' : 'شرح الدرس — ';
     var abs = new URL(u, location.href).href;
     var v = '../assets/explain/viewer.html?f=' + encodeURIComponent(abs) + '&t=' + encodeURIComponent(t + (S.title || ''));
-    var a = document.createElement('a');
-    a.href = v; a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); a.remove();
+    location.href = v;
   }
 
   var panel = null, frame = null, alt = null;

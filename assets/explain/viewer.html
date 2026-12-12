@@ -12,6 +12,7 @@
   header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.07);
          border-bottom:2px solid rgba(124,196,255,.5)}
   header .t{flex:1;font-weight:900;font-size:15px;color:#dff0ff;line-height:1.4}
+  header a#back{background:rgba(255,255,255,.16);color:#dff0ff}
   header a{flex:0 0 auto;text-decoration:none;font-weight:900;font-size:12.5px;color:var(--navy);
            background:linear-gradient(135deg,#ffe9a8,var(--gold));border-radius:999px;padding:8px 14px}
   .body{height:calc(100% - 58px);display:flex;flex-direction:column}
@@ -22,6 +23,7 @@
 <body>
 <header>
   <div class="t" id="ttl">ملف الدرس</div>
+  <a id="back" href="#" onclick="if(history.length>1){history.back();return false;}">رجوع</a>
   <a id="dl" href="#" target="_blank" rel="noopener">فتح / تحميل</a>
 </header>
 <div class="body">
