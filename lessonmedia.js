@@ -41,11 +41,20 @@
 
   // ملفات السلايدات: تفتح في تاب جديد (الآيفون مايعرضش PDF جوه iframe)
   function absUrl(u) { return new URL(u, location.href).href; }
-  // الزرار الأساسي: ملف البوربوينت نفسه (المتصفح بيفتحه بـ PowerPoint على الموبايل)
+  // الزرار الأساسي: تنزيل ملف البوربوينت نفسه (سمة download + ميم-تايب صح)
   function openPptx(kind) {
     var m = (kind === 'questions') ? qs : ex;
     var u = m && (m.pptx || m.pdf);
-    if (u) location.href = absUrl(u);
+    if (!u) return;
+    var slug = (location.pathname.split('/').filter(Boolean).pop() || 'lesson');
+    var name = (kind === 'questions' ? 'اسئلة' : 'شرح') + '-' + slug + '.pptx';
+    var a = document.createElement('a');
+    a.href = absUrl(u);
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
   // الخيار التاني: عرض السلايدات جوه الصفحة
   function openSlides(kind) {
