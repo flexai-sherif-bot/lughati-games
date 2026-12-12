@@ -49,6 +49,10 @@
     pages.forEach(function (p, i) {
       var src = (typeof p === 'string') ? p : (p.src || '');
       var label = (typeof p === 'string') ? '' : (p.label || '');
+      if (!label) {
+        var mm = String(src).match(/-p(\d+)\.(jpg|jpeg|png|webp)$/i);
+        if (mm) label = 'ص' + String(mm[1]).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+      }
       var im = document.createElement('img');
       im.className = 'lp-img'; im.loading = 'lazy'; im.src = src; im.alt = label || ('صفحة ' + (i + 1));
       im.addEventListener('click', function () {
