@@ -1,19 +1,20 @@
-// ===== الشرح والفيديو: زرارين في صفحة الدرس =====
+// ===== الشرح / الأسئلة / الفيديو: زراير في صفحة الدرس =====
 (function () {
   var S = window.LESSON_SRC || {};
   var M = S.media || null;
   if (!M) return;
-  var ex = M.explain || null, vd = M.video || null;
-  if (!ex && !vd) return;
+  var ex = M.explain || null, qs = M.questions || null, vd = M.video || null;
+  if (!ex && !qs && !vd) return;
 
   var CSS = ''
+    + '.gamebar{flex-wrap:wrap;max-width:calc(100vw - 24px)}'
     + '.lm-btn{display:inline-flex;align-items:center;gap:6px;font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:14px;'
     + 'color:#0a1f55;background:linear-gradient(135deg,#bfe0ff,#7cc4ff);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;'
-    + 'box-shadow:0 6px 16px rgba(0,0,0,.35);margin-inline-start:8px}'
+    + 'box-shadow:0 6px 16px rgba(0,0,0,.35)}'
+    + '.lm-btn.qs{background:linear-gradient(135deg,#ffe9a8,#ffd84d)}'
     + '.lm-btn.vd{background:linear-gradient(135deg,#c7f9d8,#63d69a)}'
     + '.lm-btn:active{transform:scale(.98)}'
-    + '.lm-row{position:fixed;top:62px;left:12px;z-index:9001;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 24px)}'
-    + '@media(max-width:600px){.lm-row{top:56px;left:8px;gap:6px}.lm-btn{font-size:13px;padding:8px 13px}}'
+    + '@media(max-width:600px){.lm-btn{font-size:12.5px;padding:7px 11px;gap:4px}}'
     + '.lm-fab{position:fixed;left:12px;bottom:64px;z-index:9990}'
     + '.lm-wrap{position:fixed;inset:0;z-index:99995;display:none;background:rgba(3,12,40,.96);'
     + 'font-family:Cairo,Tahoma,sans-serif}'
@@ -25,8 +26,6 @@
     + 'width:38px;height:38px;cursor:pointer;flex:0 0 auto}'
     + '.lm-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#04102f}'
     + '.lm-body iframe{display:block;width:100%;height:100%;border:0;background:#fff}'
-    + '.lm-note{color:#bfe0ff;font-weight:800;font-size:12.5px;text-align:center;padding:10px 12px}'
-    + '.lm-note a{color:#ffe9a8}'
     + '.lm-alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 10px;background:rgba(255,255,255,.05)}'
     + '.lm-alt a{display:inline-block;text-decoration:none;font-weight:900;font-size:12.5px;color:#0a1f55;'
     + 'background:#ffd84d;border-radius:999px;padding:7px 14px}';
@@ -35,7 +34,14 @@
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  var panel = null, frame = null, alt = null, row = null;
+  // ملفات السلايدات: تفتح في تاب جديد (الآيفون مايعرضش PDF جوه iframe)
+  function openDoc(kind) {
+    var m = (kind === 'questions') ? qs : ex;
+    var u = (m && m.pdf) || (m && m.pptx);
+    if (u) window.open(u, '_blank', 'noopener');
+  }
+
+  var panel = null, frame = null, alt = null;
   function build() {
     var wrap = document.createElement('div'); wrap.className = 'lm-wrap';
     var head = document.createElement('div'); head.className = 'lm-head';
@@ -57,78 +63,48 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     return wrap;
   }
-  function openPdf() {
-    var u = (ex && ex.pdf) || (ex && ex.pptx);
-    if (u) window.open(u, '_blank', 'noopener');
-  }
-  function open(kind) {
-    if (panel === null && kind !== 'explain') panel = build();
+  function openVideo() {
+    if (!panel) panel = build();
     var title = panel.querySelector('.lm-title');
     while (alt.firstChild) alt.removeChild(alt.firstChild);
-    if (kind === 'video') {
-      title.textContent = '🎬 فيديو الدرس — ' + (S.title || '');
-      frame.src = vd.embed || vd.file;
-      if (vd.file) {
-        var a = document.createElement('a');
-        a.href = vd.file; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'فتح الفيديو في تاب جديد';
-        alt.appendChild(a);
-      }
-    } else {
-      title.textContent = '📊 شرح الدرس — ' + (S.title || '');
-      frame.src = ex.pdf || '';
-      if (ex.pdf) {
-        var b = document.createElement('a');
-        b.href = ex.pdf; b.target = '_blank'; b.rel = 'noopener';
-        b.textContent = 'فتح الشرح في تاب جديد';
-        alt.appendChild(b);
-      }
-      if (ex.pptx) {
-        var c = document.createElement('a');
-        c.href = ex.pptx; c.download = '';
-        c.textContent = 'تحميل البوربوينت';
-        alt.appendChild(c);
-      }
+    title.textContent = '🎬 فيديو الدرس — ' + (S.title || '');
+    frame.src = vd.embed || vd.file;
+    if (vd.file) {
+      var a = document.createElement('a');
+      a.href = vd.file; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'فتح الفيديو في تاب جديد';
+      alt.appendChild(a);
     }
     panel.classList.add('on');
   }
   function close() { if (panel) { panel.classList.remove('on'); frame.src = 'about:blank'; } }
 
   var btns = [];
-  if (ex) {
-    var b1 = document.createElement('button');
-    b1.className = 'lm-btn'; b1.type = 'button'; b1.innerHTML = '📊 الشرح';
-    b1.addEventListener('click', openPdf);
-    btns.push(b1);
+  function mk(cls, label, fn) {
+    var b = document.createElement('button');
+    b.className = 'lm-btn' + (cls ? ' ' + cls : ''); b.type = 'button';
+    b.innerHTML = label; b.addEventListener('click', fn);
+    btns.push(b); return b;
   }
-  if (vd) {
-    var b2 = document.createElement('button');
-    b2.className = 'lm-btn vd'; b2.type = 'button'; b2.innerHTML = '🎬 الفيديو';
-    b2.addEventListener('click', function () { open('video'); });
-    btns.push(b2);
-  }
+  if (ex) mk('', '📊 الشرح', function () { openDoc('explain'); });
+  if (qs) mk('qs', '📝 الأسئلة', function () { openDoc('questions'); });
+  if (vd) mk('vd', '🎬 الفيديو', openVideo);
 
   function place() {
     var bar = document.querySelector('.gamebar');
-    btns.forEach(function (b) { b.classList.remove('lm-fab'); });
-    if (bar) {
-      if (!row) {
-        row = document.createElement('div'); row.className = 'lm-row';
-        if (bar.parentNode) bar.parentNode.insertBefore(row, bar.nextSibling);
-        else document.body.insertBefore(row, document.body.firstChild);
-      }
-      btns.forEach(function (b) { if (b.parentNode !== row) row.appendChild(b); });
-    } else {
-      btns.forEach(function (b, i) {
-        b.classList.add('lm-fab'); b.style.bottom = (64 + i * 52) + 'px';
+    btns.forEach(function (b) {
+      if (bar) { b.classList.remove('lm-fab'); if (b.parentNode !== bar) bar.appendChild(b); }
+      else {
+        b.classList.add('lm-fab');
+        b.style.bottom = (64 + btns.indexOf(b) * 52) + 'px';
         if (!b.isConnected) document.body.appendChild(b);
-      });
-    }
+      }
+    });
   }
   var tries = 0;
   var iv = setInterval(function () {
     place();
-    var ok = btns.every(function (b) { return b.isConnected; }) && (!row || btns.every(function (b) { return b.parentNode === row; }));
+    var ok = btns.every(function (b) { return b.isConnected && (b.parentNode === document.querySelector('.gamebar') || b.classList.contains('lm-fab')); });
     if (ok || ++tries > 20) clearInterval(iv);
   }, 250);
   place();
