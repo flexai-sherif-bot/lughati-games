@@ -83,7 +83,7 @@ button[disabled]{opacity:.6;cursor:wait}
     <button id="b" type="submit">دخول</button>
   </form>
   <div class="msg" id="m"></div>
-  <div class="foot">الصفحة محمية بكلمة سر للمعلم والطلاب.<br>بعد الدخول مرة واحدة، يفضل الجهاز مفتوحًا.</div>
+  <div class="foot">الصفحة محمية بكلمة سر للمعلم والطلاب.<br>بعد الدخول، الجلسة تفضل مفتوحة ساعة من آخر استخدام، وبعدها يطلب كلمة السر تاني.</div>
 </div>
 <script>
 var HASHES=["612d8026dde179b4122a5bb6a2c452156e363d29d0029eb444d67e5d339fd7c4","e0bc60c82713f64ef8a57c0c40d02ce24fd0141d5cc3086259c19b1e62a62bea"];
@@ -105,7 +105,7 @@ document.getElementById('f').addEventListener('submit',async function(e){
   var h=await sha256(v.trim());
   if(h===null){m.textContent='المتصفح لا يدعم التحقق هنا. افتح الصفحة على https.';b.disabled=false;return;}
   if(HASHES.indexOf(h)>-1){
-    try{localStorage.setItem(KEY,h);}catch(err){}
+    try{localStorage.setItem(KEY,JSON.stringify({v:h,t:Date.now()}));}catch(err){}
     m.className='msg ok';m.textContent='تم الدخول... جارٍ التحويل';
     location.replace(go());
   }else{
@@ -114,7 +114,10 @@ document.getElementById('f').addEventListener('submit',async function(e){
     document.getElementById('p').focus();
   }
 });
-try{ if(HASHES.indexOf(localStorage.getItem(KEY))>-1){location.replace(go());} }catch(err){}
+try{
+  var _s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(_s&&_s.v&&HASHES.indexOf(_s.v)>-1&&(Date.now()-_s.t)<3600000){location.replace(go());}
+}catch(err){}
 </script>
 </body>
 </html>
