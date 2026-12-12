@@ -16,8 +16,8 @@
     + '.lm-btn.vd{background:linear-gradient(135deg,#c7f9d8,#63d69a)}'
     + '.lm-btn:active{transform:scale(.97)}'
     + '.lm-mini{display:flex;flex-direction:column;gap:4px;align-items:center}'
-    + '.lm-mini a{font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:9.5px;color:#bfe0ff;text-decoration:none;'
-    + 'background:rgba(4,16,47,.7);border:1px solid rgba(124,196,255,.35);border-radius:10px;padding:3px 6px;text-align:center;max-width:70px}'
+    + '.lm-mini a{font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:9.5px;white-space:nowrap;color:#bfe0ff;text-decoration:none;'
+    + 'background:rgba(4,16,47,.7);border:1px solid rgba(124,196,255,.35);border-radius:10px;padding:3px 7px;text-align:center}'
     + '@media(min-width:900px){.lm-bar{top:64px;left:14px}.lm-btn{font-size:13px;min-width:86px;padding:10px 12px;border-radius:16px}'
     + '.lm-mini a{font-size:11px;max-width:96px}}'
     + '.lm-wrap{position:fixed;inset:0;z-index:99995;display:none;background:rgba(3,12,40,.96);font-family:Cairo,Tahoma,sans-serif}'
@@ -119,7 +119,7 @@
     row = document.createElement('div'); row.className = 'lm-row';
     mini = document.createElement('div'); mini.className = 'lm-mini';
     btns.forEach(function (b) { row.appendChild(b); });
-    [['explain', 'السلايدات جوه الصفحة: الشرح'], ['questions', 'الأسئلة']].forEach(function (p) {
+    [['explain', 'سلايدات الشرح'], ['questions', 'سلايدات الأسئلة']].forEach(function (p) {
       var m = (p[0] === 'questions') ? qs : ex;
       if (!m) return;
       var a = document.createElement('a');
