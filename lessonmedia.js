@@ -9,6 +9,10 @@
   var CSS = ''
     + '.lm-row{position:fixed;left:8px;right:8px;bottom:78px;z-index:9001;display:flex;gap:8px;justify-content:center}'
     + '.lm-row .lm-btn{flex:1 1 0;max-width:150px;justify-content:center}'
+    + '.lm-mini{position:fixed;left:8px;right:8px;bottom:120px;z-index:9000;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}'
+    + '.lm-mini a{font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:11.5px;color:#bfe0ff;text-decoration:none;'
+    + 'background:rgba(4,16,47,.55);border:1px solid rgba(124,196,255,.35);border-radius:999px;padding:4px 10px}'
+    + '@media(max-width:600px){.lm-mini{bottom:112px}}'
     + '.lm-btn{display:inline-flex;align-items:center;gap:6px;font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:14px;'
     + 'color:#0a1f55;background:linear-gradient(135deg,#bfe0ff,#7cc4ff);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;'
     + 'box-shadow:0 6px 16px rgba(0,0,0,.35)}'
@@ -36,14 +40,20 @@
   document.head.appendChild(st);
 
   // ملفات السلايدات: تفتح في تاب جديد (الآيفون مايعرضش PDF جوه iframe)
-  function openDoc(kind) {
+  function absUrl(u) { return new URL(u, location.href).href; }
+  // الزرار الأساسي: ملف البوربوينت نفسه (المتصفح بيفتحه بـ PowerPoint على الموبايل)
+  function openPptx(kind) {
     var m = (kind === 'questions') ? qs : ex;
-    var u = (m && m.pdf) || (m && m.pptx);
+    var u = m && (m.pptx || m.pdf);
+    if (u) location.href = absUrl(u);
+  }
+  // الخيار التاني: عرض السلايدات جوه الصفحة
+  function openSlides(kind) {
+    var m = (kind === 'questions') ? qs : ex;
+    var u = m && (m.pdf || m.pptx);
     if (!u) return;
     var t = (kind === 'questions') ? 'أسئلة الدرس — ' : 'شرح الدرس — ';
-    var abs = new URL(u, location.href).href;
-    var v = '../assets/explain/viewer.html?f=' + encodeURIComponent(abs) + '&t=' + encodeURIComponent(t + (S.title || ''));
-    location.href = v;
+    location.href = '../assets/explain/viewer.html?f=' + encodeURIComponent(absUrl(u)) + '&t=' + encodeURIComponent(t + (S.title || ''));
   }
 
   var panel = null, frame = null, alt = null;
@@ -91,11 +101,11 @@
     b.innerHTML = label; b.addEventListener('click', fn);
     btns.push(b); return b;
   }
-  if (ex) mk('', '📊 الشرح', function () { openDoc('explain'); });
-  if (qs) mk('qs', '📝 الأسئلة', function () { openDoc('questions'); });
+  if (ex) mk('', '📊 الشرح', function () { openPptx('explain'); });
+  if (qs) mk('qs', '📝 الأسئلة', function () { openPptx('questions'); });
   if (vd) mk('vd', '🎬 الفيديو', openVideo);
 
-  var row = null;
+  var row = null, mini = null;
   function place() {
     var bar = document.querySelector('.gamebar');
     btns.forEach(function (b) { b.classList.remove('lm-fab'); });
@@ -103,6 +113,16 @@
       if (!row) {
         row = document.createElement('div'); row.className = 'lm-row';
         document.body.appendChild(row);
+        mini = document.createElement('div'); mini.className = 'lm-mini';
+        [['explain', 'السلايدات جوه الصفحة: الشرح'], ['questions', 'الأسئلة']].forEach(function (p) {
+          var m = (p[0] === 'questions') ? qs : ex;
+          if (!m) return;
+          var a = document.createElement('a');
+          a.href = '#'; a.textContent = p[1];
+          a.addEventListener('click', function (e) { e.preventDefault(); openSlides(p[0]); });
+          mini.appendChild(a);
+        });
+        if (mini.childNodes.length) document.body.appendChild(mini);
       }
       btns.forEach(function (b) { if (b.parentNode !== row) row.appendChild(b); });
     } else {
