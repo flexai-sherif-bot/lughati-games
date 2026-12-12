@@ -61,6 +61,16 @@ body{
 .hero-fig .mini.m1{bottom:-14px;left:-8px}
 .hero-fig .frame > img.mini.m2{top:-16px;right:-10px;width:74px;height:74px}
 .hero-fig .frame > img.mini.m1{bottom:-14px;left:-8px}
+.about{position:relative;z-index:2;display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:center;
+  border-radius:26px;padding:18px;margin-bottom:24px;
+  background:linear-gradient(160deg,rgba(255,216,77,.14),rgba(255,255,255,.05));
+  border:2px solid rgba(255,216,77,.55);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.about-fig{position:relative;z-index:2}
+.about-fig img{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #ffd84d;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.about-txt{position:relative;z-index:2;text-align:center}
+.about-h{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(22px,3.6vw,32px);color:#ffd84d;margin-bottom:10px;
+  text-shadow:0 0 14px rgba(255,216,77,.35)}
+.about-txt p{margin:0;color:#e8f0ff;font-weight:700;line-height:1.95;font-size:clamp(14px,2vw,17px)}
 .grade{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,4.6vw,38px);color:#ffd84d;margin:34px 0 6px;
   text-shadow:0 0 18px rgba(255,216,77,.35);border-bottom:3px solid rgba(255,216,77,.35);padding-bottom:8px}
 .term{font-size:19px;color:#ffe9a8;margin:18px 0 6px;font-weight:900}
@@ -112,6 +122,7 @@ body{
 footer{margin-top:34px;text-align:center;color:#c9dcff;font-size:14px;line-height:2;position:relative;z-index:2}
 footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
 @media (max-width:760px){
+  .about{grid-template-columns:1fr;padding:14px}
   .hero{grid-template-columns:1fr;padding:18px 14px 20px}
   .hero-fig{order:-1}
   .hero-fig .frame{max-width:240px}
@@ -141,10 +152,18 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
     </div>
     <div class="hero-fig">
       <div class="frame">
-        <img src="img/t1-7c1ee2.webp?v=7c1ee233" alt="أ/ شريف الدمرداش">
+        <img src="img/teacher-1.webp?v=15b99031" alt="أ/ شريف الدمرداش">
         <img class="mini m1" src="img/t2-918d03.webp?v=918d0341" alt="">
         <img class="mini m2" src="img/t3-e0ba4e.webp?v=e0ba4ec9" alt="">
       </div>
+    </div>
+  </div>
+  <div class="about">
+    <div class="about-fig"><img src="img/teacher-2.webp?v=e4f7649a" alt="أ/ شريف الدمرداش"></div>
+    <div class="about-txt">
+      <div class="about-h">عن المعلّم</div>
+      <p>أ/ شريف الدمرداش — معلّم اللغة العربية. الموقع ده بيحوّل كل دروس «لغتي الجميلة» للصفوف من الأول للسادس الابتدائي (الترمين الأول والتاني) لألعاب وأنشطة تفاعلية، عشان الطالب يتعلّم وهو بيلعب، ويتابع دروسه درسًا درسًا مع أسئلة ممتعة ونجوم يجمعها.</p>
+      <div class="chips"><span class="chip">لغتي الجميلة</span><span class="chip">من الأول للسادس</span><span class="chip">الترمين</span></div>
     </div>
   </div>
 <div class="search"><input id="lesson-q" type="search" placeholder="ابحث باسم الدرس أو الصف..." aria-label="بحث"><span class="search-count" id="lesson-count"></span></div>
