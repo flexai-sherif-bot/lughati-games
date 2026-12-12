@@ -165,12 +165,18 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
   var cnt=document.getElementById('lesson-count');
   if(!q||!res) return;
   function norm(t){ return (t||'').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); }
-  var DATA=LESSON_INDEX.map(function(x){ return {t:x[0],s:x[1],g:x[2],n:norm(x[0]+' '+x[2])}; });
+  var DATA=null;
+  function data(){
+    if(DATA) return DATA;
+    var src=window.LESSON_INDEX||[];
+    DATA=src.map(function(x){ return {t:x[0],s:x[1],g:x[2],n:norm(x[0]+' '+x[2])}; });
+    return DATA;
+  }
   function run(){
     var t=norm(q.value.trim());
     res.innerHTML='';
     if(!t){ res.style.display='none'; if(cnt)cnt.textContent=''; if(nores)nores.style.display='none'; return; }
-    var hits=DATA.filter(function(d){ return d.n.indexOf(t)>-1; }).slice(0,12);
+    var hits=data().filter(function(d){ return d.n.indexOf(t)>-1; }).slice(0,12);
     res.style.display = hits.length ? 'grid' : 'none';
     hits.forEach(function(h){
       var a=document.createElement('a');
