@@ -150,7 +150,12 @@
       var c = getComputedStyle(d);
       if (c.position === 'fixed' && d.getBoundingClientRect().height >= window.innerHeight * 0.85) app = d;
     });
-    if (app) { app.style.top = '46px'; app.style.height = 'calc(100% - 46px)'; }
+    if (app) {
+      app.style.top = '46px';
+      app.style.height = 'calc(100vh - 46px)';
+      app.style.minHeight = '0';
+      app.style.maxHeight = 'calc(100vh - 46px)';
+    }
   }
   mobileLayout();
   window.addEventListener('resize', function () {
@@ -163,7 +168,10 @@
         var c = getComputedStyle(d);
         if (c.position === 'fixed' && d.getBoundingClientRect().height >= window.innerHeight * 0.85) app = d;
       });
-      if (app) { app.style.top = ''; app.style.height = ''; }
+      if (app) {
+        app.style.top = ''; app.style.height = '';
+        app.style.minHeight = ''; app.style.maxHeight = '';
+      }
     } else mobileLayout();
   });
 })();
