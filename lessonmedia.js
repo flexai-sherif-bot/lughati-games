@@ -39,7 +39,13 @@
   function openDoc(kind) {
     var m = (kind === 'questions') ? qs : ex;
     var u = (m && m.pdf) || (m && m.pptx);
-    if (u) window.open(u, '_blank', 'noopener');
+    if (!u) return;
+    var t = (kind === 'questions') ? 'أسئلة الدرس — ' : 'شرح الدرس — ';
+    var abs = new URL(u, location.href).href;
+    var v = '../assets/explain/viewer.html?f=' + encodeURIComponent(abs) + '&t=' + encodeURIComponent(t + (S.title || ''));
+    var a = document.createElement('a');
+    a.href = v; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
   }
 
   var panel = null, frame = null, alt = null;
