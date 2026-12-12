@@ -12,6 +12,8 @@
     + 'box-shadow:0 6px 16px rgba(0,0,0,.35);margin-inline-start:8px}'
     + '.lm-btn.vd{background:linear-gradient(135deg,#c7f9d8,#63d69a)}'
     + '.lm-btn:active{transform:scale(.98)}'
+    + '.lm-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px 2px}'
+    + '@media(max-width:600px){.lm-row{padding:8px 8px 0}.lm-btn{font-size:13px;padding:9px 14px}}'
     + '.lm-fab{position:fixed;left:12px;bottom:64px;z-index:9990}'
     + '.lm-wrap{position:fixed;inset:0;z-index:99995;display:none;background:rgba(3,12,40,.96);'
     + 'font-family:Cairo,Tahoma,sans-serif}'
@@ -33,7 +35,7 @@
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  var panel = null, frame = null, alt = null;
+  var panel = null, frame = null, alt = null, row = null;
   function build() {
     var wrap = document.createElement('div'); wrap.className = 'lm-wrap';
     var head = document.createElement('div'); head.className = 'lm-head';
@@ -55,8 +57,12 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     return wrap;
   }
+  function openPdf() {
+    var u = (ex && ex.pdf) || (ex && ex.pptx);
+    if (u) window.open(u, '_blank', 'noopener');
+  }
   function open(kind) {
-    if (!panel) panel = build();
+    if (panel === null && kind !== 'explain') panel = build();
     var title = panel.querySelector('.lm-title');
     while (alt.firstChild) alt.removeChild(alt.firstChild);
     if (kind === 'video') {
@@ -92,7 +98,7 @@
   if (ex) {
     var b1 = document.createElement('button');
     b1.className = 'lm-btn'; b1.type = 'button'; b1.innerHTML = '📊 الشرح';
-    b1.addEventListener('click', function () { open('explain'); });
+    b1.addEventListener('click', openPdf);
     btns.push(b1);
   }
   if (vd) {
@@ -104,12 +110,26 @@
 
   function place() {
     var bar = document.querySelector('.gamebar');
-    btns.forEach(function (b, i) {
-      if (bar) { b.classList.remove('lm-fab'); if (!b.isConnected) bar.appendChild(b); }
-      else { b.classList.add('lm-fab'); b.style.bottom = (64 + i * 52) + 'px'; if (!b.isConnected) document.body.appendChild(b); }
-    });
+    btns.forEach(function (b) { b.classList.remove('lm-fab'); });
+    if (bar) {
+      if (!row) {
+        row = document.createElement('div'); row.className = 'lm-row';
+        if (bar.parentNode) bar.parentNode.insertBefore(row, bar.nextSibling);
+        else document.body.insertBefore(row, document.body.firstChild);
+      }
+      btns.forEach(function (b) { if (b.parentNode !== row) row.appendChild(b); });
+    } else {
+      btns.forEach(function (b, i) {
+        b.classList.add('lm-fab'); b.style.bottom = (64 + i * 52) + 'px';
+        if (!b.isConnected) document.body.appendChild(b);
+      });
+    }
   }
   var tries = 0;
-  var iv = setInterval(function () { place(); if (btns.every(function (b) { return b.isConnected; }) || ++tries > 20) clearInterval(iv); }, 250);
+  var iv = setInterval(function () {
+    place();
+    var ok = btns.every(function (b) { return b.isConnected; }) && (!row || btns.every(function (b) { return b.parentNode === row; }));
+    if (ok || ++tries > 20) clearInterval(iv);
+  }, 250);
   place();
 })();
