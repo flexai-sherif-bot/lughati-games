@@ -12,7 +12,7 @@
   header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.07);
          border-bottom:2px solid rgba(124,196,255,.5)}
   header .t{flex:1;font-weight:900;font-size:15px;color:#dff0ff;line-height:1.4}
-  header a#back{background:rgba(255,255,255,.16);color:#dff0ff}
+  header a#back{background:rgba(124,196,255,.28);color:#eaf6ff;border:1px solid rgba(124,196,255,.6)}
   header a{flex:0 0 auto;text-decoration:none;font-weight:900;font-size:12.5px;color:var(--navy);
            background:linear-gradient(135deg,#ffe9a8,var(--gold));border-radius:999px;padding:8px 14px}
   .body{height:calc(100% - 58px);display:flex;flex-direction:column}
@@ -36,7 +36,10 @@
   if (f) {
     document.getElementById('ttl').textContent = t;
     document.getElementById('dl').href = f;
-    document.getElementById('fr').src = f;
+    // آيفون/آيباد مابيعرضوش PDF جوه iframe — بنفتحه على طول
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) { location.replace(f); }
+    else { document.getElementById('fr').src = f; }
   }
 </script>
 </body>
