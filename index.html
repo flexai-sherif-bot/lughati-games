@@ -88,6 +88,25 @@ body{
   filter:drop-shadow(0 0 14px rgba(255,216,77,.8)) drop-shadow(0 0 30px rgba(251,133,0,.55));
   animation:nafsPulse 2.6s ease-in-out infinite alternate}
 @keyframes nafsPulse{from{filter:drop-shadow(0 0 10px rgba(255,216,77,.6))}to{filter:drop-shadow(0 0 22px rgba(251,133,0,.9))}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px auto 16px;max-width:900px}
+.tabbtn{font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;cursor:pointer;
+  color:#ffe9a8;background:rgba(255,255,255,.08);border:2px solid rgba(255,216,77,.45);
+  border-radius:999px;padding:11px 24px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.tabbtn.on{color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);border-color:#ffd84d;
+  box-shadow:0 10px 24px rgba(255,183,3,.45)}
+.pane{display:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:6px 0 10px}
+.pane.on{display:grid}
+.ncard{position:relative;border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;
+  background:linear-gradient(155deg,#0a2a8a 0%,#061a4d 100%);border:2px solid #ffd84d;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.ncard b{font-size:17px;font-weight:900;color:#fff;text-align:center}
+.nmeta{display:inline-block;align-self:center;background:#ffd84d;color:#0a1f55;font-weight:900;border-radius:999px;padding:3px 12px;font-size:12.5px}
+.nlink{display:block;text-decoration:none;color:#fff;font-weight:800;font-size:14px;text-align:center;
+  background:rgba(255,255,255,.10);border:1.5px solid rgba(255,216,77,.35);border-radius:12px;padding:9px 10px}
+.nlink:active{transform:scale(.99)}
+.results{max-width:760px;margin:0 auto 8px;display:grid;gap:8px}
+.results a{display:block;text-decoration:none;color:#fff;font-weight:800;font-size:14.5px;
+  background:rgba(255,255,255,.09);border:1.5px solid rgba(255,216,77,.4);border-radius:14px;padding:10px 14px}
+.results a span{color:#bfe0ff;font-weight:700;font-size:12.5px;margin-inline-start:8px}
 footer{margin-top:34px;text-align:center;color:#c9dcff;font-size:14px;line-height:2;position:relative;z-index:2}
 footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
 @media (max-width:760px){
@@ -127,717 +146,10 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
     </div>
   </div>
 <div class="search"><input id="lesson-q" type="search" placeholder="ابحث باسم الدرس أو الصف..." aria-label="بحث"><span class="search-count" id="lesson-count"></span></div>
-<div class="chips" style="margin:14px auto 4px;max-width:980px"><a class="chip" href="idx-00712c.html">فهرس الأول الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-ba7297.html">فهرس الأول الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-55bcfe.html">فهرس أول ابتدائي (نافس) — نافس</a><a class="chip" href="idx-6d2461.html">فهرس الثاني الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-912d4b.html">فهرس الثاني الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-3269ee.html">فهرس ثاني ابتدائي (نافس) — نافس</a><a class="chip" href="idx-acfc6d.html">فهرس الثالث الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-f40a74.html">فهرس الثالث الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-b6d993.html">فهرس ثالث ابتدائي (نافس) — نافس</a><a class="chip" href="idx-bb1f38.html">فهرس الرابع الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-4d8c13.html">فهرس الرابع الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-9404e1.html">فهرس رابع ابتدائي (نافس) — نافس</a><a class="chip" href="idx-eb7eae.html">فهرس الخامس الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-9fb9e0.html">فهرس الخامس الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-a55ebc.html">فهرس خامس ابتدائي (نافس) — نافس</a><a class="chip" href="idx-7053a0.html">فهرس السادس الابتدائي — الفصل الدراسي الأول</a><a class="chip" href="idx-3fb6d0.html">فهرس السادس الابتدائي — الفصل الدراسي الثاني</a><a class="chip" href="idx-4b3689.html">فهرس سادس ابتدائي (نافس) — نافس</a></div>
-<div class="nores" id="lesson-nores">مفيش درس بالاسم ده — جرّب كلمة تانية.</div>
-<section class="grade-block"><h2 class="grade">الأول الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-00712c.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">التهيئة والاستعداد</div>
-<div class="grid">
-<a class="card" href="g1-s1-u0-l1/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (١): أسمي الصور والأصوات</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l10/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (١٠): بقية حمامة في الصف وقصة التفاحة المتهورة</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l11/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>القطة وكرات الصوف ونهاية التفاحة المتهورة</b><span class="card-meta">137 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l12/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حبات البطاطس والإخوة الثلاثة</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٢): أقاربي والأكبر والأصغر</b><span class="card-meta">139 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l3/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٣): ألاحظ وأعبر وأرسم</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٤): ألاحظ وأميز وأعبّر</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l5/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٥): ألاحظ وأقارن وأصل</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l6/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٦): أدواتي وأشكالي وألواني</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l7/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٧): أمرر قلمي وقصة قطعة الخشب</b><span class="card-meta">142 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l8/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٨): إطار من قطعة خشب ورَبابٌ والسحاب</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u0-l9/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التهيئة والاستعداد (٩): بقية رَبابٌ والسحاب وقصة حمامة في الصف</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: أسرتي</div>
-<div class="grid">
-<a class="card" href="g1-s1-u1-l0/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>فاتحة الوحدة الأولى: أسرتي</b><span class="card-meta">132 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l1/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: حرف (م)</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: حرف (ب)</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l3/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثالث: حرف (ل)</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الرابع: حرف (د)</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l5/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الخامس: حرف (ن)</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-l6/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس السادس: حرف (ر)</b><span class="card-meta">153 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-madkhal/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة: أسرتي</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u1-taq1/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (١)</b><span class="card-meta">143 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية: مدرستي</div>
-<div class="grid">
-<a class="card" href="g1-s1-u2-l1/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ص)</b><span class="card-meta">169 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-l2/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ف)</b><span class="card-meta">164 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-l3/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (س)</b><span class="card-meta">162 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-l4/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ق)</b><span class="card-meta">173 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-l5/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ت)</b><span class="card-meta">180 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-l6/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ح)</b><span class="card-meta">172 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-madkhal/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة الثانية: مدرستي</b><span class="card-meta">145 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u2-taq2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٢)</b><span class="card-meta">166 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثالثة: مدينتي</div>
-<div class="grid">
-<a class="card" href="g1-s1-u3-l1/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (أ)</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-l2/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ط)</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-l3/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ز)</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (و)</b><span class="card-meta">138 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-l5/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ج)</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-l6/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ش)</b><span class="card-meta">147 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-madkhal/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة الثالثة: مدينتي</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s1-u3-taq3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٣)</b><span class="card-meta">142 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-ba7297.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: صحتي وسلامتي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u1-l1/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ض)</b><span class="card-meta">134 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-l2/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ع)</b><span class="card-meta">120 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-l3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ك)</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-l4/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (خ)</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-l5/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ي)</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-l6/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ذ)</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u1-taqweem4/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٤)</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الرابِعَةُ: صِحَّتي وَسَلامَتي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u4-l1/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: حرف (ض)</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-madkhal/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>فاتحة الوحدة الرابعة: صحتي وسلامتي</b><span class="card-meta">139 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الرابعة: صحتي وسلامتي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u4-l2/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: حرف (ع)</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-l3/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثالث: حرف (ك)</b><span class="card-meta">136 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الرابع: حرف (خ)</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-l5/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الخامس: حرف (ي)</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-l6/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس السادس: حرف (ذ)</b><span class="card-meta">137 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-nasheed/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>نشيد: المرور</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u4-taqweem4/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٤)</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الخامسة: ألعابي وهواياتي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u5-l1/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (هـ)</b><span class="card-meta">138 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u5-l2/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ث)</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u5-l3/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (غ)</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u5-l4/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>حرف (ظ)</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u5-taqweem5/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٥)</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الخامِسَةُ: أَلْعابي وَهِواياتي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u5-nasheed/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة الخامسة: الفاتحة والدليل والمدخل ونشيد بعد الدرس</b><span class="card-meta">205 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة السادسة: صحتي وغذائي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u6-l1/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>طعام ملوث</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u6-l2/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>فيه شفاء</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u6-l3/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>عيادة المريض</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u6-l4/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>أعضاء جسمي</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u6-taqweem6/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٦)</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السادِسَةُ: صِحَّتي وَغَذائي</div>
-<div class="grid">
-<a class="card" href="g1-s2-u6-nasheed/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة السادسة: الفاتحة ودليل الوحدة ومدخلها ونشيد الحليب</b><span class="card-meta">192 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة السابعة: حيوانات</div>
-<div class="grid">
-<a class="card" href="g1-s2-u7-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>التعاون</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u7-l2/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الخروف والذئب</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u7-l3/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>تعلمت درسًا</b><span class="card-meta">147 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u7-l4/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الثعلب والعصفور الصغير</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u7-taqweem7/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٧)</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السابِعَةُ: حَيَوانات</div>
-<div class="grid">
-<a class="card" href="g1-s2-u7-nasheed/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة السابعة: الفاتحة ودليل الوحدة ومدخلها ونشيد النحلة</b><span class="card-meta">196 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثامنة: مناسبات</div>
-<div class="grid">
-<a class="card" href="g1-s2-u8-l1/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>نورة وشهر رمضان</b><span class="card-meta">126 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u8-l2/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ضيف جديد</b><span class="card-meta">124 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u8-l3/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الشجرة الحزينة</b><span class="card-meta">138 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u8-l4/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>يوم الأرض</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g1-s2-u8-taqweem8/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٨)</b><span class="card-meta">129 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الثامِنَةُ: مُناسَبات</div>
-<div class="grid">
-<a class="card" href="g1-s2-u8-nasheed/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة الثامنة: الفاتحة ودليل الوحدة ومدخلها ونشيد أحب العيد</b><span class="card-meta">179 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">أول ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-55bcfe.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g1-reading/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التذوق والأسلوب</div>
-<div class="grid">
-<a class="card" href="nafs-g1-taste/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التذوق والأسلوب</b><span class="card-meta">278 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g1-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade">الثاني الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-6d2461.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الملحق: أنا أقرأ</div>
-<div class="grid">
-<a class="card" href="g2-s1-qiraa/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>أنا أقرأ: نصوص القراءة</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى</div>
-<div class="grid">
-<a class="card" href="g2-s1-u1-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: صلة الرحم</b><span class="card-meta">278 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u1-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: عذرًا يا جدي</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u1-taqweem1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (١): أقاربي</b><span class="card-meta">167 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية</div>
-<div class="grid">
-<a class="card" href="g2-s1-u2-l1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: الصديقان</b><span class="card-meta">299 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u2-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: الجار الصغير</b><span class="card-meta">132 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u2-taq2/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٢)</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثالثة</div>
-<div class="grid">
-<a class="card" href="g2-s1-u3-l1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: مدينتان مقدستان</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u3-l2/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: علم بلادي</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u3-madkhal/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة: وطني السعودية</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u3-taq3/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٣)</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الرابعة</div>
-<div class="grid">
-<a class="card" href="g2-s1-u4-l1/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الأول: رحلة حبة قمح</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u4-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الدرس الثاني: من أنا؟</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s1-u4-taq4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٤)</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">4</div>
-<div class="grid">
-<a class="card" href="g2-s1-u4-madkhal/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة الرابعة: محاصيل من بلادي</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-912d4b.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الخامِسَةُ: آدابٌ وَسُلوكٌ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u5-l0/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ الخامِسَةِ: آدابٌ وَسُلوكٌ</b><span class="card-meta">208 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u5-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: آدابُ الزِّيارةِ</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u5-l2/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الثّاني: إِماطَةُ الأَذى عَنِ الطَّريقِ</b><span class="card-meta">165 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u5-taqweem5/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٥): الوحدة الخامسة</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السّادِسَةُ: آدابُ التَّعامُلِ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u6-l0/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة السادسة: آداب التعامل</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u6-l1/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الرسول ﷺ قدوتي في العفو والتسامح</b><span class="card-meta">159 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u6-l2/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الرسول ﷺ قدوتي في الصدق</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السادِسَةُ: أَدَبُ التَّعامُلِ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u6-taqweem6/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التقويم التجميعي (٦): آداب التعامل</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السّابِعَةُ: اتِّصالاتٌ وَمُواصَلاتٌ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u7-l0/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة السابعة</b><span class="card-meta">149 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u7-l1/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب الجمل والسيارة</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u7-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب وسائل الاتصال</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u7-taqweem7/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٧)</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u7-taqweem7b/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٧) — تتمة</b><span class="card-meta">149 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">نُصوصٌ إِثْرائِيَّةٌ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u8-ithrai/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب النصوص الإثرائية</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الثّامِنَةُ: أُحِبُّ العَمَلَ</div>
-<div class="grid">
-<a class="card" href="g2-s2-u8-l0/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة الثامنة</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u8-l1/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب أحب أن أكون</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u8-l2/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب الطبيبة نورة</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u8-mulhaq/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب أنا أقرأ — ملحق الوحدة الثامنة</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g2-s2-u8-taqweem8/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي الثامن</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">ثاني ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-3269ee.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g2-reading/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التذوق والأسلوب</div>
-<div class="grid">
-<a class="card" href="nafs-g2-taste/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التذوق والأسلوب</b><span class="card-meta">381 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g2-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade">الثالث الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-acfc6d.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ</div>
-<div class="grid">
-<a class="card" href="g3-s1-murajaa/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>أَلْعابُ درس مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الأُولى: التَّعامُلُ مَعَ الآخَرينَ</div>
-<div class="grid">
-<a class="card" href="g3-s1-u1-l0/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ: دَليلُ الوَحْدَةِ، وَالنَّشاطاتُ التَّهْيِئِيَّةُ، وَنَصُّ الاِسْتِماعِ، وَالنَّشيدُ</b><span class="card-meta">157 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u1-l1/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: عادِلٌ في الطَّائِرَةِ</b><span class="card-meta">131 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u1-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الثّاني: عامٌ دِراسِيٌّ جَديدٌ</b><span class="card-meta">131 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u1-l3/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نَموذَجُ اِخْتِبارٍ (١)</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u1-l4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس التَّقْويمُ التَّجْميعِيُّ (١)</b><span class="card-meta">136 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الثّانِيَةُ: رُبوعٌ مِنْ رِباعِ بِلادي</div>
-<div class="grid">
-<a class="card" href="g3-s1-u2-l0/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ: غِلافُ الوَحْدَةِ، دَليلُ الوَحْدَةِ، النَّشاطاتُ التَّهْيِئِيَّةُ، نَصُّ الاِسْتِماعِ، النَّشيدُ</b><span class="card-meta">167 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u2-l1/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: الرِّياضُ وَالمَلِكُ الشُّجاعُ</b><span class="card-meta">159 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u2-l2/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الثّاني: مَصايِفُنا</b><span class="card-meta">153 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u2-l3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نَموذَجُ اِخْتِبارٍ (٢)</b><span class="card-meta">147 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u2-l4/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٢)</b><span class="card-meta">160 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الثّالِثَةُ: أَخْلاقُ المُسْلِم</div>
-<div class="grid">
-<a class="card" href="g3-s1-u3-l0/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ (دَليلُ الوَحْدَةِ - التَّهْيِئَةُ - نَصُّ الاِسْتِماعِ - النَّشيدُ)</b><span class="card-meta">180 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u3-l1/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: التَّعاوُنُ</b><span class="card-meta">184 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u3-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الثّاني: الإِيثارُ</b><span class="card-meta">170 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u3-l3/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نَموذَجُ اخْتِبار (٣)</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u3-l4/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٣)</b><span class="card-meta">162 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الرّابِعَةُ: وَسائِلُ الاتِّصالات</div>
-<div class="grid">
-<a class="card" href="g3-s1-u4-l0/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ الرّابِعَة</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u4-l1/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: الهاتِفُ المَحْمولُ</b><span class="card-meta">158 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u4-l3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نَموذَجُ اخْتِبارِ (٤)</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s1-u4-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٤)</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الرابعة: وسائل الاتصالات</div>
-<div class="grid">
-<a class="card" href="g3-s1-u4-satellites/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الأقمار الصناعية</b><span class="card-meta">180 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-f40a74.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الخامسة: مَقارِمُ الأَخْلاق</div>
-<div class="grid">
-<a class="card" href="g3-s2-murajaa/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الخامِسَةُ: مَكارِمُ الأَخلاقِ</div>
-<div class="grid">
-<a class="card" href="g3-s2-u5-ikhtibar5/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نموذج اختبار (٥) - نص البرتقال</b><span class="card-meta">167 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u5-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس كُلُّ دِرْهَمٍ بِعَشَرَةٍ</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u5-taqweem5/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٥) - الوحدة الخامسة</b><span class="card-meta">158 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الخامِسَةُ: مَكارِمُ الأَخْلاق</div>
-<div class="grid">
-<a class="card" href="g3-s2-u5-l0/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس تَمْهيدُ الوَحْدَةِ: دَليلُ الوَحْدَةِ وَنَشاطاتُ التَّهْيِئَةِ وَنَصُّ الاسْتِماعِ وَالنَّشيدُ</b><span class="card-meta">160 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u5-l1/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الدَّرْسُ الأَوَّلُ: عُمَرُ - رَضِيَ اللهُ عَنْهُ - وَالأُسْرَةُ الفَقِيرَةُ</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السّادِسَةُ: أُحِبُّ عَمَلي</div>
-<div class="grid">
-<a class="card" href="g3-s2-u6-ikhtibar6/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نموذج اختبار السادس: كوكب ٢٢٠٠م</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u6-l0/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة السادسة: أحب عملي</b><span class="card-meta">147 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u6-l1/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس العمل عبادة</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u6-l2/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس ما أجمل العمل</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u6-taqweem6/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي السادس</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ السّابِعَةُ: مِنْ عُلَماءِ المُسْلِمين</div>
-<div class="grid">
-<a class="card" href="g3-s2-u7-ikhtibar7/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نموذج اختبار (٧) — رحلة إلى القمر</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u7-l0/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة السابعة: من علماء المسلمين</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u7-l1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نص الاستماع: عباقرة العرب والمسلمين</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u7-l2/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس أبو الكيمياء جابر بن حيان</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u7-l3/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس أمير الأطباء أبو بكر الرازي</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u7-taqweem7/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٧)</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوَحْدَةُ الثّامِنَةُ: البِحارُ وَالمُحيطات</div>
-<div class="grid">
-<a class="card" href="g3-s2-u8-ikhtibar8/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نموذج اختبار (٨)</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u8-l0/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب تمهيد الوحدة الثامنة — البحار والمحيطات</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u8-l1/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الاستماع البحار والمحيطات والنشيد</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u8-l2/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس الأحياء البحرية</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u8-l3/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نظافة البحار والمحيطات</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g3-s2-u8-taqweem8/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التقويم التجميعي (٨)</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">ثالث ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-b6d993.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g3-reading/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">419 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التذوق والأسلوب</div>
-<div class="grid">
-<a class="card" href="nafs-g3-taste/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التذوق والأسلوب</b><span class="card-meta">444 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g3-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">393 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade">الرابع الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-bb1f38.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: صِحَّتي وبِيئَتي</div>
-<div class="grid">
-<a class="card" href="g4-s1-murajaa/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الرسم الكتابي</div>
-<div class="grid">
-<a class="card" href="g4-s1-rasm/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الرسم الكتابي: الحروف المرتكزة على السطر</b><span class="card-meta">124 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: صحتي وبيئتي</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس مدخل الوحدة: صحتي وبيئتي</b><span class="card-meta">142 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l15/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب النص الشعري: لِمَ تألَّمت الفراشة؟</b><span class="card-meta">157 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l2/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب مشروع الوحدة: معاهدة الحفاظ على البيئة</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l3/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الاستماع: ناقل الأمراض</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب درس نص الفهم القرائي: التصحّر وأثره في البيئة</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوظيفة النحوية</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l10/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب المبتدأ والخبر</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l11/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب حروف الجر</b><span class="card-meta">153 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l12/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب أنواع الفعل</b><span class="card-meta">183 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l13/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب الفاعل</b><span class="card-meta">177 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l14/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب المفعول به</b><span class="card-meta">183 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l9/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب أنواع الكلمة والجملة</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التواصل الشفهي</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l16/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب إبداء الرأي</b><span class="card-meta">160 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l17/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب وصف مشاهدات</b><span class="card-meta">162 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التواصل الكتابي</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l18/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب كتابة قصة</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: آداب وواجبات</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l19/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>أتدرب ونموذج اختبار الوحدة</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الظاهرة الإملائية</div>
-<div class="grid">
-<a class="card" href="g4-s1-u1-l5/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب همزتا القطع والوصل</b><span class="card-meta">144 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l6/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب الهمزة المتطرفة</b><span class="card-meta">149 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l7/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب التاء المربوطة والمفتوحة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s1-u1-l8/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب كلمات حذفت الألف من وسطها</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-4d8c13.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية: آداب وواجبات</div>
-<div class="grid">
-<a class="card" href="g4-s2-madkhal/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة الثانية: آداب وواجبات — مدخل الوحدة</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-rasm/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الرسم الكتابي: رسم الحروف التي ينزل جزء منها عن السطر</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>نص الفهم القرائي: مجالس علم</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l10/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: أنواع المعارف</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l11/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: أنواع المعارف (٢)</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l12/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>النص الشعري: تَمَهَّلْ</b><span class="card-meta">164 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l13/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الشفهي</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l14/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الكتابي</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l15/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>نموذج اختبار (٢) - نص شطائر الفشار</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l16/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الثانية - نص ألعاب الطفولة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: دخول (ال) على الكلمات المبدوءة باللام</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: اللام المكسورة على المبدوءة بـ(ال)</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l4/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: دخول الباء والفاء والكاف على المبدوءة بـ(ال)</b><span class="card-meta">141 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l5/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الألف اللينة في آخر الفعل</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l6/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الألف اللينة في آخر الاسم</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l7/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الألف اللينة في آخر الحرف</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l8/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: أنواع الجموع</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g4-s2-u1-l9/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: المفعول المطلق</b><span class="card-meta">143 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">مراجعة المكتسبات السابقة</div>
-<div class="grid">
-<a class="card" href="g4-s2-murajaa/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>مراجعة المكتسبات السابقة</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">رابع ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-9404e1.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g4-reading/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التذوق والأسلوب</div>
-<div class="grid">
-<a class="card" href="nafs-g4-taste/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التذوق والأسلوب</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g4-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade">الخامس الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-eb7eae.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: أخلاق وفضائل</div>
-<div class="grid">
-<a class="card" href="g5-s1-madkhal/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الوحدة الأولى: أخلاق وفضائل — مدخل الوحدة</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l1/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>نص الاستماع: عدل الملك عبد العزيز</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l10/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الشفهي: سرد القصة والعرض الشفهي</b><span class="card-meta">145 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l11/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الأولى: فراسة الثعالب</b><span class="card-meta">149 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>نص الفهم القرائي: أخلاق المؤمنين</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l3/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الاستراتيجية القرائية</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l4/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الصنف اللغوي: جمع المذكر السالم والأفعال الخمسة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l5/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الهمزة المتوسطة على الألف والواو</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l6/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: رفع المبتدأ والخبر والفاعل بالعلامات الفرعية</b><span class="card-meta">153 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l7/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>النص الشعري: من أصدقائي؟</b><span class="card-meta">145 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l8/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>بنية النص: القصة والنص الإعلاني</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u1-l9/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الكتابي: توثيق القصة وتصميم الإعلان</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التهيئة</div>
-<div class="grid">
-<a class="card" href="g5-s1-tahdia/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>مراجعة المكتسبات السابقة والاختبار التشخيصي</b><span class="card-meta">140 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-9fb9e0.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية: الوطن ولاء وعطاء</div>
-<div class="grid">
-<a class="card" href="g5-s1-u2-l1/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>نص الاستماع: الحنين إلى الوطن</b><span class="card-meta">126 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l10/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: المعطوف</b><span class="card-meta">135 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l11/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: الصفة</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l12/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الرسم الكتابي: خط النسخ</b><span class="card-meta">143 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l13/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>النص الشعري: أنا الرياض</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l14/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>بنية النص الوصفي: الكعبة المشرفة</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l15/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الكتابي: كتابة نص وصفي من فقرات متعددة (وصف مكان)</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l16/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الثانية: من طفولة الإمام مالك</b><span class="card-meta">146 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l2/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>نص الفهم القرائي: وطني المملكة العربية السعودية</b><span class="card-meta">147 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l3/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الاستراتيجية القرائية: الوطن</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l4/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الصنف اللغوي: الاسم المقصور والمنقوص والممدود</b><span class="card-meta">136 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l5/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: رسم الهمزة الممدودة</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l6/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الهمزة المتوسطة على الياء</b><span class="card-meta">124 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l7/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الهمزة المتوسطة المفردة على السطر</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l8/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: نصب المفعول به بالعلامات الفرعية</b><span class="card-meta">129 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s1-u2-l9/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: الاسم المجرور بحرف الجر</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-ithrai/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>النص الإثرائي: الوطن</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-l1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الصنف اللغوي: الاسم المقصور والمنقوص والممدود</b><span class="card-meta">156 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: رسم الهمزة الممدودة</b><span class="card-meta">145 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-l3/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الهمزة المتوسطة على الياء</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-l4/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الظاهرة الإملائية: الهمزة المتوسطة المفردة على السطر</b><span class="card-meta">130 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-madkhal/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة: وطني عزيز</b><span class="card-meta">143 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-qiraa/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>نص الفهم القرائي: وطني المملكة العربية السعودية</b><span class="card-meta">175 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-qissa/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>وتحقّق الحلم</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u2-tahdia/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>مراجعة المكتسبات السابقة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-l1/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: نصب المفعول به بالعلامات الفرعية</b><span class="card-meta">148 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: الاسم المجرور بحرف الجر</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-l3/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: المعطوف</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-l4/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الوظيفة النحوية: الصفة</b><span class="card-meta">165 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-nasheed/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>النص الشعري: أنا الرياض</b><span class="card-meta">149 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g5-s2-u3-wasfi/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>بنية النص الوصفي: الكعبة المشرّفة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية: الوطن</div>
-<div class="grid">
-<a class="card" href="g5-s2-tawasul/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل اللغوي: كتابة سيرة شخصية وطنية والعرض الشفهي ومشروع الوحدة</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">اختبار الوحدة الثانية</div>
-<div class="grid">
-<a class="card" href="g5-s2-u2-ikhtibar2/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الثانية</b><span class="card-meta">123 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثالثة</div>
-<div class="grid">
-<a class="card" href="g5-s2-wasf-tadrib/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>أتدرب: النص الوصفي</b><span class="card-meta">124 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">خامس ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-a55ebc.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g5-reading/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التذوق والأسلوب</div>
-<div class="grid">
-<a class="card" href="nafs-g5-taste/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التذوق والأسلوب</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g5-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">450 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade">السادس الابتدائي</h2>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الأول <a href="idx-7053a0.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: قيم ومنجزات</div>
-<div class="grid">
-<a class="card" href="g6-s1-rasm/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الرسم الكتابي: قواعد الكتابة بخط النسخ</b><span class="card-meta">170 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى: قدوات ومثل عليا</div>
-<div class="grid">
-<a class="card" href="g6-s1-u1-l1/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>مراجعة المكتسبات السابقة</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l2/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>الاختبار التشخيصي والمدخل</b><span class="card-meta">129 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l3/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة: أنشطة تمهيدية</b><span class="card-meta">125 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الأولى</div>
-<div class="grid">
-<a class="card" href="g6-s1-u1-l10/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الهمزة المتطرفة</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l11/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>الأفعال الناسخة</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l12/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الحروف الناسخة</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l13/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>اسم الفاعل والمفعول</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l14/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>اسم الآلة</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l16/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>عمر بن الخطاب ورسول كسرى</b><span class="card-meta">144 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l17/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>أكمل الناس خلقًا وخُلقًا</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l18/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>التلخيص</b><span class="card-meta">157 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l19/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>وصف شخصية (كتابي)</b><span class="card-meta">132 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l20/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>كتابة التلخيص</b><span class="card-meta">137 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l21/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الشفهي</b><span class="card-meta">150 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l22/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الأولى</b><span class="card-meta">176 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l4/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>مشروع الوحدة ونص الاستماع: سيدة نساء أهل الجنة</b><span class="card-meta">129 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l5/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>أبو بكر الصديق رضي الله عنه</b><span class="card-meta">157 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l6/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>الاستراتيجية القرائية: تصفح كتاب ومجلة ومواقع</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l7/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>قراءة التمشيط</b><span class="card-meta">141 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l8/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>همزتا الوصل والقطع</b><span class="card-meta">129 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s1-u1-l9/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الهمزة المتوسطة</b><span class="card-meta">128 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-<section class="term-block">
-<h3 class="term">الفصل الدراسي الثاني <a href="idx-3fb6d0.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الوحدة الثالثة: الوعي الصحي</div>
-<div class="grid">
-<a class="card" href="g6-s2-hiwar/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>بنية النص الحواري والخبر الصحفي</b><span class="card-meta">152 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">اختبار الوحدة الثانية</div>
-<div class="grid">
-<a class="card" href="g6-s2-u2-ikhtibar/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>اختبار الوحدة الثانية</b><span class="card-meta">126 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية: الوعي الصحي والاجتماعي</div>
-<div class="grid">
-<a class="card" href="g6-s2-u2-l1/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>مراجعة المكتسبات السابقة</b><span class="card-meta">151 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l2/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>مدخل الوحدة الثانية</b><span class="card-meta">196 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l3/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>نص الاستماع والفهم القرائي</b><span class="card-meta">195 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثانية</div>
-<div class="grid">
-<a class="card" href="g6-s2-u2-l10/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>تطبيقات تنوين المقصور والمنقوص والممدود</b><span class="card-meta">122 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l11/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>تنوين الكلمة والألف اللينة المتطرفة في الأفعال</b><span class="card-meta">163 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l12/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>الألف اللينة المتطرفة في الأسماء والحروف</b><span class="card-meta">202 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l13/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>دخول حروف الجر على (ما) الاستفهامية</b><span class="card-meta">227 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l14/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>رفع الفعل المضارع</b><span class="card-meta">218 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l15/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>نصب الفعل المضارع</b><span class="card-meta">189 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l16/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>جزم الفعل المضارع</b><span class="card-meta">234 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l4/" style="--c1:#4d7c0f;--c2:#84cc16;--c3:#ffd84d"><span class="card-glow"></span><b>أسلوب الشرط والتوكيد</b><span class="card-meta">133 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l5/" style="--c1:#c2410c;--c2:#f97316;--c3:#ffd84d"><span class="card-glow"></span><b>الاستراتيجية القرائية: الجدول الذاتي ونص صحتنا</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l6/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>طرح السؤال المتبادل ونصا الضيف الصغير والجار</b><span class="card-meta">127 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l7/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>برّ الملك عبدالعزيز بوالده</b><span class="card-meta">121 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l8/" style="--c1:#6d28d9;--c2:#a855f7;--c3:#ffd84d"><span class="card-glow"></span><b>تنوين الاسم المقصور والمنقوص والممدود</b><span class="card-meta">131 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u2-l9/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>قواعد تنوين المقصور والمنقوص والممدود</b><span class="card-meta">120 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">الوحدة الثالثة</div>
-<div class="grid">
-<a class="card" href="g6-s2-u3-l1/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>المشتقات: اسم الزمان واسم المكان</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l2/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>المشتقات: المصادر</b><span class="card-meta">158 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l4/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>النص الشعري: وصف الحمى</b><span class="card-meta">158 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l5/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>بنية النص الإرشادي</b><span class="card-meta">154 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l6/" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الكتابي: كتابة نص حواري</b><span class="card-meta">169 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l7/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>التواصل الكتابي: كتابة نص إرشادي</b><span class="card-meta">155 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-<a class="card" href="g6-s2-u3-l8/" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>معجمي اللغوي</b><span class="card-meta">139 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
-<section class="grade-block"><h2 class="grade nafs">سادس ابتدائي (نافس)</h2>
-<section class="term-block">
-<h3 class="term">نافس <a href="idx-4b3689.html" style="font-size:13px;font-weight:900;color:#0a1f55;background:#ffd84d;border-radius:999px;padding:3px 12px;text-decoration:none;margin-inline-start:8px">فهرس الدروس</a></h3>
-<section class="unit-block">
-<div class="unit">الفهم القرائي</div>
-<div class="grid">
-<a class="card" href="nafs-g6-reading/" style="--c1:#0e7490;--c2:#06b6d4;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — الفهم القرائي</b><span class="card-meta">424 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">التحليل وإبداء الرأي</div>
-<div class="grid">
-<a class="card" href="nafs-g6-analysis/" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — التحليل وإبداء الرأي</b><span class="card-meta">406 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-<section class="unit-block">
-<div class="unit">المفردات والدلالة</div>
-<div class="grid">
-<a class="card" href="nafs-g6-vocab/" style="--c1:#0a2a8a;--c2:#fb8500;--c3:#ffd84d"><span class="card-glow"></span><b>ألعاب نافس — المفردات والدلالة</b><span class="card-meta">424 سؤالًا</span><span class="card-go">العب الآن ←</span></a>
-</div></section>
-</section>
-</section>
+<div class="tabs"><button class="tabbtn on" data-pane="pane-0">الفصل الدراسي الأول</button><button class="tabbtn" data-pane="pane-1">الفصل الدراسي الثاني</button><button class="tabbtn" data-pane="pane-2">نافس</button></div>
+<div class="results" id="lesson-results"></div>
+<section class="pane on" id="pane-0"><a class="card" href="idx-00712c.html" style="--c1:#0a2a8a;--c2:#22d3ee;--c3:#ffd84d"><span class="card-glow"></span><b>الأول الابتدائي</b><span class="card-meta">37 درسًا · 5442 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-6d2461.html" style="--c1:#7c3aed;--c2:#a78bfa;--c3:#ffd84d"><span class="card-glow"></span><b>الثاني الابتدائي</b><span class="card-meta">15 درسًا · 2392 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-acfc6d.html" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الثالث الابتدائي</b><span class="card-meta">21 درسًا · 3254 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-bb1f38.html" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الرابع الابتدائي</b><span class="card-meta">21 درسًا · 3176 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-eb7eae.html" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الخامس الابتدائي</b><span class="card-meta">13 درسًا · 1878 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-7053a0.html" style="--c1:#b45309;--c2:#f59e0b;--c3:#ffd84d"><span class="card-glow"></span><b>السادس الابتدائي</b><span class="card-meta">22 درسًا · 3070 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a></section><section class="pane" id="pane-1"><a class="card" href="idx-ba7297.html" style="--c1:#0a2a8a;--c2:#22d3ee;--c3:#ffd84d"><span class="card-glow"></span><b>الأول الابتدائي</b><span class="card-meta">40 درسًا · 5526 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-912d4b.html" style="--c1:#7c3aed;--c2:#a78bfa;--c3:#ffd84d"><span class="card-glow"></span><b>الثاني الابتدائي</b><span class="card-meta">19 درسًا · 2945 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-f40a74.html" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d"><span class="card-glow"></span><b>الثالث الابتدائي</b><span class="card-meta">23 درسًا · 3508 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-4d8c13.html" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d"><span class="card-glow"></span><b>الرابع الابتدائي</b><span class="card-meta">19 درسًا · 2713 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-9fb9e0.html" style="--c1:#a81c3c;--c2:#f43f5e;--c3:#ffd84d"><span class="card-glow"></span><b>الخامس الابتدائي</b><span class="card-meta">34 درسًا · 4738 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a><a class="card" href="idx-3fb6d0.html" style="--c1:#b45309;--c2:#f59e0b;--c3:#ffd84d"><span class="card-glow"></span><b>السادس الابتدائي</b><span class="card-meta">25 درسًا · 4021 سؤالًا</span><span class="card-go">ادخل الفصل ←</span></a></section><section class="pane" id="pane-2"><div class="ncard"><b>أول ابتدائي</b><span class="nmeta">3 مهارات · 569 سؤالًا</span><a class="nlink" href="nafs-g1-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g1-taste/">التذوق والأسلوب</a><a class="nlink" href="nafs-g1-vocab/">المفردات والدلالة</a></div><div class="ncard"><b>ثاني ابتدائي</b><span class="nmeta">3 مهارات · 1281 سؤالًا</span><a class="nlink" href="nafs-g2-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g2-taste/">التذوق والأسلوب</a><a class="nlink" href="nafs-g2-vocab/">المفردات والدلالة</a></div><div class="ncard"><b>ثالث ابتدائي</b><span class="nmeta">3 مهارات · 1256 سؤالًا</span><a class="nlink" href="nafs-g3-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g3-taste/">التذوق والأسلوب</a><a class="nlink" href="nafs-g3-vocab/">المفردات والدلالة</a></div><div class="ncard"><b>رابع ابتدائي</b><span class="nmeta">3 مهارات · 1350 سؤالًا</span><a class="nlink" href="nafs-g4-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g4-taste/">التذوق والأسلوب</a><a class="nlink" href="nafs-g4-vocab/">المفردات والدلالة</a></div><div class="ncard"><b>خامس ابتدائي</b><span class="nmeta">3 مهارات · 1350 سؤالًا</span><a class="nlink" href="nafs-g5-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g5-taste/">التذوق والأسلوب</a><a class="nlink" href="nafs-g5-vocab/">المفردات والدلالة</a></div><div class="ncard"><b>سادس ابتدائي</b><span class="nmeta">3 مهارات · 1254 سؤالًا</span><a class="nlink" href="nafs-g6-reading/">الفهم القرائي</a><a class="nlink" href="nafs-g6-analysis/">التحليل وإبداء الرأي</a><a class="nlink" href="nafs-g6-vocab/">المفردات والدلالة</a></div><a class="card" href="nafs/" style="--c1:#0a2a8a;--c2:#22d3ee;--c3:#ffd84d"><span class="card-glow"></span><b>كل تدريبات نافس</b><span class="card-meta">6 صفوف</span><span class="card-go">ادخل القسم ←</span></a></section>
+<div class="nores" id="lesson-nores">مفيش نتيجة بالاسم ده — جرّب كلمة تانية.</div>
   <footer>
     <div class="credits">إعداد أ/ شريف الدمرداش</div>
     <div>ألعاب تعليمية لكل دروس لغتي الجميلة — الصفوف من الأول إلى السادس الابتدائي</div>
@@ -846,36 +158,45 @@ footer .credits{font-weight:900;color:#ffd84d;font-size:16px}
 <script>
 (function(){
   var q=document.getElementById('lesson-q');
-  var cnt=document.getElementById('lesson-count');
+  var res=document.getElementById('lesson-results');
   var nores=document.getElementById('lesson-nores');
-  if(!q) return;
-  var cards=[].slice.call(document.querySelectorAll('.card'));
-  var i=0;
-  cards.forEach(function(c){ var g=c.parentElement; if(!g.dataset.k){ g.dataset.k='g'+(i++); } });
+  var cnt=document.getElementById('lesson-count');
+  if(!q||!res) return;
   function norm(t){ return (t||'').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); }
-  var data=cards.map(function(c){ return {el:c, txt:norm(c.textContent), grid:c.parentElement}; });
+  var DATA=LESSON_INDEX.map(function(x){ return {t:x[0],s:x[1],g:x[2],n:norm(x[0]+' '+x[2])}; });
   function run(){
     var t=norm(q.value.trim());
-    var shown=0, grids={};
-    data.forEach(function(d){
-      var ok=!t||d.txt.indexOf(t)>-1;
-      d.el.style.display=ok?'':'none';
-      if(ok){ shown++; grids[d.grid.dataset.k]=true; }
+    res.innerHTML='';
+    if(!t){ res.style.display='none'; if(cnt)cnt.textContent=''; if(nores)nores.style.display='none'; return; }
+    var hits=DATA.filter(function(d){ return d.n.indexOf(t)>-1; }).slice(0,12);
+    res.style.display = hits.length ? 'grid' : 'none';
+    hits.forEach(function(h){
+      var a=document.createElement('a');
+      a.href=h.s+'/';
+      a.innerHTML=h.t+'<span>'+h.g+'</span>';
+      res.appendChild(a);
     });
-    document.querySelectorAll('.grid').forEach(function(g){
-      g.style.display = (t && !grids[g.dataset.k]) ? 'none' : '';
-    });
-    ['.unit-block','.term-block','.grade-block'].forEach(function(sel){
-      document.querySelectorAll(sel).forEach(function(sec){
-        var any = sec.querySelectorAll('.card').length && [].slice.call(sec.querySelectorAll('.card')).some(function(c){ return c.style.display !== 'none'; });
-        sec.style.display = any ? '' : 'none';
-      });
-    });
-    if(cnt) cnt.textContent = t ? (shown+' درسًا') : '';
-    if(nores) nores.style.display = (t && shown===0) ? 'block' : 'none';
+    if(cnt) cnt.textContent = hits.length ? (hits.length+' نتيجة') : '';
+    if(nores) nores.style.display = hits.length ? 'none' : 'block';
   }
   q.addEventListener('input',run);
   q.addEventListener('search',run);
 }());
-</script>\n</body>
+</script>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.tabbtn'));
+  var panes=[].slice.call(document.querySelectorAll('.pane'));
+  function show(id){
+    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.pane===id); });
+    panes.forEach(function(p){ p.classList.toggle('on', p.id===id); });
+    try{ history.replaceState(null,'','#'+id); }catch(e){}
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.pane); }); });
+  var h=(location.hash||'').replace('#','');
+  if(h && document.getElementById(h)) show(h);
+}());
+</script>
+<script>var LESSON_INDEX=[["التهيئة والاستعداد (١): أسمي الصور والأصوات", "g1-s1-u0-l1", "الأول الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g1-reading", "أول ابتدائي (نافس)"], ["ألعاب نافس — التذوق والأسلوب", "nafs-g1-taste", "أول ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g1-vocab", "أول ابتدائي (نافس)"], ["التهيئة والاستعداد (١٠): بقية حمامة في الصف وقصة التفاحة المتهورة", "g1-s1-u0-l10", "الأول الابتدائي"], ["القطة وكرات الصوف ونهاية التفاحة المتهورة", "g1-s1-u0-l11", "الأول الابتدائي"], ["حبات البطاطس والإخوة الثلاثة", "g1-s1-u0-l12", "الأول الابتدائي"], ["التهيئة والاستعداد (٢): أقاربي والأكبر والأصغر", "g1-s1-u0-l2", "الأول الابتدائي"], ["التهيئة والاستعداد (٣): ألاحظ وأعبر وأرسم", "g1-s1-u0-l3", "الأول الابتدائي"], ["التهيئة والاستعداد (٤): ألاحظ وأميز وأعبّر", "g1-s1-u0-l4", "الأول الابتدائي"], ["التهيئة والاستعداد (٥): ألاحظ وأقارن وأصل", "g1-s1-u0-l5", "الأول الابتدائي"], ["التهيئة والاستعداد (٦): أدواتي وأشكالي وألواني", "g1-s1-u0-l6", "الأول الابتدائي"], ["التهيئة والاستعداد (٧): أمرر قلمي وقصة قطعة الخشب", "g1-s1-u0-l7", "الأول الابتدائي"], ["التهيئة والاستعداد (٨): إطار من قطعة خشب ورَبابٌ والسحاب", "g1-s1-u0-l8", "الأول الابتدائي"], ["التهيئة والاستعداد (٩): بقية رَبابٌ والسحاب وقصة حمامة في الصف", "g1-s1-u0-l9", "الأول الابتدائي"], ["فاتحة الوحدة الأولى: أسرتي", "g1-s1-u1-l0", "الأول الابتدائي"], ["الدرس الأول: حرف (م)", "g1-s1-u1-l1", "الأول الابتدائي"], ["الدرس الثاني: حرف (ب)", "g1-s1-u1-l2", "الأول الابتدائي"], ["الدرس الثالث: حرف (ل)", "g1-s1-u1-l3", "الأول الابتدائي"], ["الدرس الرابع: حرف (د)", "g1-s1-u1-l4", "الأول الابتدائي"], ["الدرس الخامس: حرف (ن)", "g1-s1-u1-l5", "الأول الابتدائي"], ["الدرس السادس: حرف (ر)", "g1-s1-u1-l6", "الأول الابتدائي"], ["مدخل الوحدة: أسرتي", "g1-s1-u1-madkhal", "الأول الابتدائي"], ["التقويم التجميعي (١)", "g1-s1-u1-taq1", "الأول الابتدائي"], ["حرف (ص)", "g1-s1-u2-l1", "الأول الابتدائي"], ["حرف (ف)", "g1-s1-u2-l2", "الأول الابتدائي"], ["حرف (س)", "g1-s1-u2-l3", "الأول الابتدائي"], ["حرف (ق)", "g1-s1-u2-l4", "الأول الابتدائي"], ["حرف (ت)", "g1-s1-u2-l5", "الأول الابتدائي"], ["حرف (ح)", "g1-s1-u2-l6", "الأول الابتدائي"], ["مدخل الوحدة الثانية: مدرستي", "g1-s1-u2-madkhal", "الأول الابتدائي"], ["التقويم التجميعي (٢)", "g1-s1-u2-taq2", "الأول الابتدائي"], ["حرف (أ)", "g1-s1-u3-l1", "الأول الابتدائي"], ["حرف (ط)", "g1-s1-u3-l2", "الأول الابتدائي"], ["حرف (ز)", "g1-s1-u3-l3", "الأول الابتدائي"], ["حرف (و)", "g1-s1-u3-l4", "الأول الابتدائي"], ["حرف (ج)", "g1-s1-u3-l5", "الأول الابتدائي"], ["حرف (ش)", "g1-s1-u3-l6", "الأول الابتدائي"], ["مدخل الوحدة الثالثة: مدينتي", "g1-s1-u3-madkhal", "الأول الابتدائي"], ["التقويم التجميعي (٣)", "g1-s1-u3-taq3", "الأول الابتدائي"], ["حرف (ض)", "g1-s2-u1-l1", "الأول الابتدائي"], ["حرف (ع)", "g1-s2-u1-l2", "الأول الابتدائي"], ["حرف (ك)", "g1-s2-u1-l3", "الأول الابتدائي"], ["حرف (خ)", "g1-s2-u1-l4", "الأول الابتدائي"], ["حرف (ي)", "g1-s2-u1-l5", "الأول الابتدائي"], ["حرف (ذ)", "g1-s2-u1-l6", "الأول الابتدائي"], ["التقويم التجميعي (٤)", "g1-s2-u1-taqweem4", "الأول الابتدائي"], ["الدرس الأول: حرف (ض)", "g1-s2-u4-l1", "الأول الابتدائي"], ["الدرس الثاني: حرف (ع)", "g1-s2-u4-l2", "الأول الابتدائي"], ["الدرس الثالث: حرف (ك)", "g1-s2-u4-l3", "الأول الابتدائي"], ["الدرس الرابع: حرف (خ)", "g1-s2-u4-l4", "الأول الابتدائي"], ["الدرس الخامس: حرف (ي)", "g1-s2-u4-l5", "الأول الابتدائي"], ["الدرس السادس: حرف (ذ)", "g1-s2-u4-l6", "الأول الابتدائي"], ["فاتحة الوحدة الرابعة: صحتي وسلامتي", "g1-s2-u4-madkhal", "الأول الابتدائي"], ["نشيد: المرور", "g1-s2-u4-nasheed", "الأول الابتدائي"], ["التقويم التجميعي (٤)", "g1-s2-u4-taqweem4", "الأول الابتدائي"], ["حرف (هـ)", "g1-s2-u5-l1", "الأول الابتدائي"], ["حرف (ث)", "g1-s2-u5-l2", "الأول الابتدائي"], ["حرف (غ)", "g1-s2-u5-l3", "الأول الابتدائي"], ["حرف (ظ)", "g1-s2-u5-l4", "الأول الابتدائي"], ["الوحدة الخامسة: الفاتحة والدليل والمدخل ونشيد بعد الدرس", "g1-s2-u5-nasheed", "الأول الابتدائي"], ["التقويم التجميعي (٥)", "g1-s2-u5-taqweem5", "الأول الابتدائي"], ["طعام ملوث", "g1-s2-u6-l1", "الأول الابتدائي"], ["فيه شفاء", "g1-s2-u6-l2", "الأول الابتدائي"], ["عيادة المريض", "g1-s2-u6-l3", "الأول الابتدائي"], ["أعضاء جسمي", "g1-s2-u6-l4", "الأول الابتدائي"], ["الوحدة السادسة: الفاتحة ودليل الوحدة ومدخلها ونشيد الحليب", "g1-s2-u6-nasheed", "الأول الابتدائي"], ["التقويم التجميعي (٦)", "g1-s2-u6-taqweem6", "الأول الابتدائي"], ["التعاون", "g1-s2-u7-l1", "الأول الابتدائي"], ["الخروف والذئب", "g1-s2-u7-l2", "الأول الابتدائي"], ["تعلمت درسًا", "g1-s2-u7-l3", "الأول الابتدائي"], ["الثعلب والعصفور الصغير", "g1-s2-u7-l4", "الأول الابتدائي"], ["الوحدة السابعة: الفاتحة ودليل الوحدة ومدخلها ونشيد النحلة", "g1-s2-u7-nasheed", "الأول الابتدائي"], ["التقويم التجميعي (٧)", "g1-s2-u7-taqweem7", "الأول الابتدائي"], ["نورة وشهر رمضان", "g1-s2-u8-l1", "الأول الابتدائي"], ["ضيف جديد", "g1-s2-u8-l2", "الأول الابتدائي"], ["الشجرة الحزينة", "g1-s2-u8-l3", "الأول الابتدائي"], ["يوم الأرض", "g1-s2-u8-l4", "الأول الابتدائي"], ["الوحدة الثامنة: الفاتحة ودليل الوحدة ومدخلها ونشيد أحب العيد", "g1-s2-u8-nasheed", "الأول الابتدائي"], ["التقويم التجميعي (٨)", "g1-s2-u8-taqweem8", "الأول الابتدائي"], ["أنا أقرأ: نصوص القراءة", "g2-s1-qiraa", "الثاني الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g2-reading", "ثاني ابتدائي (نافس)"], ["ألعاب نافس — التذوق والأسلوب", "nafs-g2-taste", "ثاني ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g2-vocab", "ثاني ابتدائي (نافس)"], ["الدرس الأول: صلة الرحم", "g2-s1-u1-l1", "الثاني الابتدائي"], ["الدرس الثاني: عذرًا يا جدي", "g2-s1-u1-l2", "الثاني الابتدائي"], ["التقويم التجميعي (١): أقاربي", "g2-s1-u1-taqweem1", "الثاني الابتدائي"], ["الدرس الأول: الصديقان", "g2-s1-u2-l1", "الثاني الابتدائي"], ["الدرس الثاني: الجار الصغير", "g2-s1-u2-l2", "الثاني الابتدائي"], ["التقويم التجميعي (٢)", "g2-s1-u2-taq2", "الثاني الابتدائي"], ["الدرس الأول: مدينتان مقدستان", "g2-s1-u3-l1", "الثاني الابتدائي"], ["الدرس الثاني: علم بلادي", "g2-s1-u3-l2", "الثاني الابتدائي"], ["مدخل الوحدة: وطني السعودية", "g2-s1-u3-madkhal", "الثاني الابتدائي"], ["التقويم التجميعي (٣)", "g2-s1-u3-taq3", "الثاني الابتدائي"], ["الدرس الأول: رحلة حبة قمح", "g2-s1-u4-l1", "الثاني الابتدائي"], ["الدرس الثاني: من أنا؟", "g2-s1-u4-l2", "الثاني الابتدائي"], ["مدخل الوحدة الرابعة: محاصيل من بلادي", "g2-s1-u4-madkhal", "الثاني الابتدائي"], ["التقويم التجميعي (٤)", "g2-s1-u4-taq4", "الثاني الابتدائي"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ الخامِسَةِ: آدابٌ وَسُلوكٌ", "g2-s2-u5-l0", "الثاني الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: آدابُ الزِّيارةِ", "g2-s2-u5-l1", "الثاني الابتدائي"], ["ألعاب درس الدَّرْسُ الثّاني: إِماطَةُ الأَذى عَنِ الطَّريقِ", "g2-s2-u5-l2", "الثاني الابتدائي"], ["ألعاب التقويم التجميعي (٥): الوحدة الخامسة", "g2-s2-u5-taqweem5", "الثاني الابتدائي"], ["ألعاب تمهيد الوحدة السادسة: آداب التعامل", "g2-s2-u6-l0", "الثاني الابتدائي"], ["ألعاب درس الرسول ﷺ قدوتي في العفو والتسامح", "g2-s2-u6-l1", "الثاني الابتدائي"], ["ألعاب درس الرسول ﷺ قدوتي في الصدق", "g2-s2-u6-l2", "الثاني الابتدائي"], ["التقويم التجميعي (٦): آداب التعامل", "g2-s2-u6-taqweem6", "الثاني الابتدائي"], ["ألعاب تمهيد الوحدة السابعة", "g2-s2-u7-l0", "الثاني الابتدائي"], ["ألعاب الجمل والسيارة", "g2-s2-u7-l1", "الثاني الابتدائي"], ["ألعاب وسائل الاتصال", "g2-s2-u7-l2", "الثاني الابتدائي"], ["ألعاب التقويم التجميعي (٧)", "g2-s2-u7-taqweem7", "الثاني الابتدائي"], ["ألعاب التقويم التجميعي (٧) — تتمة", "g2-s2-u7-taqweem7b", "الثاني الابتدائي"], ["ألعاب النصوص الإثرائية", "g2-s2-u8-ithrai", "الثاني الابتدائي"], ["ألعاب تمهيد الوحدة الثامنة", "g2-s2-u8-l0", "الثاني الابتدائي"], ["ألعاب أحب أن أكون", "g2-s2-u8-l1", "الثاني الابتدائي"], ["ألعاب الطبيبة نورة", "g2-s2-u8-l2", "الثاني الابتدائي"], ["ألعاب أنا أقرأ — ملحق الوحدة الثامنة", "g2-s2-u8-mulhaq", "الثاني الابتدائي"], ["ألعاب التقويم التجميعي الثامن", "g2-s2-u8-taqweem8", "الثاني الابتدائي"], ["أَلْعابُ درس مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ", "g3-s1-murajaa", "الثالث الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g3-reading", "ثالث ابتدائي (نافس)"], ["ألعاب نافس — التذوق والأسلوب", "nafs-g3-taste", "ثالث ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g3-vocab", "ثالث ابتدائي (نافس)"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ: دَليلُ الوَحْدَةِ، وَالنَّشاطاتُ التَّهْيِئِيَّةُ، وَنَصُّ الاِسْتِماعِ، وَالنَّشيدُ", "g3-s1-u1-l0", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: عادِلٌ في الطَّائِرَةِ", "g3-s1-u1-l1", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الثّاني: عامٌ دِراسِيٌّ جَديدٌ", "g3-s1-u1-l2", "الثالث الابتدائي"], ["ألعاب درس نَموذَجُ اِخْتِبارٍ (١)", "g3-s1-u1-l3", "الثالث الابتدائي"], ["ألعاب درس التَّقْويمُ التَّجْميعِيُّ (١)", "g3-s1-u1-l4", "الثالث الابتدائي"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ: غِلافُ الوَحْدَةِ، دَليلُ الوَحْدَةِ، النَّشاطاتُ التَّهْيِئِيَّةُ، نَصُّ الاِسْتِماعِ، النَّشيدُ", "g3-s1-u2-l0", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: الرِّياضُ وَالمَلِكُ الشُّجاعُ", "g3-s1-u2-l1", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الثّاني: مَصايِفُنا", "g3-s1-u2-l2", "الثالث الابتدائي"], ["ألعاب درس نَموذَجُ اِخْتِبارٍ (٢)", "g3-s1-u2-l3", "الثالث الابتدائي"], ["ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٢)", "g3-s1-u2-l4", "الثالث الابتدائي"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ (دَليلُ الوَحْدَةِ - التَّهْيِئَةُ - نَصُّ الاِسْتِماعِ - النَّشيدُ)", "g3-s1-u3-l0", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: التَّعاوُنُ", "g3-s1-u3-l1", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الثّاني: الإِيثارُ", "g3-s1-u3-l2", "الثالث الابتدائي"], ["ألعاب درس نَموذَجُ اخْتِبار (٣)", "g3-s1-u3-l3", "الثالث الابتدائي"], ["ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٣)", "g3-s1-u3-l4", "الثالث الابتدائي"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ الرّابِعَة", "g3-s1-u4-l0", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: الهاتِفُ المَحْمولُ", "g3-s1-u4-l1", "الثالث الابتدائي"], ["ألعاب درس نَموذَجُ اخْتِبارِ (٤)", "g3-s1-u4-l3", "الثالث الابتدائي"], ["ألعاب درس التَّقْويمُ التَّجْميعِيُّ (٤)", "g3-s1-u4-l4", "الثالث الابتدائي"], ["ألعاب درس الأقمار الصناعية", "g3-s1-u4-satellites", "الثالث الابتدائي"], ["مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ", "g3-s2-murajaa", "الثالث الابتدائي"], ["ألعاب نموذج اختبار (٥) - نص البرتقال", "g3-s2-u5-ikhtibar5", "الثالث الابتدائي"], ["ألعاب درس تَمْهيدُ الوَحْدَةِ: دَليلُ الوَحْدَةِ وَنَشاطاتُ التَّهْيِئَةِ وَنَصُّ الاسْتِماعِ وَالنَّشيدُ", "g3-s2-u5-l0", "الثالث الابتدائي"], ["ألعاب درس الدَّرْسُ الأَوَّلُ: عُمَرُ - رَضِيَ اللهُ عَنْهُ - وَالأُسْرَةُ الفَقِيرَةُ", "g3-s2-u5-l1", "الثالث الابتدائي"], ["ألعاب درس كُلُّ دِرْهَمٍ بِعَشَرَةٍ", "g3-s2-u5-l2", "الثالث الابتدائي"], ["ألعاب التقويم التجميعي (٥) - الوحدة الخامسة", "g3-s2-u5-taqweem5", "الثالث الابتدائي"], ["ألعاب نموذج اختبار السادس: كوكب ٢٢٠٠م", "g3-s2-u6-ikhtibar6", "الثالث الابتدائي"], ["ألعاب تمهيد الوحدة السادسة: أحب عملي", "g3-s2-u6-l0", "الثالث الابتدائي"], ["ألعاب درس العمل عبادة", "g3-s2-u6-l1", "الثالث الابتدائي"], ["ألعاب درس ما أجمل العمل", "g3-s2-u6-l2", "الثالث الابتدائي"], ["ألعاب التقويم التجميعي السادس", "g3-s2-u6-taqweem6", "الثالث الابتدائي"], ["ألعاب نموذج اختبار (٧) — رحلة إلى القمر", "g3-s2-u7-ikhtibar7", "الثالث الابتدائي"], ["ألعاب تمهيد الوحدة السابعة: من علماء المسلمين", "g3-s2-u7-l0", "الثالث الابتدائي"], ["ألعاب نص الاستماع: عباقرة العرب والمسلمين", "g3-s2-u7-l1", "الثالث الابتدائي"], ["ألعاب درس أبو الكيمياء جابر بن حيان", "g3-s2-u7-l2", "الثالث الابتدائي"], ["ألعاب درس أمير الأطباء أبو بكر الرازي", "g3-s2-u7-l3", "الثالث الابتدائي"], ["ألعاب التقويم التجميعي (٧)", "g3-s2-u7-taqweem7", "الثالث الابتدائي"], ["ألعاب نموذج اختبار (٨)", "g3-s2-u8-ikhtibar8", "الثالث الابتدائي"], ["ألعاب تمهيد الوحدة الثامنة — البحار والمحيطات", "g3-s2-u8-l0", "الثالث الابتدائي"], ["ألعاب درس نص الاستماع البحار والمحيطات والنشيد", "g3-s2-u8-l1", "الثالث الابتدائي"], ["ألعاب درس الأحياء البحرية", "g3-s2-u8-l2", "الثالث الابتدائي"], ["ألعاب درس نظافة البحار والمحيطات", "g3-s2-u8-l3", "الثالث الابتدائي"], ["ألعاب التقويم التجميعي (٨)", "g3-s2-u8-taqweem8", "الثالث الابتدائي"], ["مُراجَعَةُ المُكْتَسَباتِ السّابِقَةِ", "g4-s1-murajaa", "الرابع الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g4-reading", "رابع ابتدائي (نافس)"], ["ألعاب نافس — التذوق والأسلوب", "nafs-g4-taste", "رابع ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g4-vocab", "رابع ابتدائي (نافس)"], ["الرسم الكتابي: الحروف المرتكزة على السطر", "g4-s1-rasm", "الرابع الابتدائي"], ["ألعاب درس مدخل الوحدة: صحتي وبيئتي", "g4-s1-u1-l1", "الرابع الابتدائي"], ["ألعاب المبتدأ والخبر", "g4-s1-u1-l10", "الرابع الابتدائي"], ["ألعاب حروف الجر", "g4-s1-u1-l11", "الرابع الابتدائي"], ["ألعاب أنواع الفعل", "g4-s1-u1-l12", "الرابع الابتدائي"], ["ألعاب الفاعل", "g4-s1-u1-l13", "الرابع الابتدائي"], ["ألعاب المفعول به", "g4-s1-u1-l14", "الرابع الابتدائي"], ["ألعاب النص الشعري: لِمَ تألَّمت الفراشة؟", "g4-s1-u1-l15", "الرابع الابتدائي"], ["ألعاب إبداء الرأي", "g4-s1-u1-l16", "الرابع الابتدائي"], ["ألعاب وصف مشاهدات", "g4-s1-u1-l17", "الرابع الابتدائي"], ["ألعاب كتابة قصة", "g4-s1-u1-l18", "الرابع الابتدائي"], ["أتدرب ونموذج اختبار الوحدة", "g4-s1-u1-l19", "الرابع الابتدائي"], ["ألعاب مشروع الوحدة: معاهدة الحفاظ على البيئة", "g4-s1-u1-l2", "الرابع الابتدائي"], ["ألعاب درس نص الاستماع: ناقل الأمراض", "g4-s1-u1-l3", "الرابع الابتدائي"], ["ألعاب درس نص الفهم القرائي: التصحّر وأثره في البيئة", "g4-s1-u1-l4", "الرابع الابتدائي"], ["ألعاب همزتا القطع والوصل", "g4-s1-u1-l5", "الرابع الابتدائي"], ["ألعاب الهمزة المتطرفة", "g4-s1-u1-l6", "الرابع الابتدائي"], ["ألعاب التاء المربوطة والمفتوحة", "g4-s1-u1-l7", "الرابع الابتدائي"], ["ألعاب كلمات حذفت الألف من وسطها", "g4-s1-u1-l8", "الرابع الابتدائي"], ["ألعاب أنواع الكلمة والجملة", "g4-s1-u1-l9", "الرابع الابتدائي"], ["الوحدة الثانية: آداب وواجبات — مدخل الوحدة", "g4-s2-madkhal", "الرابع الابتدائي"], ["مراجعة المكتسبات السابقة", "g4-s2-murajaa", "الرابع الابتدائي"], ["الرسم الكتابي: رسم الحروف التي ينزل جزء منها عن السطر", "g4-s2-rasm", "الرابع الابتدائي"], ["نص الفهم القرائي: مجالس علم", "g4-s2-u1-l1", "الرابع الابتدائي"], ["الوظيفة النحوية: أنواع المعارف", "g4-s2-u1-l10", "الرابع الابتدائي"], ["الوظيفة النحوية: أنواع المعارف (٢)", "g4-s2-u1-l11", "الرابع الابتدائي"], ["النص الشعري: تَمَهَّلْ", "g4-s2-u1-l12", "الرابع الابتدائي"], ["التواصل الشفهي", "g4-s2-u1-l13", "الرابع الابتدائي"], ["التواصل الكتابي", "g4-s2-u1-l14", "الرابع الابتدائي"], ["نموذج اختبار (٢) - نص شطائر الفشار", "g4-s2-u1-l15", "الرابع الابتدائي"], ["اختبار الوحدة الثانية - نص ألعاب الطفولة", "g4-s2-u1-l16", "الرابع الابتدائي"], ["الظاهرة الإملائية: دخول (ال) على الكلمات المبدوءة باللام", "g4-s2-u1-l2", "الرابع الابتدائي"], ["الظاهرة الإملائية: اللام المكسورة على المبدوءة بـ(ال)", "g4-s2-u1-l3", "الرابع الابتدائي"], ["الظاهرة الإملائية: دخول الباء والفاء والكاف على المبدوءة بـ(ال)", "g4-s2-u1-l4", "الرابع الابتدائي"], ["الظاهرة الإملائية: الألف اللينة في آخر الفعل", "g4-s2-u1-l5", "الرابع الابتدائي"], ["الظاهرة الإملائية: الألف اللينة في آخر الاسم", "g4-s2-u1-l6", "الرابع الابتدائي"], ["الظاهرة الإملائية: الألف اللينة في آخر الحرف", "g4-s2-u1-l7", "الرابع الابتدائي"], ["الوظيفة النحوية: أنواع الجموع", "g4-s2-u1-l8", "الرابع الابتدائي"], ["الوظيفة النحوية: المفعول المطلق", "g4-s2-u1-l9", "الرابع الابتدائي"], ["الوحدة الأولى: أخلاق وفضائل — مدخل الوحدة", "g5-s1-madkhal", "الخامس الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g5-reading", "خامس ابتدائي (نافس)"], ["ألعاب نافس — التذوق والأسلوب", "nafs-g5-taste", "خامس ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g5-vocab", "خامس ابتدائي (نافس)"], ["مراجعة المكتسبات السابقة والاختبار التشخيصي", "g5-s1-tahdia", "الخامس الابتدائي"], ["نص الاستماع: عدل الملك عبد العزيز", "g5-s1-u1-l1", "الخامس الابتدائي"], ["التواصل الشفهي: سرد القصة والعرض الشفهي", "g5-s1-u1-l10", "الخامس الابتدائي"], ["اختبار الوحدة الأولى: فراسة الثعالب", "g5-s1-u1-l11", "الخامس الابتدائي"], ["نص الفهم القرائي: أخلاق المؤمنين", "g5-s1-u1-l2", "الخامس الابتدائي"], ["الاستراتيجية القرائية", "g5-s1-u1-l3", "الخامس الابتدائي"], ["الصنف اللغوي: جمع المذكر السالم والأفعال الخمسة", "g5-s1-u1-l4", "الخامس الابتدائي"], ["الظاهرة الإملائية: الهمزة المتوسطة على الألف والواو", "g5-s1-u1-l5", "الخامس الابتدائي"], ["الوظيفة النحوية: رفع المبتدأ والخبر والفاعل بالعلامات الفرعية", "g5-s1-u1-l6", "الخامس الابتدائي"], ["النص الشعري: من أصدقائي؟", "g5-s1-u1-l7", "الخامس الابتدائي"], ["بنية النص: القصة والنص الإعلاني", "g5-s1-u1-l8", "الخامس الابتدائي"], ["التواصل الكتابي: توثيق القصة وتصميم الإعلان", "g5-s1-u1-l9", "الخامس الابتدائي"], ["نص الاستماع: الحنين إلى الوطن", "g5-s1-u2-l1", "الخامس الابتدائي"], ["الوظيفة النحوية: المعطوف", "g5-s1-u2-l10", "الخامس الابتدائي"], ["الوظيفة النحوية: الصفة", "g5-s1-u2-l11", "الخامس الابتدائي"], ["الرسم الكتابي: خط النسخ", "g5-s1-u2-l12", "الخامس الابتدائي"], ["النص الشعري: أنا الرياض", "g5-s1-u2-l13", "الخامس الابتدائي"], ["بنية النص الوصفي: الكعبة المشرفة", "g5-s1-u2-l14", "الخامس الابتدائي"], ["التواصل الكتابي: كتابة نص وصفي من فقرات متعددة (وصف مكان)", "g5-s1-u2-l15", "الخامس الابتدائي"], ["اختبار الوحدة الثانية: من طفولة الإمام مالك", "g5-s1-u2-l16", "الخامس الابتدائي"], ["نص الفهم القرائي: وطني المملكة العربية السعودية", "g5-s1-u2-l2", "الخامس الابتدائي"], ["الاستراتيجية القرائية: الوطن", "g5-s1-u2-l3", "الخامس الابتدائي"], ["الصنف اللغوي: الاسم المقصور والمنقوص والممدود", "g5-s1-u2-l4", "الخامس الابتدائي"], ["الظاهرة الإملائية: رسم الهمزة الممدودة", "g5-s1-u2-l5", "الخامس الابتدائي"], ["الظاهرة الإملائية: الهمزة المتوسطة على الياء", "g5-s1-u2-l6", "الخامس الابتدائي"], ["الظاهرة الإملائية: الهمزة المتوسطة المفردة على السطر", "g5-s1-u2-l7", "الخامس الابتدائي"], ["الوظيفة النحوية: نصب المفعول به بالعلامات الفرعية", "g5-s1-u2-l8", "الخامس الابتدائي"], ["الوظيفة النحوية: الاسم المجرور بحرف الجر", "g5-s1-u2-l9", "الخامس الابتدائي"], ["التواصل اللغوي: كتابة سيرة شخصية وطنية والعرض الشفهي ومشروع الوحدة", "g5-s2-tawasul", "الخامس الابتدائي"], ["اختبار الوحدة الثانية", "g5-s2-u2-ikhtibar2", "الخامس الابتدائي"], ["النص الإثرائي: الوطن", "g5-s2-u2-ithrai", "الخامس الابتدائي"], ["الصنف اللغوي: الاسم المقصور والمنقوص والممدود", "g5-s2-u2-l1", "الخامس الابتدائي"], ["الظاهرة الإملائية: رسم الهمزة الممدودة", "g5-s2-u2-l2", "الخامس الابتدائي"], ["الظاهرة الإملائية: الهمزة المتوسطة على الياء", "g5-s2-u2-l3", "الخامس الابتدائي"], ["الظاهرة الإملائية: الهمزة المتوسطة المفردة على السطر", "g5-s2-u2-l4", "الخامس الابتدائي"], ["مدخل الوحدة: وطني عزيز", "g5-s2-u2-madkhal", "الخامس الابتدائي"], ["نص الفهم القرائي: وطني المملكة العربية السعودية", "g5-s2-u2-qiraa", "الخامس الابتدائي"], ["وتحقّق الحلم", "g5-s2-u2-qissa", "الخامس الابتدائي"], ["مراجعة المكتسبات السابقة", "g5-s2-u2-tahdia", "الخامس الابتدائي"], ["الوظيفة النحوية: نصب المفعول به بالعلامات الفرعية", "g5-s2-u3-l1", "الخامس الابتدائي"], ["الوظيفة النحوية: الاسم المجرور بحرف الجر", "g5-s2-u3-l2", "الخامس الابتدائي"], ["الوظيفة النحوية: المعطوف", "g5-s2-u3-l3", "الخامس الابتدائي"], ["الوظيفة النحوية: الصفة", "g5-s2-u3-l4", "الخامس الابتدائي"], ["النص الشعري: أنا الرياض", "g5-s2-u3-nasheed", "الخامس الابتدائي"], ["بنية النص الوصفي: الكعبة المشرّفة", "g5-s2-u3-wasfi", "الخامس الابتدائي"], ["أتدرب: النص الوصفي", "g5-s2-wasf-tadrib", "الخامس الابتدائي"], ["الرسم الكتابي: قواعد الكتابة بخط النسخ", "g6-s1-rasm", "السادس الابتدائي"], ["ألعاب نافس — الفهم القرائي", "nafs-g6-reading", "سادس ابتدائي (نافس)"], ["ألعاب نافس — التحليل وإبداء الرأي", "nafs-g6-analysis", "سادس ابتدائي (نافس)"], ["ألعاب نافس — المفردات والدلالة", "nafs-g6-vocab", "سادس ابتدائي (نافس)"], ["مراجعة المكتسبات السابقة", "g6-s1-u1-l1", "السادس الابتدائي"], ["الهمزة المتطرفة", "g6-s1-u1-l10", "السادس الابتدائي"], ["الأفعال الناسخة", "g6-s1-u1-l11", "السادس الابتدائي"], ["الحروف الناسخة", "g6-s1-u1-l12", "السادس الابتدائي"], ["اسم الفاعل والمفعول", "g6-s1-u1-l13", "السادس الابتدائي"], ["اسم الآلة", "g6-s1-u1-l14", "السادس الابتدائي"], ["عمر بن الخطاب ورسول كسرى", "g6-s1-u1-l16", "السادس الابتدائي"], ["أكمل الناس خلقًا وخُلقًا", "g6-s1-u1-l17", "السادس الابتدائي"], ["التلخيص", "g6-s1-u1-l18", "السادس الابتدائي"], ["وصف شخصية (كتابي)", "g6-s1-u1-l19", "السادس الابتدائي"], ["الاختبار التشخيصي والمدخل", "g6-s1-u1-l2", "السادس الابتدائي"], ["كتابة التلخيص", "g6-s1-u1-l20", "السادس الابتدائي"], ["التواصل الشفهي", "g6-s1-u1-l21", "السادس الابتدائي"], ["اختبار الوحدة الأولى", "g6-s1-u1-l22", "السادس الابتدائي"], ["مدخل الوحدة: أنشطة تمهيدية", "g6-s1-u1-l3", "السادس الابتدائي"], ["مشروع الوحدة ونص الاستماع: سيدة نساء أهل الجنة", "g6-s1-u1-l4", "السادس الابتدائي"], ["أبو بكر الصديق رضي الله عنه", "g6-s1-u1-l5", "السادس الابتدائي"], ["الاستراتيجية القرائية: تصفح كتاب ومجلة ومواقع", "g6-s1-u1-l6", "السادس الابتدائي"], ["قراءة التمشيط", "g6-s1-u1-l7", "السادس الابتدائي"], ["همزتا الوصل والقطع", "g6-s1-u1-l8", "السادس الابتدائي"], ["الهمزة المتوسطة", "g6-s1-u1-l9", "السادس الابتدائي"], ["بنية النص الحواري والخبر الصحفي", "g6-s2-hiwar", "السادس الابتدائي"], ["اختبار الوحدة الثانية", "g6-s2-u2-ikhtibar", "السادس الابتدائي"], ["مراجعة المكتسبات السابقة", "g6-s2-u2-l1", "السادس الابتدائي"], ["تطبيقات تنوين المقصور والمنقوص والممدود", "g6-s2-u2-l10", "السادس الابتدائي"], ["تنوين الكلمة والألف اللينة المتطرفة في الأفعال", "g6-s2-u2-l11", "السادس الابتدائي"], ["الألف اللينة المتطرفة في الأسماء والحروف", "g6-s2-u2-l12", "السادس الابتدائي"], ["دخول حروف الجر على (ما) الاستفهامية", "g6-s2-u2-l13", "السادس الابتدائي"], ["رفع الفعل المضارع", "g6-s2-u2-l14", "السادس الابتدائي"], ["نصب الفعل المضارع", "g6-s2-u2-l15", "السادس الابتدائي"], ["جزم الفعل المضارع", "g6-s2-u2-l16", "السادس الابتدائي"], ["مدخل الوحدة الثانية", "g6-s2-u2-l2", "السادس الابتدائي"], ["نص الاستماع والفهم القرائي", "g6-s2-u2-l3", "السادس الابتدائي"], ["أسلوب الشرط والتوكيد", "g6-s2-u2-l4", "السادس الابتدائي"], ["الاستراتيجية القرائية: الجدول الذاتي ونص صحتنا", "g6-s2-u2-l5", "السادس الابتدائي"], ["طرح السؤال المتبادل ونصا الضيف الصغير والجار", "g6-s2-u2-l6", "السادس الابتدائي"], ["برّ الملك عبدالعزيز بوالده", "g6-s2-u2-l7", "السادس الابتدائي"], ["تنوين الاسم المقصور والمنقوص والممدود", "g6-s2-u2-l8", "السادس الابتدائي"], ["قواعد تنوين المقصور والمنقوص والممدود", "g6-s2-u2-l9", "السادس الابتدائي"], ["المشتقات: اسم الزمان واسم المكان", "g6-s2-u3-l1", "السادس الابتدائي"], ["المشتقات: المصادر", "g6-s2-u3-l2", "السادس الابتدائي"], ["النص الشعري: وصف الحمى", "g6-s2-u3-l4", "السادس الابتدائي"], ["بنية النص الإرشادي", "g6-s2-u3-l5", "السادس الابتدائي"], ["التواصل الكتابي: كتابة نص حواري", "g6-s2-u3-l6", "السادس الابتدائي"], ["التواصل الكتابي: كتابة نص إرشادي", "g6-s2-u3-l7", "السادس الابتدائي"], ["معجمي اللغوي", "g6-s2-u3-l8", "السادس الابتدائي"]];</script>
+</body>
 </html>
