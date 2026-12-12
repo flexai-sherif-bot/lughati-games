@@ -18,7 +18,9 @@
     + '.lm-mini{display:flex;flex-direction:column;gap:4px;align-items:center}'
     + '.lm-mini a{font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:9.5px;white-space:nowrap;color:#bfe0ff;text-decoration:none;'
     + 'background:rgba(4,16,47,.7);border:1px solid rgba(124,196,255,.35);border-radius:10px;padding:3px 7px;text-align:center}'
-    + '@media(max-width:600px){.lm-bar{top:92px;left:8px;right:8px;flex-direction:row;justify-content:center;align-items:center}'
+    + '.lm-topbar{left:0!important;right:0!important;top:0!important;background:#04102f;padding:6px 8px 7px;'
+    + 'border-bottom:2px solid rgba(124,196,255,.4);box-shadow:0 4px 14px rgba(0,0,0,.45);justify-content:flex-start!important}'
+    + '@media(max-width:600px){.lm-bar{top:142px;left:8px;right:8px;flex-direction:row;justify-content:center;align-items:center}'
     + '.lm-row{flex-direction:row;flex:1 1 auto;justify-content:center}'
     + '.lm-btn{flex:1 1 0;max-width:120px;font-size:12px;padding:8px 6px;border-radius:12px}'
     + '.lm-mini{display:none}}'
@@ -137,4 +139,31 @@
   }
   var tries = 0;
   place();
+
+  function mobileLayout() {
+    if (window.innerWidth > 600) return;
+    var bar = document.querySelector('.gamebar');
+    if (bar) bar.classList.add('lm-topbar');
+    var app = null;
+    Array.prototype.forEach.call(document.body.children, function (d) {
+      if (app) return;
+      var c = getComputedStyle(d);
+      if (c.position === 'fixed' && d.getBoundingClientRect().height >= window.innerHeight * 0.85) app = d;
+    });
+    if (app) app.style.paddingTop = '46px';
+  }
+  mobileLayout();
+  window.addEventListener('resize', function () {
+    var bar = document.querySelector('.gamebar');
+    if (window.innerWidth > 600) {
+      if (bar) bar.classList.remove('lm-topbar');
+      var app = null;
+      Array.prototype.forEach.call(document.body.children, function (d) {
+        if (app) return;
+        var c = getComputedStyle(d);
+        if (c.position === 'fixed' && d.getBoundingClientRect().height >= window.innerHeight * 0.85) app = d;
+      });
+      if (app) app.style.paddingTop = '';
+    } else mobileLayout();
+  });
 })();
