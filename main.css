@@ -5130,7 +5130,7 @@ body {
   background: #2e9e5b !important;
 }
 .sg-opt.sg-wrong {
-  background: #d4412f !important;
+  background: #d97706 !important;
 }
 .sg-opt.sg-dim {
   opacity: .45;
@@ -5320,7 +5320,7 @@ body {
   color: #b35c00;
 }
 .sg-btn-end {
-  background: #d4412f;
+  background: #d97706;
 }
 .sg-champ {
   margin: 12px 0;
@@ -5512,7 +5512,7 @@ body,
   color: var(--th-ink,#0a1f55);
 }
 .sg-btn-end {
-  background: #d4412f;
+  background: #d97706;
   color: #fff;
 }
 .sg-btn-clear {
@@ -5949,18 +5949,18 @@ body,
   cursor: pointer;
 }
 .sg-timer-low .sg-ring {
-  background: conic-gradient(#ef4444 var(--p), rgba(255, 255, 255, .18) 0);
+  background: conic-gradient(#f59e0b var(--p), rgba(255, 255, 255, .18) 0);
   animation: sg-tick 1s ease-in-out infinite;
 }
 .sg-timer-low .sg-ring span {
-  color: #ffb4b4;
+  color: #ffe9a8;
 }
 .sg-timer-low .sg-bar i {
   background:
     linear-gradient(
       90deg,
-      #dc2626,
-      #ef4444);
+      #f59e0b,
+      #fbbf24);
 }
 .sg-timer-paused .sg-ring {
   opacity: .6;
@@ -6301,8 +6301,8 @@ html body h1.file-title {
   animation:polPop .34s ease both, polGlow 1.1s ease .1s 2;
 }
 .sg-opt.sg-wrong{
-  border-color:rgba(220,38,38,.5);
-  background:linear-gradient(180deg,rgba(254,226,226,.98),rgba(254,202,202,.9));
+  border-color:rgba(180,83,9,.55);
+  background:linear-gradient(180deg,rgba(254,243,199,.98),rgba(253,230,138,.9));
   animation:polShake .4s ease both;
 }
 
@@ -6461,13 +6461,14 @@ main.file-card{position:relative;z-index:1}
   box-shadow:0 0 0 4px rgba(18,129,60,.28) !important;
 }
 .sg-opt.sg-wrong{
-  border-color:#c81e1e !important;
-  background:#fee2e2 !important;
-  background-image:linear-gradient(180deg,#fee2e2,#fbc4c4) !important;
-  color:#7a1414 !important;
-  -webkit-text-fill-color:#7a1414;
-  box-shadow:0 0 0 4px rgba(200,30,30,.24) !important;
+  border-color:#b45309 !important;
+  background:#fef3c7 !important;
+  background-image:linear-gradient(180deg,#fef3c7,#fde68a) !important;
+  color:#5b3a00 !important;
+  -webkit-text-fill-color:#5b3a00;
+  box-shadow:0 0 0 4px rgba(180,83,9,.24) !important;
 }
+.sg-opt.sg-wrong::after{content:'✕';display:inline-block;margin-inline-start:8px;font-weight:900;color:#b45309}
 .sg-opt.sg-dim{opacity:.5 !important}
 .sg-opt.sg-sel{outline:4px solid #1e6fe0 !important;outline-offset:2px}
 @media (max-width:640px){
