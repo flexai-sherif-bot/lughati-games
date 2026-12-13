@@ -1,0 +1,66 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0a2a8a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.card{background:#0d2f78;padding:28px;border-radius:18px;width:320px;box-shadow:0 10px 30px #0006}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid #ffd84d55;background:#081f5c;color:#fff;font-size:16px;box-sizing:border-box}
+button{width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd84d,#ffb703);color:#0a1f55;font-weight:900;font-size:16px;cursor:pointer}
+#msg{margin-top:10px;font-size:14px;color:#ffd84d;min-height:18px}</style>
+<div class="card"><h3 style="margin:0 0 12px">دخول الموقع</h3>
+<form id="f"><input id="p" type="password" autocomplete="current-password" placeholder="كلمة المرور"><button>دخول</button></form>
+<div id="msg"></div></div>
+<script>
+var B64=function(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
+var B64E=function(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);};
+function nextUrl(){var m=/[?&]next=([^&]*)/.exec(location.search);return m?decodeURIComponent(m[1]):'/lughati-games/';}
+async function unlock(pass){
+  var kb=await (await fetch('/lughati-games/lock/keybox.json',{cache:'no-store'})).json();
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+  var seed=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:B64(kb.salt),iterations:200000,hash:'SHA-256'},base,256));
+  var der=new Uint8Array(48);
+  der.set([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x6e,0x04,0x22,0x04,0x20],0);
+  der.set(seed,16);
+  var priv=await crypto.subtle.importKey('pkcs8',der,{name:'X25519'},false,['deriveBits']);
+  var peer=await crypto.subtle.importKey('raw',B64(kb.eph),{name:'X25519'},false,[]);
+  var shared=await crypto.subtle.deriveBits({name:'X25519',public:peer},priv,256);
+  var hk=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);
+  var kek=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new TextEncoder().encode('lughati-lock-v1'),info:new TextEncoder().encode('wrap')},hk,{name:'AES-GCM',length:256},false,['decrypt']);
+  var box=B64(kb.box);
+  var ck=await crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12)},kek,box.slice(12));
+  return B64E(ck);
+}
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var msg=document.getElementById('msg'); msg.textContent='بفتح…';
+  try{
+    var key=await unlock(document.getElementById('p').value);
+    sessionStorage.setItem('lk',key);
+    if('serviceWorker' in navigator){
+      try{
+        await navigator.serviceWorker.register('/lughati-games/sw.js',{scope:'/lughati-games/'});
+        await navigator.serviceWorker.ready;
+        if(!navigator.serviceWorker.controller && !sessionStorage.getItem('lk_sw')){
+          sessionStorage.setItem('lk_sw','1');
+          location.reload();
+          return;
+        }
+        if(navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'key',key:key});
+      }catch(err){}
+    }
+    msg.textContent='تمام';
+    setTimeout(function(){ location.replace(nextUrl()); },400);
+  }catch(err){ msg.textContent='كلمة المرور غير صحيحة'; }
+});
+
+// لو المفتاح محفوظ من محاولة قبل كده، كمّل على طول من غير ما تطلب الكلمة تاني
+(async function resume(){
+  var k=null; try{k=sessionStorage.getItem('lk');}catch(e){}
+  if(!k) return;
+  if('serviceWorker' in navigator){
+    try{ await navigator.serviceWorker.register('/lughati-games/sw.js',{scope:'/lughati-games/'}); await navigator.serviceWorker.ready; }catch(err){}
+    if(!navigator.serviceWorker.controller) return; // هيتعمل reload تاني من مسار الإدخال
+    navigator.serviceWorker.controller.postMessage({type:'key',key:k});
+  }
+  document.getElementById('msg').textContent='تمام';
+  setTimeout(function(){ location.replace(nextUrl()); }, 250);
+})();
+</script></html>

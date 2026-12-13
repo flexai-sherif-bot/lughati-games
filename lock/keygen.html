@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>توليد كود القفل</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0a2a8a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.card{background:#0d2f78;padding:26px;border-radius:18px;width:min(560px,92vw);box-shadow:0 10px 30px #0006}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid #ffd84d55;background:#081f5c;color:#fff;font-size:16px;box-sizing:border-box}
+button{width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffd84d,#ffb703);color:#0a1f55;font-weight:900;font-size:16px;cursor:pointer}
+#out{margin-top:14px;background:#081f5c;border:1px dashed #ffd84d88;border-radius:10px;padding:10px;word-break:break-all;font-family:monospace;font-size:13px;direction:ltr;display:none}
+#msg{margin-top:10px;font-size:14px;color:#ffd84d;min-height:18px}
+small{opacity:.8}</style>
+<div class="card">
+<h3 style="margin:0 0 8px">توليد كود القفل (مرة واحدة)</h3>
+<p style="font-size:14px;line-height:1.7">اكتب كلمة مرور الموقع هنا. الكلمة <b>مش بتتبعت لأي حد</b> — المتصفح بيحوّلها لمفتاح، والكود اللي بيظهر هو المفتاح العام بس. ابعت الكود للمساعد وهو بيكمّل القفل.</p>
+<form id="f"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="off"><button>طلّع الكود</button></form>
+<div id="msg"></div>
+<div id="out"></div>
+<small>لو ظهرت رسالة إن المتصفح قديم، جرّب كروم/إيدج/سفاري حديث.</small>
+</div>
+<script>
+var B64E = function (buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var msg = document.getElementById('msg'), out = document.getElementById('out');
+  out.style.display = 'none'; msg.textContent = 'بجهّز…';
+  try {
+    var pass = document.getElementById('p').value;
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+    var seed = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: 200000, hash: 'SHA-256' }, base, 256));
+    var der = new Uint8Array(48);
+    der.set([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x6e,0x04,0x22,0x04,0x20], 0);
+    der.set(seed, 16);
+    var priv = await crypto.subtle.importKey('pkcs8', der, { name: 'X25519' }, false, ['deriveBits']);
+    var bp = new Uint8Array(32); bp[0] = 9;
+    var basePt = await crypto.subtle.importKey('raw', bp, { name: 'X25519' }, false, []);
+    var pub = new Uint8Array(await crypto.subtle.deriveBits({ name: 'X25519', public: basePt }, priv, 256));
+    var code = new Uint8Array(48); code.set(salt, 0); code.set(pub, 16);
+    out.textContent = B64E(code);
+    out.style.display = 'block';
+    msg.textContent = 'انسخ الكود ده وابعته.';
+  } catch (err) { msg.textContent = 'المتصفح مش بيدعم التوليد: ' + err; }
+});
+</script></html>

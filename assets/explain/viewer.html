@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/lughati-games/lock/boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملف الدرس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0a1f55;--navy2:#04102f;--gold:#ffd84d;--blue:#7cc4ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:Cairo,Tahoma,sans-serif;background:var(--navy2);color:#eaf2ff}
+  header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.07);
+         border-bottom:2px solid rgba(124,196,255,.5)}
+  header .t{flex:1;font-weight:900;font-size:15px;color:#dff0ff;line-height:1.4}
+  header a#back{background:rgba(124,196,255,.28);color:#eaf6ff;border:1px solid rgba(124,196,255,.6)}
+  header a{flex:0 0 auto;text-decoration:none;font-weight:900;font-size:12.5px;color:var(--navy);
+           background:linear-gradient(135deg,#ffe9a8,var(--gold));border-radius:999px;padding:8px 14px}
+  .body{height:calc(100% - 58px);display:flex;flex-direction:column}
+  .hint{font-size:12.5px;font-weight:700;color:#bfe0ff;text-align:center;padding:8px 12px 2px}
+  iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="t" id="ttl">ملف الدرس</div>
+  <a id="back" href="#" onclick="if(history.length>1){history.back();return false;}">رجوع</a>
+  <a id="dl" href="#" target="_blank" rel="noopener">فتح / تحميل</a>
+</header>
+<div class="body">
+  <div class="hint">لو الملف مظهرش تحت، اضغط «فتح / تحميل» فوق.</div>
+  <iframe id="fr" src="about:blank" title="ملف الدرس"></iframe>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var f = q.get('f') || '', t = q.get('t') || 'ملف الدرس';
+  if (f) {
+    document.getElementById('ttl').textContent = t;
+    document.getElementById('dl').href = f;
+    // آيفون/آيباد مابيعرضوش PDF جوه iframe — بنفتحه على طول
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) { location.replace(f); }
+    else { document.getElementById('fr').src = f; }
+  }
+</script>
+<script defer src="../../sparkle-f61ceabb06c5.js"></script>
+</body>
+</html>

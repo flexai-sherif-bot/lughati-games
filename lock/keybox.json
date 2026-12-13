@@ -1,0 +1,7 @@
+{
+ "v": 1,
+ "kdf": "X25519-HKDF-SHA256",
+ "salt": "KKA/cONR7OHaFMJF/cYtpw==",
+ "eph": "mjN9hSiKmz9AeSHJ6KTOXdb6YbSBtzK0Qf5a55xxwhQ=",
+ "box": "3N/DURmh3+PrEJM8H3z48iruuetiwx+Udyz7QI9DZrJ/ydyOSuk6JBgy1LyFd9AU9ca4iSm1wOcy6OXc"
+}
