@@ -2,6 +2,6 @@
  "v": 1,
  "kdf": "X25519-HKDF-SHA256",
  "salt": "KKA/cONR7OHaFMJF/cYtpw==",
- "eph": "4gURxS00XbATTOVC1KgzJJEM8waSfmwLNNq4dYJZbWo=",
- "box": "JZoMXpl5a2gNtemoy0rgTlG0YxPXhH+9Ul6egNWWWptpcQVOVfNG4Z3STwkj429BRLka6MtplhcvMfkA"
+ "eph": "DrbVN5rlcltjpoy6RGjpgJy6FDINmVJ8bMc7mY1tSDg=",
+ "box": "Zrk7enLiMc1MdXLKpXs10gz/n4RCmzO3SoQKQUydJt6Hp1uXjSw7KC7vHF/vPcCqvjLBC08x9emIsz3b"
 }
