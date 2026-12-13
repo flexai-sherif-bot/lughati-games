@@ -145,9 +145,10 @@ function MSG(){return document.getElementById('m')||document.getElementById('msg
 var B64=function(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
 var B64E=function(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);};
 function nextUrl(){var m=/[?&]next=([^&]*)/.exec(location.search);return m?decodeURIComponent(m[1]):'/lughati-games/';}
-async function openBox(pass, kb){
+var ITERS=[200000,100000,310000,60000,10000];
+async function openBox(pass, kb, iters){
   var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
-  var seed=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:B64(kb.salt),iterations:200000,hash:'SHA-256'},base,256));
+  var seed=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:B64(kb.salt),iterations:(iters||200000),hash:'SHA-256'},base,256));
   var der=new Uint8Array(48);
   der.set([0x30,0x2e,0x02,0x01,0x00,0x30,0x05,0x06,0x03,0x2b,0x65,0x6e,0x04,0x22,0x04,0x20],0);
   der.set(seed,16);
@@ -168,7 +169,11 @@ async function unlock(pass){
   if(t && t!==pass) tries.push(t);
   for(var j=0;j<tries.length;j++){
     for(var i=0;i<boxes.length;i++){
-      try{ return await openBox(tries[j], boxes[i]); }catch(e){}
+      var list=ITERS;
+      if(boxes[i].pbkdf2_iter && ITERS.indexOf(boxes[i].pbkdf2_iter)>0) list=[boxes[i].pbkdf2_iter].concat(ITERS);
+      for(var k=0;k<list.length;k++){
+        try{ return await openBox(tries[j], boxes[i], list[k]); }catch(e){}
+      }
     }
   }
   throw new Error('no box');

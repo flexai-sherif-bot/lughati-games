@@ -3,15 +3,17 @@
  "boxes": [
   {
    "kdf": "X25519-HKDF-SHA256",
+   "pbkdf2_iter": 200000,
    "salt": "KKA/cONR7OHaFMJF/cYtpw==",
-   "eph": "BBET8Io4SXlCl2b1dwAVmrRbbBF+avHSaOO8tG3PQQM=",
-   "box": "zp8QO/tSUkw7itOJYavQpohi1dsDFEBr6IL7C22aTLq3IFyJBP21WfB1dHGAO1hq16y+M4bNdBUVFr8n"
+   "eph": "W8o9tWC+tmkd5RDpajK38GY8wTemh04khoQzPohBcmE=",
+   "box": "dpY3f74TUnf4V0etHb8umenlfTBnwBZH9yp5RxOa8FI4luSSdpDAmfHuiJSe9xaIFPP2TrLgow5wJrK4"
   },
   {
    "kdf": "X25519-HKDF-SHA256",
+   "pbkdf2_iter": 200000,
    "salt": "knoUPAPd7WhDSWK6ajDtUg==",
-   "eph": "9B99S+OsZiOq3yVe0qKJPhCV59QT+10G1I2/AY8gERM=",
-   "box": "C0UxFyhkSBbU2TwKoezZawVmP7/NsT6FgPD5qeLrasPgdfWJMnJqOm3yLlqKfeE68PxSAiMo9WnpiMwH"
+   "eph": "MI8utgofDWBN5sjUaAyLLMqD5/xj+8DSmjcUM5pvhmc=",
+   "box": "5fERT0KmROf2hkJS6+k7g9oq/ZaF5845Q2SfagWo1a+uh8iVAIjaP8yTEim7FoTWy6dJ6MNxcQ2Ua49D"
   }
  ]
 }
