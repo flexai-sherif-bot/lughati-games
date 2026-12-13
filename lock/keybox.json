@@ -4,8 +4,8 @@
   {
    "kdf": "X25519-HKDF-SHA256",
    "salt": "KKA/cONR7OHaFMJF/cYtpw==",
-   "eph": "NP6IJZGy8ZYhbeVd5tSCW6GLgseEIVVX2+0FhVznXD4=",
-   "box": "vmHJ/Zj1NhxRGxExsayQvuzd7Bac3Xyf6jbRkW+9H5ZDZRR7tpRtRKulC+/MPx/V8qIi6RZVWbLDUHHy"
+   "eph": "w9zF1WeZQE4pddgkrZPam6cAcQHwWxNy08sdCl/NO1M=",
+   "box": "5PwrmqBoVwewYnoMjftNhhw7b3ap3ATpxm3+ECCBlKH9Ojx95KTJJFlGBfE+BRcqhwkwkz68HopkjHnV"
   }
  ]
 }
