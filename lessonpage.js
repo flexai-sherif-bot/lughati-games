@@ -24,7 +24,7 @@
     + '.lp-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.06);'
     + 'border-bottom:2px solid rgba(255,216,77,.5)}'
     + '.lp-title{flex:1;color:#ffe9a8;font-weight:900;font-size:15px;line-height:1.5}'
-    + '.lp-x{border:0;background:#ffd84d;color:#0a1f55;font-weight:900;font-size:18px;border-radius:50%;width:38px;height:38px;cursor:pointer}'
+    + '.lp-x{border:0;background:#ffd84d;color:#0a1f55;font-weight:900;font-size:18px;line-height:1;border-radius:50%;width:38px;height:38px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}'
     + '.lp-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 10px 60px;text-align:center}'
     + '.lp-img{display:block;margin:0 auto 14px;width:100%;max-width:860px;height:auto;border-radius:14px;'
     + 'border:3px solid rgba(255,216,77,.55);box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:zoom-in;background:#fff}'

@@ -5986,7 +5986,7 @@ body,
 }
 .sg-wheel-box {
   position: relative;
-  width: min(100%, 560px);
+  width: min(100%, 560px, calc(100vh - 300px));
   aspect-ratio: 1;
   padding: 8px;
   box-sizing: border-box;
@@ -6162,6 +6162,7 @@ html body h1.file-title {
   height: 220px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 50% 22%;
   flex-shrink: 0;
   border: 6px solid #f5b301;
   box-shadow: 0 8px 18px rgba(0, 0, 0, .32);
@@ -6493,3 +6494,6 @@ main.file-card{position:relative;z-index:1}
 
 /* زر حذف الطالب (×) — مرسوم بـCSS عشان فلتر الرموز في polish.js ميشيلهوش من النص */
 .sg-chip-x::after{content:"\00d7";font-size:22px;font-weight:900;line-height:1;display:block}
+/* شاشة النتائج: مساحة للشريط العلوي الثابت */
+.sg-champ,.sg-win-card,.sg-trophy,.sg-win{scroll-margin-top:84px}
+.sg-champ{padding-top:14px}
