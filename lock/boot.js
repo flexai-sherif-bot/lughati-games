@@ -1,5 +1,5 @@
 (function () {
-  var LOCK = '/lughati-games/lock/';
+  var LOCK = '/lughati-games/';
   var key = null;
   try { key = sessionStorage.getItem('lk'); } catch (e) {}
   var here = location.pathname + location.search + location.hash;
