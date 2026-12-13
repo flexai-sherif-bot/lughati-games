@@ -233,8 +233,10 @@
 /* ===== شريط ثابت في كل شاشات اللعبة: «⌂ الرئيسية» + «← رجوع» ===== */
 (function () {
   if (document.querySelector('.gamebar')) return;
-  var CSS = '.gamebar{position:fixed;top:12px;left:12px;z-index:9000;display:flex;gap:8px;align-items:center;'
-    + 'flex-wrap:wrap;row-gap:6px;max-width:calc(100vw - 24px)}'
+  var CSS = '.gamebar{position:fixed;top:8px;left:12px;z-index:9000;display:flex;gap:8px;align-items:center;'
+    + 'flex-wrap:wrap;row-gap:6px;max-width:calc(100vw - 24px);padding:2px 5px;border-radius:999px;'
+    + 'background:linear-gradient(180deg,rgba(3,15,58,.92),rgba(10,42,138,.82));backdrop-filter:blur(8px);'
+    + 'box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}'
     + '.gamebar a{display:inline-block;color:#ffd84d;text-decoration:none;font-family:"Cairo","Tahoma",sans-serif;'
     + 'font-weight:900;font-size:14px;line-height:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,216,77,.45);'
     + 'border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgba(0,0,0,.6);cursor:pointer}'
@@ -274,6 +276,22 @@
     host.appendChild(fig);
   } catch (e) {}
   document.body.appendChild(bar);
+  /* الشريط يتمحور على حافة كارت الدرس نفسها: الأفاتارات ما تخرجش عن الكارت */
+  function alignBar() {
+    try {
+      var card = document.querySelector('.file-card');
+      var gap = window.innerWidth <= 520 ? 8 : 12;
+      if (!card) { bar.style.left = gap + 'px'; bar.style.maxWidth = ''; return; }
+      var r = card.getBoundingClientRect();
+      var left = Math.max(gap, Math.round(r.left + gap));
+      bar.style.left = left + 'px';
+      bar.style.maxWidth = Math.min(Math.round(r.width - gap * 2), window.innerWidth - left - gap) + 'px';
+    } catch (e) {}
+  }
+  alignBar();
+  [80, 400, 1200].forEach(function (t) { setTimeout(alignBar, t); });
+  window.addEventListener('resize', alignBar);
+  window.addEventListener('orientationchange', alignBar);
 })();
 
 /* ===== «كل أسئلة الدرس»: قائمة نصية كاملة للبنك مع الإجابات ===== */
