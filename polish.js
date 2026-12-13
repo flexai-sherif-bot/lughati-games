@@ -291,6 +291,23 @@
   alignBar();
   [80, 400, 1200].forEach(function (t) { setTimeout(alignBar, t); });
   window.addEventListener('resize', alignBar);
+  /* الشريط يختفي وأنت بتنزل، ويرجع لما تطلع — عشان ما يغطيش المحتوى أثناء القراءة */
+  (function () {
+    var sc = document.getElementById('root');
+    var last = 0, hide = false;
+    bar.style.transition = 'transform .22s ease, opacity .22s ease';
+    function onScroll() {
+      var y = sc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+      if (y > last + 6 && y > 70) {
+        if (!hide) { hide = true; bar.style.transform = 'translateY(-160%)'; bar.style.opacity = '0'; bar.style.pointerEvents = 'none'; }
+      } else if (y < last - 6 || y <= 70) {
+        if (hide) { hide = false; bar.style.transform = ''; bar.style.opacity = ''; bar.style.pointerEvents = ''; }
+      }
+      last = y;
+    }
+    (sc || window).addEventListener('scroll', onScroll, { passive: true });
+  })();
+
   window.addEventListener('orientationchange', alignBar);
 })();
 
