@@ -163,8 +163,13 @@ async function openBox(pass, kb){
 async function unlock(pass){
   var kb=await (await fetch('/lughati-games/lock/keybox.json',{cache:'no-store'})).json();
   var boxes=kb.boxes||[kb];
-  for(var i=0;i<boxes.length;i++){
-    try{ return await openBox(pass, boxes[i]); }catch(e){}
+  var tries=[pass];
+  var t=pass.trim();               // مسافة زيادة من الكيبورد الموبايل
+  if(t && t!==pass) tries.push(t);
+  for(var j=0;j<tries.length;j++){
+    for(var i=0;i<boxes.length;i++){
+      try{ return await openBox(tries[j], boxes[i]); }catch(e){}
+    }
   }
   throw new Error('no box');
 }
