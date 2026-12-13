@@ -15,6 +15,15 @@
     return navigator.serviceWorker.ready;
   }).then(post).catch(function () {});
   navigator.serviceWorker.addEventListener('controllerchange', post);
+  // لو المفتاح بقى غلط (بناء جديد)، حوّل للدخول برسالة واضحة بدل صفحة فاضية
+  setTimeout(function () {
+    fetch('/lughati-games/lessons.json', { cache: 'no-store' }).then(function (r) {
+      if (r.status === 403 || r.status === 401) {
+        try { sessionStorage.removeItem('lk'); } catch (e) {}
+        location.replace(LOCK + 'login.html?expired=1&next=' + encodeURIComponent(here));
+      }
+    }).catch(function () {});
+  }, 1200);
   setTimeout(function () {
     var s = document.querySelector('script[src*="lesson.js"]');
     if (!window.LESSON_SRC && s) {

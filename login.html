@@ -201,6 +201,9 @@ document.getElementById('f').addEventListener('submit',async function(e){
   try{ await go(await unlock(document.getElementById('p').value)); }
   catch(err){ msg.textContent='كلمة المرور غير صحيحة'; }
 });
+(function expiredNote(){
+  if(/[?&]expired=1/.test(location.search)){ var m=MSG(); if(m) m.textContent='انتهت الجلسة — ادخل بكلمة السر تاني'; }
+})();
 (async function resume(){
   var k=null; try{k=sessionStorage.getItem('lk');}catch(e){}
   if(!k) return;
