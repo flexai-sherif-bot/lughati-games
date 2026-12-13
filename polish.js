@@ -355,7 +355,7 @@
     if (!bar || document.getElementById('lbBtn')) return;
     var a = document.createElement('a');
     a.id = 'lbBtn'; a.className = 'bank'; a.href = '#';
-    a.innerHTML = IC_LIST + 'كل الأسئلة (' + (S.questions || []).length + ')';
+    a.innerHTML = IC_LIST + 'كل الأسئلة (' + String((S.questions || []).length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) + ')';
     a.onclick = function (ev) { ev.preventDefault(); open(S); };
     bar.appendChild(a);
   }
