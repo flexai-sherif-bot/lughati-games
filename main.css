@@ -5435,7 +5435,7 @@ body,
 }
 .file-card p,
 .file-card .sg-stat {
-  color: #d6e8ff !important;
+  color: #123a7a !important;
 }
 .file-card [class*=header] * {
   color: inherit;
