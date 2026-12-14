@@ -4,11 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>انتقلت الصفحة</title>
-<meta http-equiv="refresh" content="0;url=https://flexai-sherif-bot.github.io/attendance-81fe22c9/">
-<style>body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#15202b;padding:24px;text-align:center}a{color:#1b5fbe}</style>
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<title>أرشيف الحضور</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px 12px 40px;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#15202b;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#55616d;font-size:14px;margin:0 0 14px}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.top a{display:inline-block;background:#fff;border:1px solid #dfe4e9;border-radius:10px;padding:8px 12px;color:#1b5fbe;text-decoration:none;font-size:14px}
+.card{background:#fff;border:1px solid #dfe4e9;border-radius:14px;padding:12px;margin:0 0 14px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eef1f4;padding-bottom:8px;margin-bottom:10px}
+.date{font-size:16px;font-weight:700}
+.tag{font-size:13px;color:#55616d;background:#f1f4f7;border-radius:999px;padding:3px 10px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pill{font-size:13px;border-radius:999px;padding:3px 10px;background:#eef7ee;color:#256029}
+.pill.abs{background:#fdf1ee;color:#8a3a26}
+.names{margin:0 0 10px;font-size:14px;color:#33404c}
+.names b{font-weight:700}
+figure{margin:0}
+figure a{display:block}
+figure img{width:100%;height:auto;display:block;border:1px solid #dfe4e9;border-radius:10px;background:#fff}
+.empty{color:#55616d;background:#fff;border:1px dashed #cfd5db;border-radius:12px;padding:20px;text-align:center}
+.note{font-size:13px;color:#8a949e;margin:8px 0 0}
+</style>
 </head>
 <body>
-<p>صفحة الحضور انتقلت إلى <a href="https://flexai-sherif-bot.github.io/attendance-81fe22c9/">هذا الرابط</a>.</p>
+<div class="wrap">
+  <h1>أرشيف الحضور</h1>
+  <p class="sub">كل حصة بصورة كشفها وبياناتها — مرتبة من الأحدث للأقدم.</p>
+  <div class="top">
+    <a href="https://flexai-sherif-bot.github.io/attendance-81fe22c9/" target="_blank" rel="noopener">حضور اليوم (الصفحة القديمة)</a>
+    <a href="../">الرئيسية</a>
+  </div>
+  <div id="c"><div class="empty">جارٍ التحميل…</div></div>
+  <p class="note" id="n"></p>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('c'), note=document.getElementById('n');
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n==null?'':n).replace(/[0-9]/g,function(d){return AR[+d]})}
+  function fmtDate(d){
+    if(!d) return '';
+    try{
+      var dt=new Date(String(d).slice(0,10)+'T00:00:00');
+      if(isNaN(dt)) return String(d);
+      return dt.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    }catch(e){return String(d)}
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function normList(raw){
+    if(!raw) return [];
+    if(Array.isArray(raw)) return raw;
+    if(typeof raw==='object' && Array.isArray(raw.sessions)) return raw.sessions;
+    return [];
+  }
+  function parseText(t){
+    t=(t||'').trim();
+    if(!t) return [];
+    if(t[0]==='['||t[0]==='{'){ try{ return normList(JSON.parse(t)); }catch(e){} }
+    var out=[];
+    t.split(/\r?\n/).forEach(function(line){
+      line=line.trim(); if(!line) return;
+      try{ var o=JSON.parse(line); if(o&&typeof o==='object') out.push(o); }catch(e){}
+    });
+    return out;
+  }
+  function get(url){
+    return fetch(url,{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text();
+    });
+  }
+  function card(s){
+    var abs=Array.isArray(s.absent_names)?s.absent_names:(Array.isArray(s.absent)?s.absent:[]);
+    var absentCount=(typeof s.absent==='number')?s.absent:abs.length;
+    var present=(typeof s.present==='number')?s.present:null;
+    var file=s.file||s.image||s.src||'';
+    var h='<div class="card">';
+    h+='<div class="head"><span class="date">'+esc(fmtDate(s.date))+'</span>';
+    if(s.session!=null) h+='<span class="tag">الحصة '+esc(ar(s.session))+'</span>';
+    if(s.grade) h+='<span class="tag">'+esc(s.grade)+'</span>';
+    h+='</div><div class="meta">';
+    if(present!=null) h+='<span class="pill">حاضر: '+esc(ar(present))+'</span>';
+    h+='<span class="pill abs">غائب: '+esc(ar(absentCount))+'</span>';
+    h+='</div>';
+    if(abs.length) h+='<p class="names"><b>أسماء الغياب:</b> '+abs.map(esc).join(' · ')+'</p>';
+    if(file){
+      var src=/^(https?:)?\//.test(file)?file:('../'+file.replace(/^\.?\//,''));
+      h+='<figure><a href="'+esc(src)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(src)+'" alt="كشف حضور '+esc(s.date||'')+'"></a></figure>';
+    }
+    if(s.note) h+='<p class="note">'+esc(s.note)+'</p>';
+    return h+'</div>';
+  }
+  function render(list){
+    list=list.slice().sort(function(a,b){
+      var da=String(a.date||''), db=String(b.date||'');
+      if(da!==db) return db<da?-1:1;
+      return (b.session||0)-(a.session||0);
+    });
+    if(!list.length){ box.innerHTML='<div class="empty">مفيش حصص مرفوعة في الأرشيف لسه.</div>'; return; }
+    box.innerHTML=list.map(card).join('');
+    note.textContent='عدد الحصص في الأرشيف: '+ar(list.length);
+  }
+  var base='../attendance/';
+  get(base+'index.json?v='+Date.now())
+    .then(function(t){ var l=parseText(t); if(l.length) return l; return get(base+'index.jsonl?v='+Date.now()).then(parseText); })
+    .catch(function(){ return get(base+'index.jsonl?v='+Date.now()).then(parseText); })
+    .then(render)
+    .catch(function(){ box.innerHTML='<div class="empty">تعذّر تحميل بيانات الحضور.</div>'; });
+})();
+</script>
 </body>
 </html>
