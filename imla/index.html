@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/lughati-games/lock/boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ركن التدريب على الإملاء والكتابة — أ/ شريف الدمرداش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imla.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../">⌂ الرئيسية</a>
+    <a class="pill" href="wheel.html">عجلة اختيار الطالب</a>
+  </div>
+
+  <h1>ركن التدريب على الإملاء والكتابة</h1>
+  <p class="sub">بصّ على الصورة، وطلّع حروف الكلمة مبعثرة، ورتّبها بالترتيب الصح. لو الحرف غلط، البرنامج هيوريك مكانه بالظبط، وتشيله وتختار حرف صح مكانه وتكمّل.</p>
+
+  <div class="grid">
+    <a class="card" href="g3.html" style="--c1:#05724b;--c2:#10b981;--c3:#ffd84d">
+      <span class="card-glow"></span>
+      <b>الثالث الابتدائي</b>
+      <span class="card-meta"><span class="cnt" data-grade="g3">—</span> كلمة</span>
+      <span class="card-go">ابدأ التدريب ←</span>
+    </a>
+    <a class="card" href="g4.html" style="--c1:#0369a1;--c2:#0ea5e9;--c3:#ffd84d">
+      <span class="card-glow"></span>
+      <b>الرابع الابتدائي</b>
+      <span class="card-meta"><span class="cnt" data-grade="g4">—</span> كلمة</span>
+      <span class="card-go">ابدأ التدريب ←</span>
+    </a>
+    <a class="card" href="wheel.html" style="--c1:#8a6d00;--c2:#ffd84d;--c3:#fff3b0">
+      <span class="card-glow"></span>
+      <b>عجلة اختيار الطالب</b>
+      <span class="card-meta">للفصل</span>
+      <span class="card-go">اختار مين يحل ←</span>
+    </a>
+  </div>
+
+  <div class="panel">
+    <b style="display:block;margin-bottom:8px;color:#ffd84d;font-size:16px">إزاي الطالب يلعب؟</b>
+    <p class="sub" style="margin:0">
+      ١. الصورة بتظهر فوق، وتحتها حروف الكلمة مبعثرة.<br>
+      ٢. الطالب يختار الحروف بالترتيب (الحرف الأول الأول) فالكلمة بتتبني خانة خانة.<br>
+      ٣. يضغط «تحقق ✓». لو الكلمة صح بيطلع له تشجيع وصوت مدح زي باقي الموقع.<br>
+      ٤. لو فيه حرف غلط، الخانة بتتحوّل أحمر ويتحدّد له مكان الحرف الغلط، يضغط عليه يشيله، ويختار حرف صح مكانه، ويضغط «تحقق» تاني من غير ما يخسر اللي كتبه.
+    </p>
+  </div>
+
+  <footer>
+    <div class="credits">إعداد أ/ شريف الدمرداش</div>
+    <div>ركن التدريب على الإملاء والكتابة — موقع ألعاب لغتي الجميلة</div>
+  </footer>
+</div>
+
+<script src="words.js"></script>
+<script>
+(function(){
+  var W = window.IMLA_WORDS || {};
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  var els = document.querySelectorAll('.cnt');
+  for (var i = 0; i < els.length; i++) {
+    var g = els[i].getAttribute('data-grade');
+    var list = W[g] || [];
+    els[i].textContent = ar(list.length);
+  }
+})();
+</script>
+<script defer src="/lughati-games/brand.js?v=20261215a"></script>
+</body>
+</html>

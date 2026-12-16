@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/lughati-games/lock/boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب الإملاء — الرابع الابتدائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imla.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../">⌂ الرئيسية</a>
+    <a class="pill" href="./">← رجوع</a>
+    <span class="pill spacer">الصف: <b>الرابع الابتدائي</b></span>
+    <button type="button" class="pill btn-pill" id="mute">🔊 الصوت</button>
+    <a class="pill" href="wheel.html" target="_blank" rel="noopener">عجلة الأسماء</a>
+  </div>
+
+  <h1>تدريب الإملاء — الرابع الابتدائي</h1>
+  <p class="sub" style="margin-bottom:10px">بصّ على الصورة، واختار حروف الكلمة بالترتيب من اليمين للشمال. لو غلطت، البرنامج هيوريك الحرف الغلط بالظبط.</p>
+
+  <div class="progwrap">
+    <span class="prog-txt" id="progText"></span>
+    <span class="bar"><i id="bar"></i></span>
+    <span class="stars" id="stars"></span>
+  </div>
+
+  <div class="board" id="game" data-grade="g4">
+    <div class="pic-card">
+      <div id="pic"></div>
+      <span class="cat" id="cat"></span>
+    </div>
+    <div class="work">
+      <div class="panel"><p class="cap">اكتب الكلمة هنا — حرف حرف</p><div class="slots" id="slots"></div></div>
+      <div class="panel"><p class="cap">الحروف المبعثرة</p><div class="pool" id="pool"></div></div>
+      <div class="row">
+        <button type="button" class="btn" id="check" disabled>تحقق ✓</button>
+        <button type="button" class="btn alt sm" id="clear">مسح الكل</button>
+        <button type="button" class="btn alt sm" id="hint">مساعدة</button>
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="done" id="done"></div>
+
+  <footer>
+    <div class="credits">إعداد أ/ شريف الدمرداش</div>
+    <div>ركن التدريب على الإملاء والكتابة — موقع ألعاب لغتي الجميلة</div>
+  </footer>
+</div>
+
+<script src="words.js"></script>
+<script src="icons.js"></script>
+<script src="imla.js"></script>
+<script defer src="/lughati-games/brand.js?v=20261215a"></script>
+</body>
+</html>
