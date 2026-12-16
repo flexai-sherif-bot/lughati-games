@@ -1437,19 +1437,56 @@ ART['pasta'] = (
     '<path d="M56 18v18M52 18v6M60 18v6" stroke="#9aa0a6" stroke-width="2.5"/>'
 )
 ART['room'] = (
-    '<rect x="6" y="10" width="60" height="52" rx="3" fill="#ffffff"/>'
-    '<rect x="6" y="10" width="60" height="52" rx="3" fill="none" stroke-width="3"/>'
-    '<rect x="12" y="36" width="26" height="18" rx="2" fill="#92d3f5"/>'
-    '<rect x="12" y="30" width="26" height="8" rx="2" fill="#d0cfce"/>'
-    '<rect x="46" y="18" width="14" height="14" fill="#b9e6a1"/>'
-    '<path d="M46 25h14M53 18v14" stroke="#4a4a4a" stroke-width="1.6"/>'
+    '<rect x="6" y="8" width="60" height="54" rx="3" fill="#ffffff"/>'
+    '<rect x="7" y="48" width="58" height="13" rx="2" fill="#d0cfce"/>'
+    '<rect x="46" y="14" width="16" height="16" fill="#92d3f5"/>'
+    '<path d="M46 22h16M54 14v16" stroke="#4a4a4a" stroke-width="1.8"/>'
+    '<rect x="44" y="30" width="20" height="3" fill="#d0cfce"/>'
+    '<rect x="11" y="26" width="5" height="22" rx="1" fill="#c99a5b"/>'
+    '<rect x="16" y="36" width="30" height="9" rx="2" fill="#ffffff"/>'
+    '<rect x="18" y="30" width="10" height="6" rx="2" fill="#d0cfce"/>'
+    '<rect x="30" y="36" width="16" height="9" rx="2" fill="#61b2e4"/>'
+    '<path d="M19 45v5M43 45v5" stroke="#4a4a4a"/>'
 )
 ART['kitchen'] = (
-    '<rect x="6" y="26" width="28" height="30" rx="2" fill="#d0cfce"/>'
-    '<rect x="10" y="30" width="20" height="10" rx="1" fill="#4a4a4a"/>'
-    '<circle cx="14" cy="46" r="2.6" fill="#9aa0a6"/>'
-    '<circle cx="22" cy="46" r="2.6" fill="#9aa0a6"/>'
-    '<rect x="38" y="14" width="26" height="42" rx="2" fill="#ffffff"/>'
-    '<path d="M38 30h26" stroke="#9aa0a6" stroke-width="2"/>'
-    '<path d="M46 22v-3M56 22v-3" stroke="#9aa0a6" stroke-width="2.5"/>'
+    '<rect x="40" y="8" width="26" height="22" rx="2" fill="#c99a5b"/>'
+    '<path d="M53 8v22" stroke="#4a4a4a" stroke-width="2"/>'
+    '<path d="M49 18v4M57 18v4" stroke="#4a4a4a" stroke-width="2"/>'
+    '<rect x="4" y="44" width="64" height="24" rx="2" fill="#d0cfce"/>'
+    '<path d="M36 44v24" stroke="#9aa0a6" stroke-width="2"/>'
+    '<rect x="4" y="36" width="64" height="10" rx="2" fill="#ffffff"/>'
+    '<rect x="10" y="38" width="18" height="6" rx="2" fill="#92d3f5"/>'
+    '<path d="M14 38v-8h8" fill="none" stroke="#4a4a4a"/>'
+    '<circle cx="46" cy="41" r="4" fill="#4a4a4a"/>'
+    '<circle cx="56" cy="41" r="4" fill="#4a4a4a"/>'
+)
+
+ART['pitch'] = (
+    '<rect x="4" y="12" width="64" height="48" rx="3" fill="#5c9e31"/>'
+    '<rect x="10" y="18" width="52" height="36" fill="none" stroke="#ffffff" stroke-width="2"/>'
+    '<path d="M36 18v36" stroke="#ffffff" stroke-width="2"/>'
+    '<circle cx="36" cy="36" r="7" fill="none" stroke="#ffffff" stroke-width="2"/>'
+)
+ART['drugstore'] = (
+    '<rect x="33" y="6" width="6" height="20" fill="#5c9e31"/>'
+    '<rect x="26" y="13" width="20" height="6" fill="#5c9e31"/>'
+    '<rect x="8" y="30" width="56" height="34" rx="2" fill="#ffffff"/>'
+    '<rect x="8" y="30" width="56" height="8" fill="#5c9e31"/>'
+    '<path d="M22 30v8M36 30v8M50 30v8" stroke="#ffffff" stroke-width="3"/>'
+    '<rect x="14" y="44" width="16" height="12" rx="1" fill="#92d3f5"/>'
+    '<rect x="40" y="44" width="14" height="20" rx="1" fill="#92d3f5"/>'
+)
+
+ART['elbowtest'] = (
+    '<circle cx="36" cy="12" r="7" fill="#f4aa91"/>'
+    '<path d="M36 19v20" stroke="#4a4a4a" stroke-width="6"/>'
+    '<path d="M36 24L20 34l2 12" fill="none" stroke="#4a4a4a" stroke-width="6"/>'
+    '<path d="M36 24l16 10-2 12" fill="none" stroke="#4a4a4a" stroke-width="6"/>'
+    '<path d="M36 39l-3 21M36 39l3 21" fill="none" stroke="#4a4a4a" stroke-width="6"/>'
+    '<circle cx="20" cy="34" r="6" fill="#d22f27"/>'
+)
+ART['heeltest'] = (
+    '<path d="M32 8v38" stroke="#4a4a4a" stroke-width="7"/>'
+    '<path d="M32 46q0 10 11 10h9" fill="none" stroke="#4a4a4a" stroke-width="7"/>'
+    '<circle cx="32" cy="50" r="6" fill="#d22f27"/>'
 )
