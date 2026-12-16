@@ -80,7 +80,7 @@
     var isOverlay = !!opts.overlay;
     wrap.innerHTML =
       (isOverlay ? '<button class="qi-x" title="إغلاق">×</button>' : '') +
-      '<h2>🎡 عَجَلَةُ اخْتِيَارِ الطَّالِبِ</h2>' +
+      '<h2> عَجَلَةُ اخْتِيَارِ الطَّالِبِ</h2>' +
       '<div class="qi-wheel-stage"><div class="qi-ptr"></div></div>' +
       '<div class="qi-wheel-res" id="qwRes">اضْغَطْ «دَوِّرْ» لِيَخْتَارَ اللهُ طَالِبًا</div>' +
       '<div class="qi-wheel-tools">' +
@@ -133,7 +133,7 @@
       }
       parts.push('</g>');
       parts.push('<circle cx="200" cy="200" r="30" fill="#ffd84d" stroke="#7c2d12" stroke-width="3"/>');
-      parts.push('<text x="200" y="208" text-anchor="middle" font-size="22" fill="#7c2d12" font-family="Tahoma">🎯</text>');
+      parts.push('<circle cx="200" cy="208" r="10" fill="none" stroke="#7c2d12" stroke-width="2"/><circle cx="200" cy="208" r="4" fill="#7c2d12"/>');
       parts.push('</svg>');
       var old = stage.querySelector('svg');
       if (old) old.remove();
@@ -187,7 +187,7 @@
         spinning = false;
         var win = pool[idx];
         lastWin = win;
-        res.innerHTML = '🎉 وَقَعَ الاِخْتِيَارُ عَلَى: <b>' + esc(win) + '</b>';
+        res.innerHTML = ' وَقَعَ الاِخْتِيَارُ عَلَى: <b>' + esc(win) + '</b>';
         playPraise();
       }, 4300);
     }
@@ -299,8 +299,8 @@
         return '<button type="button" class="qi-opt" data-q="' + qi + '" data-o="' + oi + '">' + esc(o.t) + '</button>';
       }).join('');
       qsHtml += '<div class="qi-q" data-q="' + qi + '">' +
-        '<div class="qi-qhead"><b class="qi-qn">' + arNum(qi + 1) + '</b>' +
-        '<span class="qi-qwho">أ/ شريف الدمرداش</span></div>' +
+        '<div class="qi-qhead"><span class="qi-qlead"><b class="qi-qn">' + arNum(qi + 1) + '</b></span>' +
+        '<button type="button" class="qi-show" data-q="' + qi + '">إِظْهَارُ الإِجَابَةِ</button></div>' +
         '<p class="qi-qtext">' + esc(q.q) + '</p>' +
         '<div class="qi-opts">' + opts + '</div><p class="qi-fb"></p></div>';
     });
@@ -311,18 +311,17 @@
       '<div class="qi-phead-txt"><h1 class="qi-ptitle">' + esc(p.title) + '</h1>' +
       '<div class="qi-pmeta"><span>' + esc(p.topic) + '</span><span>' + arNum(p.words) + ' كَلِمَة</span>' +
       '<span>مُشَكَّلَةٌ كَامِلَةً</span></div>' +
-      '<div class="qi-sign"><span class="qi-sign-star">✦</span>إعداد أ/ شريف الدمرداش</div>' +
       '</div></div>' +
       '<div class="qi-pbody">' + p.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
       '<p class="qi-hint">اِقْرَأِ القِطْعَةَ مَرَّتَيْنِ بِصَوْتٍ مُرْتَفِعٍ، ثُمَّ أَجِبْ عَنِ الأَسْئِلَةِ.</p>' +
       '<div class="qi-sep"></div>' +
-      '<h2 class="qi-qtext" style="font-size:clamp(18px,2.6vw,22px)">اِخْتَبِرْ فَهْمَكَ 👇</h2>' +
+      '<h2 class="qi-qtext" style="font-size:clamp(18px,2.6vw,22px)">اِخْتَبِرْ فَهْمَكَ </h2>' +
       '<div class="qi-qs">' + qsHtml + '</div>' +
       '<div class="qi-dots" id="qiDots"></div>' +
       '<div id="qiDone"></div>' +
       '<div class="qi-nav">' +
       '<a class="qi-btn" id="qiPrev" href="#">→ القِطْعَةُ السَّابِقَةُ</a>' +
-      '<a class="qi-btn gold" href="index.html">☰ كُلُّ القِطَعِ</a>' +
+      '<a class="qi-btn gold" href="index.html"> كُلُّ القِطَعِ</a>' +
       '<a class="qi-btn" id="qiNext" href="#">القِطْعَةُ التَّالِيَةُ ←</a>' +
       '</div>';
 
@@ -334,9 +333,10 @@
 
     /* النقاط والنتيجة */
     var dots = document.getElementById('qiDots');
-    dots.innerHTML = p.q.map(function () { return '<i></i>'; }).join('') +
-      '<b>٠ مِنْ ' + arNum(p.q.length) + '</b>';
-    var answered = 0, firstTry = 0, tries = {};
+    dots.setAttribute('dir', 'rtl');
+    dots.innerHTML = '<b>٠ مِنْ ' + arNum(p.q.length) + '</b>' +
+      p.q.map(function (q, i) { return '<i>' + arNum(i + 1) + '</i>'; }).join('');
+    var answered = 0, firstTry = 0, revealed = 0, tries = {}, state = {};
 
     paper.querySelectorAll('.qi-opt').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -352,14 +352,16 @@
           box.classList.add('done');
           [].forEach.call(box.querySelectorAll('.qi-opt'), function (b) { b.disabled = true; });
           fb.classList.remove('bad');
-          fb.textContent = tries[qi] === 1 ? 'أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ 👏' : 'أَحْسَنْتَ! وَصَلْتَ إِلَى الإِجَابَةِ الصَّحِيحَةِ 🌟';
+          fb.textContent = tries[qi] === 1 ? 'أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ ' : 'أَحْسَنْتَ! وَصَلْتَ إِلَى الإِجَابَةِ الصَّحِيحَةِ ';
           playPraise();
+          var sb1 = box.querySelector('.qi-show'); if (sb1) sb1.disabled = true;
           answered++; if (tries[qi] === 1) firstTry++;
+          state[qi] = tries[qi] === 1 ? 'ok' : 'after';
           tick();
         } else if (tries[qi] === 1) {
           btn.classList.add('bad'); btn.disabled = true;
           fb.classList.add('bad');
-          fb.textContent = 'لَيْسَتْ هَذِهِ الإِجَابَةَ. حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ تَقْدِرُ 💪';
+          fb.textContent = 'لَيْسَتْ هَذِهِ الإِجَابَةَ. حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ تَقْدِرُ ';
           playSad();
         } else {
           btn.classList.add('bad'); btn.disabled = true;
@@ -368,28 +370,62 @@
           correct.classList.add('reveal');
           [].forEach.call(box.querySelectorAll('.qi-opt'), function (b) { b.disabled = true; });
           fb.classList.add('bad');
-          fb.textContent = 'الإِجَابَةُ الصَّحِيحَةُ: «' + sh.order[sh.ans].t + '». لَا بَأْسَ، اِقْرَأِ القِطْعَةَ مَرَّةً أُخْرَى وَسَتَنْجَحُ 🌱';
+          fb.textContent = 'الإِجَابَةُ الصَّحِيحَةُ: «' + sh.order[sh.ans].t + '». لَا بَأْسَ، اِقْرَأِ القِطْعَةَ مَرَّةً أُخْرَى وَسَتَنْجَحُ ';
           playSadAlt();
+          var sb2 = box.querySelector('.qi-show'); if (sb2) sb2.disabled = true;
           answered++;
+          state[qi] = 'after';
           tick();
         }
       });
     });
 
+    /* زرار «إظهار الإجابة»: بيوضّح الصح، والسؤال ما يتحسبش صح في النتيجة */
+    paper.querySelectorAll('.qi-show').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var qi = +b.dataset.q, box = paper.querySelector('.qi-q[data-q="' + qi + '"]');
+        if (box.classList.contains('done')) return;
+        var sh = shuffled[qi];
+        var correct = box.querySelector('.qi-opt[data-o="' + sh.ans + '"]');
+        correct.classList.add('shown');
+        [].forEach.call(box.querySelectorAll('.qi-opt'), function (x) { x.disabled = true; });
+        box.classList.add('done', 'shown');
+        b.disabled = true;
+        var fb = box.querySelector('.qi-fb');
+        fb.classList.add('bad');
+        fb.textContent = 'الإِجَابَةُ الصَّحِيحَةُ: «' + sh.order[sh.ans].t + '». هَذَا السُّؤَالُ لَا يُحْسَبُ صَحِيحًا فِي النَّتِيجَةِ.';
+        revealed++;
+        answered++;
+        state[qi] = 'shown';
+        tick();
+      });
+    });
+
     function tick() {
       var ds = dots.querySelectorAll('i');
-      for (var i = 0; i < ds.length; i++) if (i < answered) ds[i].classList.add('on');
-      dots.querySelector('b').textContent = arNum(answered) + ' مِنْ ' + arNum(p.q.length);
+      for (var i = 0; i < ds.length; i++) {
+        var st2 = state[i];
+        ds[i].className = st2 ? ('on ' + st2) : '';
+      }
+      var okN = 0;
+      for (var kk2 in state) if (state[kk2] === 'ok') okN++;
+      dots.querySelector('b').textContent = arNum(okN) + ' مِنْ ' + arNum(p.q.length);
       if (answered === p.q.length) finish();
     }
 
     function finish() {
       var box = document.getElementById('qiDone');
-      var msg = firstTry === p.q.length ? 'مُمْتَازٌ! أَجَبْتَ عَنْ كُلِّ الأَسْئِلَةِ مِنْ أَوَّلِ مُحَاوَلَةٍ 🏆' :
-        firstTry >= 2 ? 'جَيِّدٌ جِدًّا! أَكْمَلْتَ القِطْعَةَ بِـ' + arNum(firstTry) + ' إِجَابَاتٍ صَحِيحَةٍ مِنْ أَوَّلِ مُحَاوَلَةٍ 🌟' :
-          'أَكْمَلْتَ القِطْعَةَ، وَالمُهِمُّ أَنَّكَ حَاوَلْتَ وَتَعَلَّمْتَ 🌱';
+      var score = 0, shownN = 0;
+      for (var kk in state) {
+        if (state[kk] === 'ok') score++;
+        if (state[kk] === 'shown') shownN++;
+      }
+      var note = shownN ? ' (شَاهَدْتَ إِجَابَةَ ' + arNum(shownN) + ' سُؤَالٍ، وَهَذِهِ لَا تُحْسَبُ صَحِيحَةً)' : '';
+      var scoreLine = 'أَجَبْتَ صَحِيحًا عَنْ ' + arNum(score) + ' مِنْ ' + arNum(p.q.length) + ' أَسْئِلَةٍ' + note + '.';
+      var msg = score === p.q.length ? 'مُمْتَازٌ! أَجَبْتَ عَنْ كُلِّ الأَسْئِلَةِ صَحِيحَةً مِنْ أَوَّلِ مُحَاوَلَةٍ. ' + scoreLine :
+        score >= Math.ceil(p.q.length / 2) ? 'جَيِّدٌ جِدًّا! ' + scoreLine :
+          'أَكْمَلْتَ القِطْعَةَ، وَالمُهِمُّ أَنَّكَ حَاوَلْتَ وَتَعَلَّمْتَ. ' + scoreLine;
       box.innerHTML = '<div class="qi-done"><h3>أَحْسَنْتَ يَا بَطَلُ!</h3><p>' + msg + '</p>' +
-        '<div class="qi-done-sig">إعداد أ/ شريف الدمرداش</div>' +
         '<button class="qi-btn gold" id="qiAgain">اقْرَأْ وَأَجِبْ مَرَّةً أُخْرَى</button></div>';
       var doneBox = document.getElementById('qiDone').querySelector('.qi-done');
       if (doneBox) {
