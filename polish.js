@@ -397,7 +397,7 @@
     var v = node.nodeValue;
     if (!RE.test(v)) { RE.lastIndex = 0; return; }
     RE.lastIndex = 0;
-    var n = v.replace(RE, '').replace(/\s{2,}/g, ' ').replace(/^[\s\-–—]+|[\s\-–—]+$/g, '');
+    var n = v.replace(RE, '').replace(/\s{2,}/g, ' ').replace(/^[\s\-–—]+/, '');
     if (n !== v) node.nodeValue = n;
   }
   function walk(root) {

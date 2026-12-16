@@ -24,7 +24,18 @@ def fetch(url, path):
         print('  !!', url, e)
         return False
 
+DR_DIR = os.path.join(ROOT, 'dr')
+SVG_WRAP = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">'
+            '<g stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" '
+            'stroke-miterlimit="10">%s</g></svg>\n')
+
+
 def main():
+    sys.path.insert(0, BASE)
+    try:
+        from draw_src import ART
+    except Exception:
+        ART = {}
     if not os.path.exists(OM_JSON):
         fetch('https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/data/openmoji.json', OM_JSON)
     data = json.load(open(OM_JSON, encoding='utf-8'))
@@ -63,6 +74,23 @@ def main():
     omap = {}
     missing, used = [], {}
     for i, (ar, kw, cat, lvl, rule) in enumerate(words):
+        if kw.lower().startswith('dr:'):
+            name = kw[3:].strip()
+            body = ART.get(name)
+            if not body:
+                print('  !! رسمة يدوية ناقصة:', name, '|', ar)
+                missing.append((ar, kw))
+                continue
+            os.makedirs(DR_DIR, exist_ok=True)
+            open(os.path.join(DR_DIR, name + '.svg'), 'w', encoding='utf-8').write(SVG_WRAP % body)
+            key = 'dr:' + name
+            if key in used and used[key] != ar:
+                print('  ~~ نفس الرسمة لكلمتين:', used[key], '|', ar, '=', kw)
+            used[key] = ar
+            omap[ar] = 'dr/%s.svg' % name
+            grade = 'g3' if i % 2 == 0 else 'g4'
+            out[grade].append({'w': ar, 'cat': cat, 'lvl': lvl, 'rule': rule})
+            continue
         hx, how = resolve(kw)
         if not hx:
             missing.append((ar, kw))

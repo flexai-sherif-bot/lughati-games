@@ -138,9 +138,9 @@
 
   /* ===== الحالة ===== */
   var order = [];            /* ترتيب عرض الأرقام — بيتغيّر كل تحميل */
-  var PAGE_SIZE = 100, page = 0;
+  var PAGE_SIZE = 100000, page = 0;   /* شبكة واحدة قابلة للتمرير */
   var cur = -1;              /* فهرس الكلمة المفتوحة */
-  var target = [], slots = [], pool = [], attempts = 0, marked = [], solved = false, gapAfter = [];
+  var target = [], slots = [], pool = [], attempts = 0, marked = [], solved = false, gapAfter = [], wasRevealed = false;
   var solvedMap = {};        /* رقم الكلمة → اتحلت */
   var attemptsMap = {};      /* رقم الكلمة → عدد المحاولات */
   var revealedMap = {};      /* رقم الكلمة → الطالب شاف حلّها */
@@ -194,8 +194,8 @@
       numGrid.appendChild(b);
     });
     var n = Object.keys(solvedMap).length;
-    gridProg.textContent = 'اتحلّت ' + ar(n) + ' من ' + ar(WORDS.length) + ' كلمة';
-    gridBar.style.width = Math.round((n / WORDS.length) * 100) + '%';
+    gridProg.innerHTML = 'اتحلّت <span class="pn">' + ar(n) + '</span> من <span class="pn">' + ar(order.length) + '</span> كلمة';
+    gridBar.style.width = Math.round((n / Math.max(1, order.length)) * 100) + '%';
     renderPager(pages);
   }
 
@@ -250,7 +250,7 @@
     pool = target.map(function (ch) { return { ch: ch, used: false }; });
     shufflePool(pool, target);
     attempts = attemptsMap[numOf(cur)] || 0;
-    marked = []; solved = false;
+    marked = []; solved = false; wasRevealed = false;
     picEl.innerHTML = renderArt(w);
     catEl.textContent = w.cat || '';
     msgEl.innerHTML = '';
@@ -266,11 +266,37 @@
     checkBtn.disabled = solved || slots.indexOf(null) > -1;
   }
 
+  function fitSlots() {
+    var n = slots.length || 1;
+    var first = slotsEl.querySelector('.slot');
+    if (!first) return;
+    var avail = slotsEl.clientWidth;
+    if (!avail) return;
+    var spaces = gapAfter.length;
+    var narrow = avail < 460;
+    var gap = narrow ? 5 : 8, spaceW = narrow ? 10 : 14;
+    var maxW = avail >= 620 ? 92 : 64;      /* سقف عرض الخانة */
+    var slotW = (avail - gap * (n + spaces - 1) - spaceW * spaces) / n;
+    slotW = Math.max(12, Math.min(maxW, slotW));
+    slotsEl.style.columnGap = gap + 'px';
+    var tracks = [];
+    for (var i = 0; i < n; i++) {
+      tracks.push(slotW.toFixed(1) + 'px');
+      if (gapAfter.indexOf(i) > -1) tracks.push(spaceW + 'px');
+    }
+    slotsEl.style.gridTemplateColumns = tracks.join(' ');
+    var h = first.getBoundingClientRect().height || 56;
+    var fs = Math.min(h * 0.58, slotW * 0.56);
+    fs = Math.max(10, Math.min(30, fs));
+    slotsEl.style.setProperty('--fsz', fs.toFixed(1) + 'px');
+  }
+  var fitTimer = null;
+  function scheduleFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitSlots, 60); }
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('orientationchange', scheduleFit);
+
   function renderSlots() {
     slotsEl.innerHTML = '';
-    var n = slots.length || 1;
-    slotsEl.style.setProperty('--n', n);
-    slotsEl.style.setProperty('--fs', n <= 6 ? 1 : n <= 8 ? 0.9 : n <= 10 ? 0.78 : 0.68);
     slots.forEach(function (tile, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -281,19 +307,21 @@
       } else {
         b.textContent = tile.ch;
         b.classList.add('filled');
-        if (solved) b.classList.add('good');
+        if (solved) b.classList.add(wasRevealed ? 'revealed' : 'good');
         if (marked.indexOf(i) > -1) b.classList.add('bad');
         b.setAttribute('aria-label', 'الحرف ' + ORD[i] + ' — اضغط عشان تشيله');
         b.addEventListener('click', function () { removeAt(i); });
       }
       slotsEl.appendChild(b);
       if (gapAfter.indexOf(i) > -1) {
-        var gap = document.createElement('span');
-        gap.className = 'slotgap';
-        gap.setAttribute('aria-hidden', 'true');
-        slotsEl.appendChild(gap);
+        var gapEl = document.createElement('span');
+        gapEl.className = 'slotgap';
+        gapEl.setAttribute('aria-hidden', 'true');
+        slotsEl.appendChild(gapEl);
       }
     });
+    fitSlots();
+    setTimeout(fitSlots, 0);
   }
 
   function renderPool() {
@@ -380,13 +408,13 @@
     slots = target.map(function (ch) { return { ch: ch, used: true }; });
     pool.forEach(function (t) { t.used = true; });
     marked = [];
-    solved = true;
+    solved = true; wasRevealed = true;
     revealedMap[numOf(cur)] = true;
     saveRevealed();
     chime([440, 554.37], 0.1);
     var rule = w.rule ? '<span class="rule">قاعدة الكلمة: ' + w.rule + '</span>' : '';
     var left = WORDS.length - Object.keys(solvedMap).length;
-    msgEl.innerHTML = '<div class="msg-seen">👁 دي الكلمة كاملة' +
+    msgEl.innerHTML = '<div class="msg-seen">👁 الكلمة كاملة' +
       '<span class="word">' + w.w + '</span>' + rule +
       '<span class="note">الكلمة اللي تشوف حلّها مش بتتحسب لك — جرّب اللي بعدها لوحدك.</span>' +
       '<span class="nextwrap">' +
@@ -485,6 +513,35 @@
   checkBtn.addEventListener('click', check);
   clearBtn.addEventListener('click', clearAll);
   hintBtn.addEventListener('click', hint);
+  /* ===== روح لرقم ===== */
+  function parseNum(t) {
+    var map = {'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9};
+    var out = '';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      if (map[ch] !== undefined) out += map[ch];
+      else if (/[0-9]/.test(ch)) out += ch;
+    }
+    return out ? parseInt(out, 10) : NaN;
+  }
+  function goToNum() {
+    var inp = document.getElementById('gotoNum');
+    if (!inp) return;
+    var n = parseNum(inp.value);
+    if (isNaN(n)) { inp.value = ''; inp.focus(); return; }
+    n = Math.max(1, Math.min(WORDS.length, n));
+    inp.value = '';
+    openWord(n - 1);
+  }
+  var gotoInput = document.getElementById('gotoNum');
+  var gotoBtn = document.getElementById('gotoBtn');
+  if (gotoBtn) gotoBtn.addEventListener('click', goToNum);
+  if (gotoInput) {
+    gotoInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); goToNum(); }
+    });
+  }
+
   if (revealBtn) revealBtn.addEventListener('click', reveal);
   if (backBtn) backBtn.addEventListener('click', showGrid);
   if (muteBtn) {
