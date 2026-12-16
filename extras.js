@@ -73,6 +73,7 @@
   }
   function scan(node) {
     if (!node || node.nodeType !== 1) return;
+    if (node.closest && node.closest('[data-lg-reveal]')) return;
     var t = (node.textContent || '').trim();
     if (!t || t.length > 220) return;
     if (/إجابة صحيحة|أحسنت يا|حصلت على نقطة/.test(t)) { if (!seen.has(node)) { seen.add(node); bump('right'); } }
