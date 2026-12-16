@@ -512,7 +512,7 @@ window.QIRAA_DATA = [
   "n": 13,
   "title": "فِي المَلْعَبِ",
   "topic": "اللعب",
-  "scene": "friends",
+  "scene": "play",
   "color": "#f59e0b",
   "words": 34,
   "paras": [
@@ -890,7 +890,7 @@ window.QIRAA_DATA = [
   "n": 2,
   "title": "المَاءُ سِرُّ الحَيَاةِ",
   "topic": "البيئة",
-  "scene": "rain",
+  "scene": "water",
   "color": "#22c55e",
   "words": 51,
   "paras": [
@@ -1016,7 +1016,7 @@ window.QIRAA_DATA = [
   "n": 5,
   "title": "فِي المَكْتَبَةِ",
   "topic": "القراءة",
-  "scene": "book",
+  "scene": "library",
   "color": "#8b5cf6",
   "words": 53,
   "paras": [
@@ -1268,7 +1268,7 @@ window.QIRAA_DATA = [
   "n": 11,
   "title": "فَصْلُ الرَّبِيعِ",
   "topic": "الفصول",
-  "scene": "flowers",
+  "scene": "spring",
   "color": "#0ea5e9",
   "words": 52,
   "paras": [
@@ -1520,7 +1520,7 @@ window.QIRAA_DATA = [
   "n": 17,
   "title": "جَارِي الطَّيِّبُ",
   "topic": "الجار",
-  "scene": "heart",
+  "scene": "neighbor",
   "color": "#14b8a6",
   "words": 52,
   "paras": [
@@ -1646,7 +1646,7 @@ window.QIRAA_DATA = [
   "n": 20,
   "title": "القِرَاءَةُ تَفْتَحُ العُقُولَ",
   "topic": "القراءة",
-  "scene": "book",
+  "scene": "reading",
   "color": "#06b6d4",
   "words": 52,
   "paras": [

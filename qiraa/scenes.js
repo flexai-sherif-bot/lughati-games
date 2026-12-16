@@ -1,20 +1,89 @@
 /* ===== رسومات الركن: كلها SVG متولّدة داخل الصفحة، بلا أي صور من الإنترنت =====
    كل مشهد دالة بترجع شكل SVG بمقاس 0 0 120 90. عشان تعدّل لون مشهد، غيّر قيم c1/c2. */
 (function () {
+  /* ===== أدوات الرسم: خلفية متعدّدة الطبقات، شمس بهالة، أرض بطبقتين وظل ناعم ===== */
+  function hex2rgb(h) {
+    h = h.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgb2hex(r, g, b) {
+    function c(v) { v = Math.max(0, Math.min(255, Math.round(v))); return ('0' + v.toString(16)).slice(-2); }
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function mix(a, b, t) {
+    var A = hex2rgb(a), B = hex2rgb(b);
+    return rgb2hex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+  }
+  function shade(c, k) {
+    var A = hex2rgb(c);
+    if (k >= 1) return rgb2hex(A[0] + (255 - A[0]) * (k - 1), A[1] + (255 - A[1]) * (k - 1), A[2] + (255 - A[2]) * (k - 1));
+    return rgb2hex(A[0] * k, A[1] * k, A[2] * k);
+  }
+  window.__qiraaMix = mix;
+
   function bg(id, c1, c2) {
-    return '<defs><linearGradient id="g-' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
-      '<rect width="120" height="90" rx="14" fill="url(#g-' + id + ')"/>';
+    var mid = mix(c1, c2, .62), deep = shade(c2, .78);
+    return '<defs>' +
+      '<linearGradient id="g-' + id + '" x1="0" y1="0" x2=".35" y2="1">' +
+      '<stop offset="0" stop-color="' + c1 + '"/><stop offset=".52" stop-color="' + mid + '"/>' +
+      '<stop offset="1" stop-color="' + deep + '"/></linearGradient>' +
+      '<radialGradient id="l-' + id + '" cx=".24" cy=".12" r=".85">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>' +
+      '<stop offset=".45" stop-color="#ffffff" stop-opacity=".03"/>' +
+      '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="v-' + id + '" cx=".5" cy=".5" r=".78">' +
+      '<stop offset=".6" stop-color="#0b1a3a" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#0b1a3a" stop-opacity=".16"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="120" height="90" rx="16" fill="url(#g-' + id + ')"/>' +
+
+      '<rect width="120" height="90" rx="16" fill="url(#v-' + id + ')"/>';
   }
+
   function sun(x, y, r, c) {
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || '#fde047') + '"/>' +
-      '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 3) + '" fill="' + (c || '#fde047') + '" opacity=".25"/>';
+    c = c || '#fde047';
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 2.3).toFixed(1) + '" fill="' + c + '" opacity=".13"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 1.5).toFixed(1) + '" fill="' + c + '" opacity=".2"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>' +
+      '<circle cx="' + (x - r * .3).toFixed(1) + '" cy="' + (y - r * .3).toFixed(1) + '" r="' + (r * .45).toFixed(1) + '" fill="#ffffff" opacity=".5"/>';
   }
-  function ground(y, c) { return '<path d="M0 ' + y + ' Q30 ' + (y - 6) + ' 60 ' + y + ' T120 ' + y + ' V90 H0 Z" fill="' + c + '"/>'; }
+
+  function ground(y, c) {
+    var light = shade(c, 1.1), dark = shade(c, .72);
+    return '<path d="M0 ' + (y + 3) + ' Q30 ' + (y - 7) + ' 62 ' + (y + 1) + ' T120 ' + (y + 2) + ' V90 H0 Z" fill="' + light + '"/>' +
+      '<path d="M0 ' + (y + 9) + ' Q36 ' + (y + 2) + ' 66 ' + (y + 9) + ' T120 ' + (y + 11) + ' V90 H0 Z" fill="' + c + '"/>' +
+      '<path d="M0 ' + (y + 18) + ' Q44 ' + (y + 11) + ' 84 ' + (y + 18) + ' T120 ' + (y + 20) + ' V90 H0 Z" fill="' + dark + '" opacity=".55"/>' +
+      '<ellipse cx="60" cy="' + (y + 15) + '" rx="44" ry="7" fill="#0b1a3a" opacity=".09"/>';
+  }
+
   function cloud(x, y, s, c) {
-    return '<g fill="' + (c || '#ffffff') + '" opacity=".95"><circle cx="' + x + '" cy="' + y + '" r="' + (6 * s) + '"/>' +
-      '<circle cx="' + (x + 9 * s) + '" cy="' + (y - 3 * s) + '" r="' + (8 * s) + '"/>' +
-      '<circle cx="' + (x + 19 * s) + '" cy="' + y + '" r="' + (6 * s) + '"/></g>';
+    c = c || '#ffffff';
+    var d = shade(c, .88);
+    return '<g opacity=".95">' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (6 * s) + '" fill="' + d + '"/>' +
+      '<circle cx="' + (x + 9 * s) + '" cy="' + (y - 3 * s) + '" r="' + (8 * s) + '" fill="' + c + '"/>' +
+      '<circle cx="' + (x + 19 * s) + '" cy="' + y + '" r="' + (6 * s) + '" fill="' + d + '"/>' +
+      '<ellipse cx="' + (x + 9 * s) + '" cy="' + (y - 5 * s) + '" rx="' + (5 * s) + '" ry="' + (2.6 * s) + '" fill="#ffffff" opacity=".85"/></g>';
+  }
+
+  /* عناصر مساعدة خفيفة (نقاط ضوء/عصافير بعيدة) بتتغيّر من مشهد لمشهد */
+  function ambience(seed, y) {
+    var h = 0, i;
+    for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 9973;
+    var out = '';
+    var dots = 3 + (h % 3);
+    for (i = 0; i < dots; i++) {
+      var dx = 12 + ((h * (i + 7) * 13) % 96);
+      var dy = 10 + ((h * (i + 3) * 7) % 40);
+      var rr = .8 + ((h + i) % 3) * .5;
+      out += '<circle cx="' + dx + '" cy="' + dy + '" r="' + rr + '" fill="#ffffff" opacity="' + (.18 + (i % 3) * .08).toFixed(2) + '"/>';
+    }
+    if (h % 2 === 0) {
+      var bx = 14 + (h % 40), by = 18 + (h % 14);
+      out += '<path d="M' + bx + ' ' + by + ' q4 -3 8 0 q4 -3 8 0" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+    }
+    return out;
   }
 
   var S = {};
@@ -72,7 +141,7 @@
       return '<path d="M' + x + ' ' + (y + 6 * s) + ' C' + (x - 9 * s) + ' ' + (y - 2 * s) + ' ' + (x - 4 * s) + ' ' + (y - 10 * s) + ' ' + x + ' ' + (y - 4 * s) +
         ' C' + (x + 4 * s) + ' ' + (y - 10 * s) + ' ' + (x + 9 * s) + ' ' + (y - 2 * s) + ' ' + x + ' ' + (y + 6 * s) + ' Z" fill="' + c + '"/>';
     }
-    return bg('hrt', '#ffe4e6', '#fda4af') + h(60, 44, 2.6, '#e11d48') + h(30, 30, 1.2, '#fb7185') + h(90, 34, 1.4, '#fb7185') +
+    return bg('hrt', '#ffe4e6', '#fb7185') + h(60, 44, 2.6, '#e11d48') + h(30, 30, 1.2, '#fb7185') + h(90, 34, 1.4, '#fb7185') +
       '<circle cx="24" cy="62" r="2" fill="#fff1f2"/><circle cx="96" cy="64" r="2.4" fill="#fff1f2"/><circle cx="66" cy="70" r="1.8" fill="#fff1f2"/>';
   };
 
@@ -141,7 +210,7 @@
   };
 
   S.butterfly = function () {
-    return bg('btf', '#fae8ff', '#e9d5ff') + sun(104, 14, 6, '#f9a8d4') +
+    return bg('btf', '#f5d0fe', '#d8b4fe') + sun(104, 14, 6, '#f9a8d4') +
       '<g transform="translate(60 46)">' +
       '<path d="M0 0 C-16 -18 -30 -8 -22 4 C-16 12 -6 8 0 4 Z" fill="#a855f7"/>' +
       '<path d="M0 0 C16 -18 30 -8 22 4 C16 12 6 8 0 4 Z" fill="#c084fc"/>' +
@@ -420,10 +489,321 @@
       '<path d="M0 76 q30 -8 60 0 t60 0 V90 H0 Z" fill="#4ade80"/>';
   };
 
+  /* ===== تحسينات بعد مراجعة الكروت كارت كارت: رسمة مطابقة لكل عنوان ===== */
+
+  /* ملعب: أرجوحة وزحليقة وكرة (قطعة «في الملعب») */
+  S.play = function () {
+    return bg('ply', '#e0f2fe', '#7dd3fc') + sun(104, 15, 8) + ground(64, '#4ade80') +
+      '<g stroke="#475569" stroke-width="3" stroke-linecap="round">' +
+      '<path d="M22 74 L30 44"/><path d="M54 74 L46 44"/><path d="M28 44 H48"/></g>' +
+      '<g stroke="#94a3b8" stroke-width="1.6"><path d="M33 45 V58"/><path d="M43 45 V58"/></g>' +
+      '<rect x="28" y="58" width="20" height="4" rx="2" fill="#f59e0b"/>' +
+      '<path d="M86 74 V48" stroke="#475569" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M84 48 h10" stroke="#475569" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M94 50 L108 74 H100 L88 50 Z" fill="#60a5fa"/>' +
+      '<path d="M84 56 h6 M84 64 h6" stroke="#94a3b8" stroke-width="2"/>' +
+      '<circle cx="64" cy="78" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<circle cx="64" cy="78" r="1.7" fill="#1f2937"/>' +
+      '<path d="M12 80 q8 -4 16 0" stroke="#22c55e" stroke-width="2" fill="none"/>';
+  };
+
+  /* الماء سر الحياة: قطرة كبيرة وكوب ونبتة (قطعة «الماء سر الحياة») */
+  S.water = function () {
+    function drop(x, y, s, c) {
+      return '<path d="M' + x + ' ' + (y - 17 * s) + ' C' + x + ' ' + (y - 17 * s) + ' ' + (x - 13 * s) + ' ' + (y - 3 * s) + ' ' + (x - 13 * s) + ' ' + (y + 3 * s) +
+        ' a' + (13 * s) + ' ' + (13 * s) + ' 0 0 0 ' + (26 * s) + ' 0 C' + (x + 13 * s) + ' ' + (y - 3 * s) + ' ' + x + ' ' + (y - 17 * s) + ' ' + x + ' ' + (y - 17 * s) + ' z" fill="' + c + '"/>' +
+        '<ellipse cx="' + (x - 4 * s) + '" cy="' + (y + 1 * s) + '" rx="' + (3 * s) + '" ry="' + (4.6 * s) + '" fill="#ffffff" opacity=".5"/>';
+    }
+    return bg('wat', '#e0f2fe', '#bae6fd') + sun(104, 14, 7) + ground(78, '#4ade80') +
+      drop(56, 48, 1.55, '#0ea5e9') + drop(88, 28, .62, '#38bdf8') + drop(26, 26, .5, '#7dd3fc') +
+      '<path d="M96 56 h18 l-2.4 22 h-13.2 z" fill="#ffffff" opacity=".9" stroke="#93c5fd" stroke-width="1.2"/>' +
+      '<path d="M98 65 h14 l-1.6 11 h-10.8 z" fill="#38bdf8"/>' +
+      '<path d="M16 78 q0 -16 2 -20" stroke="#16a34a" stroke-width="2.6" fill="none"/>' +
+      '<ellipse cx="11" cy="58" rx="5" ry="3.4" fill="#22c55e"/><ellipse cx="24" cy="63" rx="5" ry="3.4" fill="#22c55e"/>';
+  };
+
+  /* مكتبة: رفوف مليانة كتب (قطعة «في المكتبة») */
+  S.library = function () {
+    var books = '', cols = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#14b8a6', '#f97316'];
+    for (var row = 0; row < 3; row++) {
+      var y = 26 + row * 18, x = 27;
+      for (var i = 0; i < 8; i++) {
+        var w = 5 + (i % 2) * 1.6, h = 11 + ((i + row) % 3);
+        books += '<rect x="' + x + '" y="' + (y + 14 - h) + '" width="' + w + '" height="' + h + '" rx="1" fill="' + cols[(i + row) % 8] + '"/>';
+        x += w + 1.5;
+      }
+    }
+    return bg('lib', '#fef3c7', '#fcd34d') + sun(104, 14, 6, '#fbbf24') +
+      '<rect x="20" y="18" width="80" height="60" rx="4" fill="#a16207"/>' +
+      '<rect x="24" y="22" width="72" height="52" rx="2" fill="#7c4a1e"/>' +
+      books +
+      '<g stroke="#a16207" stroke-width="2.6"><path d="M24 44 H96"/><path d="M24 62 H96"/></g>' +
+      '<rect x="34" y="68" width="52" height="4" rx="2" fill="#a16207"/>';
+  };
+
+  /* القراءة تفتح العقول: كتاب مفتوح ومصباح أفكار (قطعة «القراءة تفتح العقول») */
+  S.reading = function () {
+    return bg('rdg', '#ede9fe', '#c4b5fd') + sun(104, 14, 6, '#c4b5fd') +
+      '<circle cx="60" cy="24" r="10" fill="#fde047" stroke="#f59e0b" stroke-width="1.6"/>' +
+      '<path d="M57 34 h6" stroke="#f59e0b" stroke-width="2"/>' +
+      '<g stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round">' +
+      '<path d="M60 8 v-4"/><path d="M45 13 l-3 -3"/><path d="M75 13 l3 -3"/><path d="M41 24 h-4"/><path d="M79 24 h4"/></g>' +
+      '<path d="M24 60 q18 -8 36 0 q18 -8 36 0 v20 q-18 -7 -36 0 q-18 -7 -36 0 z" fill="#f8fafc" stroke="#a78bfa" stroke-width="1.6"/>' +
+      '<path d="M60 60 v20" stroke="#c4b5fd" stroke-width="1.4"/>' +
+      '<g stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round">' +
+      '<path d="M30 66 h24 M30 71 h22 M66 66 h24 M66 71 h22"/></g>';
+  };
+
+  /* فصل الربيع: شجرة مزهرة وفراشة (قطعة «فصل الربيع») */
+  S.spring = function () {
+    var bl = '';
+    [[46, 40], [58, 32], [70, 40], [52, 48], [66, 48], [58, 44]].forEach(function (p) {
+      bl += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#f9a8d4"/>';
+    });
+    return bg('spr', '#ecfccb', '#bef264') + sun(104, 15, 8) + ground(74, '#65a30d') +
+      '<path d="M60 76 v-26" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/>' + bl +
+      '<g transform="translate(94 54) scale(.42)">' +
+      '<path d="M0 0 C-16 -18 -30 -8 -22 4 C-16 12 -6 8 0 4 Z" fill="#a855f7"/>' +
+      '<path d="M0 0 C16 -18 30 -8 22 4 C16 12 6 8 0 4 Z" fill="#c084fc"/>' +
+      '<rect x="-1.4" y="-8" width="2.8" height="18" rx="1.4" fill="#4c1d95"/></g>' +
+      '<path d="M16 24 q4 -4 8 0 q4 -4 8 0" stroke="#475569" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M14 80 q8 -4 16 0" stroke="#4d7c0f" stroke-width="2" fill="none"/>';
+  };
+
+  /* محفظة: محفظة جلدية وعملات (قطعة «الولد الأمين») */
+  S.wallet = function () {
+    return bg('wlt', '#fef9c3', '#fde68a') + sun(104, 14, 7) + ground(78, '#fcd34d') +
+      '<rect x="30" y="44" width="58" height="32" rx="7" fill="#b45309"/>' +
+      '<path d="M30 51 q0 -7 7 -7 h44 q7 0 7 7 v2 H30 z" fill="#92400e"/>' +
+      '<rect x="72" y="55" width="18" height="12" rx="3" fill="#fbbf24"/>' +
+      '<circle cx="81" cy="61" r="2.2" fill="#92400e"/>' +
+      '<path d="M37 46 v26" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="2 2" opacity=".55"/>' +
+      '<circle cx="24" cy="72" r="6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>' +
+      '<circle cx="38" cy="80" r="4.6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>';
+  };
+
+  /* يوم على الشاطئ: رمل وشمسية وبحر وقارب بعيد (قطعة «يوم على الشاطئ») */
+  S.sea = function () {
+    var w = '';
+    for (var i = 0; i < 3; i++) w += '<path d="M0 ' + (54 + i * 8) + ' q15 -6 30 0 t30 0 t30 0 t30 0 V90 H0 Z" fill="' + ['#67e8f9', '#22d3ee', '#0ea5e9'][i] + '"/>';
+    return bg('sea', '#e0f2fe', '#7dd3fc') + sun(98, 16, 9) + cloud(26, 16, .85) + w +
+      '<path d="M0 90 V74 q28 -8 56 -2 q28 6 64 2 V90 Z" fill="#fde68a"/>' +
+      '<path d="M30 76 v-14" stroke="#92400e" stroke-width="2.4"/>' +
+      '<path d="M14 62 q16 -15 32 0 z" fill="#ef4444"/>' +
+      '<path d="M30 62 v-4" stroke="#92400e" stroke-width="2"/>' +
+      '<circle cx="58" cy="82" r="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>' +
+      '<circle cx="72" cy="84" r="3.4" fill="#f472b6"/>' +
+      '<g><path d="M66 36 h12 l-2.4 5 h-7.2 z" fill="#f8fafc"/><path d="M72 36 v-9 l7 7 z" fill="#f97316"/></g>';
+  };
+
+  /* لا أيأس: طفل يتعلّم السباحة (قطعة «لا أيأس») */
+  S.swim = function () {
+    var w = '';
+    for (var i = 0; i < 3; i++) w += '<path d="M0 ' + (50 + i * 10) + ' q15 -6 30 0 t30 0 t30 0 t30 0 V90 H0 Z" fill="' + ['#67e8f9', '#22d3ee', '#0ea5e9'][i] + '"/>';
+    return bg('swm', '#ecfeff', '#a5f3fc') + sun(18, 16, 8) + w +
+      '<circle cx="56" cy="40" r="9" fill="#fcd9b6"/>' +
+      '<path d="M47 38 q9 -9 18 0 q-9 -3 -18 0 z" fill="#0ea5e9"/>' +
+      '<circle cx="53" cy="41" r="1.4" fill="#1f2937"/><circle cx="60" cy="41" r="1.4" fill="#1f2937"/>' +
+      '<path d="M54 45 q2 2 4 0" stroke="#1f2937" stroke-width="1.2" fill="none"/>' +
+      '<path d="M65 46 q10 -11 17 -5" stroke="#fcd9b6" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M47 46 q-8 -6 -14 -2" stroke="#fcd9b6" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".85">' +
+      '<path d="M28 52 q6 -4 12 0"/><path d="M70 54 q6 -4 12 0"/><path d="M44 58 q6 -4 12 0"/></g>';
+  };
+
+  /* عيد الفطر: بيت وهلال وفانوس وهدايا (قطعة «عيد الفطر في بيتنا») */
+  S.eid = function () {
+    return bg('eid', '#312e81', '#4c1d95') +
+      '<circle cx="94" cy="20" r="10" fill="#fde68a"/><circle cx="99" cy="17" r="9" fill="#4c1d95"/>' +
+      '<g fill="#fde68a"><circle cx="22" cy="18" r="1.4"/><circle cx="42" cy="12" r="1.1"/><circle cx="62" cy="20" r="1.2"/><circle cx="78" cy="12" r="1"/></g>' +
+      '<path d="M14 76 V50 l28 -17 28 17 V76 Z" fill="#f8fafc"/>' +
+      '<path d="M10 52 L42 30 L74 52 Z" fill="#0ea5e9"/>' +
+      '<rect x="36" y="58" width="12" height="18" rx="2" fill="#b45309"/>' +
+      '<rect x="22" y="58" width="9" height="9" rx="1" fill="#fde047"/><rect x="53" y="58" width="9" height="9" rx="1" fill="#fde047"/>' +
+      '<path d="M88 24 v6" stroke="#fbbf24" stroke-width="1.6"/>' +
+      '<rect x="82" y="30" width="12" height="3" rx="1.5" fill="#fbbf24"/>' +
+      '<path d="M82 33 h12 l2 12 h-16 z" fill="#f59e0b"/>' +
+      '<path d="M86 45 h4" stroke="#fbbf24" stroke-width="2"/>' +
+      '<rect x="10" y="70" width="15" height="10" rx="2" fill="#ef4444"/><rect x="16.5" y="70" width="2" height="10" fill="#fde047"/>' +
+      '<rect x="28" y="72" width="11" height="8" rx="2" fill="#22c55e"/><rect x="32.5" y="72" width="2" height="8" fill="#fde047"/>';
+  };
+
+  /* الصدق منجاة: زهرية متشققة وكرة (قطعة «الصدق منجاة») */
+  S.vase = function () {
+    return bg('vas', '#ffe4e6', '#fecdd3') + sun(102, 14, 7, '#fda4af') +
+      '<path d="M46 40 q12 8 12 22 q0 12 -12 12 q-12 0 -12 -12 q0 -14 12 -22 z" fill="#60a5fa"/>' +
+      '<path d="M34 44 h24" stroke="#1d4ed8" stroke-width="2"/>' +
+      '<path d="M46 46 l5 9 -6 6 5 8" stroke="#1e3a8a" stroke-width="1.6" fill="none" opacity=".75"/>' +
+      '<path d="M46 40 q-7 -12 -2 -20 M46 40 q7 -12 2 -20" stroke="#22c55e" stroke-width="2" fill="none"/>' +
+      '<circle cx="43" cy="18" r="4.4" fill="#f472b6"/><circle cx="51" cy="20" r="4.4" fill="#fb7185"/>' +
+      '<circle cx="84" cy="70" r="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>' +
+      '<circle cx="84" cy="70" r="2.2" fill="#94a3b8"/>' +
+      '<path d="M18 76 q8 -4 16 0" stroke="#fda4af" stroke-width="2" fill="none"/>';
+  };
+
+  /* مدرستي: مبنى المدرسة بعلم ولوحة (قطعة «مدرستي الجميلة») */
+  S.school = function () {
+    return bg('sch', '#dbeafe', '#93c5fd') + sun(18, 16, 8) + ground(76, '#a3e635') +
+      '<rect x="28" y="34" width="64" height="42" rx="4" fill="#f8fafc"/>' +
+      '<path d="M24 34 L60 16 L96 34 Z" fill="#ef4444"/>' +
+      '<rect x="54" y="52" width="14" height="24" rx="2" fill="#1d4ed8"/>' +
+      '<rect x="34" y="42" width="12" height="10" rx="2" fill="#60a5fa"/>' +
+      '<rect x="74" y="42" width="12" height="10" rx="2" fill="#60a5fa"/>' +
+      '<rect x="40" y="24" width="40" height="9" rx="2" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>' +
+      '<g stroke="#f59e0b" stroke-width="1.4"><path d="M47 26 h26 M47 30 h20"/></g>' +
+      '<rect x="88" y="24" width="2" height="28" fill="#64748b"/><path d="M90 24 h12 v7 h-12 z" fill="#22c55e"/>';
+  };
+
+  /* حلم الطبيب: طفل بمعطف أبيض وسماعة وصليب طبي (قطعة «حلم الطبيب») */
+  S.doctor = function () {
+    return bg('doc', '#cffafe', '#a5f3fc') + sun(102, 14, 7) + ground(80, '#7dd3fc') +
+      '<circle cx="56" cy="34" r="10" fill="#fcd9b6"/>' +
+      '<path d="M46 32 q10 -9 20 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="52" cy="34" r="1.3" fill="#1f2937"/><circle cx="60" cy="34" r="1.3" fill="#1f2937"/>' +
+      '<path d="M53 38 q3 2 6 0" stroke="#1f2937" stroke-width="1.2" fill="none"/>' +
+      '<path d="M45 46 h22 q4 0 4 5 v20 h-30 V51 q0 -5 4 -5 z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>' +
+      '<path d="M56 46 v25" stroke="#e2e8f0" stroke-width="1.4"/>' +
+      '<path d="M52 46 l4 7 4 -7" fill="#38bdf8"/>' +
+      '<path d="M46 50 q-7 11 4 13 q10 2 13 -6" stroke="#0ea5e9" stroke-width="2.4" fill="none"/>' +
+      '<circle cx="64" cy="59" r="3" fill="#0ea5e9"/>' +
+      '<circle cx="88" cy="32" r="11" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>' +
+      '<path d="M88 26 v12 M82 32 h12" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/>';
+  };
+
+  /* جاري الطيب: بيتان متجاوران وجار يقدّم طبقًا (قطعة «جاري الطيب») */
+  S.neighbor = function () {
+    return bg('nbr', '#e0f2fe', '#bfdbfe') + sun(20, 15, 8) + ground(74, '#86efac') +
+      '<rect x="12" y="46" width="34" height="30" rx="3" fill="#f8fafc"/>' +
+      '<path d="M8 46 L29 30 L50 46 Z" fill="#0ea5e9"/>' +
+      '<rect x="24" y="58" width="10" height="18" rx="2" fill="#1d4ed8"/>' +
+      '<rect x="16" y="50" width="7" height="6" rx="1" fill="#93c5fd"/>' +
+      '<rect x="74" y="46" width="34" height="30" rx="3" fill="#f8fafc"/>' +
+      '<path d="M70 46 L91 30 L112 46 Z" fill="#22c55e"/>' +
+      '<rect x="86" y="58" width="10" height="18" rx="2" fill="#15803d"/>' +
+      '<rect x="97" y="50" width="7" height="6" rx="1" fill="#86efac"/>' +
+      '<circle cx="60" cy="44" r="7.5" fill="#fcd9b6"/>' +
+      '<path d="M52 42 q8 -8 16 0" stroke="#1f2937" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="57" cy="44" r="1.1" fill="#1f2937"/><circle cx="63" cy="44" r="1.1" fill="#1f2937"/>' +
+      '<path d="M58 48 q2 1.6 4 0" stroke="#1f2937" stroke-width="1" fill="none"/>' +
+      '<rect x="52" y="52" width="16" height="18" rx="6" fill="#f97316"/>' +
+      '<ellipse cx="60" cy="62" rx="9" ry="3.4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>' +
+      '<path d="M51 62 q9 -6 18 0" stroke="#cbd5e1" stroke-width="1" fill="none"/>' +
+      '<circle cx="60" cy="59" r="2.2" fill="#ef4444"/><circle cx="56" cy="60" r="1.8" fill="#22c55e"/>';
+  };
+
+  /* محفظة أوضح: محفظة جلدية وبطاقة وعملات (قطعة «الولد الأمين») */
+  S.wallet = function () {
+    return bg('wlt', '#fef9c3', '#fde68a') + sun(104, 14, 7) + ground(78, '#fcd34d') +
+      '<rect x="48" y="38" width="26" height="14" rx="2.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>' +
+      '<rect x="48" y="42" width="26" height="3.4" fill="#fbbf24"/>' +
+      '<rect x="34" y="48" width="52" height="28" rx="6" fill="#8b5a2b"/>' +
+      '<rect x="34" y="48" width="52" height="9" rx="6" fill="#6b4423"/>' +
+      '<rect x="34" y="55" width="52" height="3" fill="#6b4423"/>' +
+      '<rect x="72" y="58" width="18" height="11" rx="3" fill="#fbbf24"/>' +
+      '<circle cx="81" cy="63.5" r="2.2" fill="#8b5a2b"/>' +
+      '<path d="M40 50 v24" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="2 2" opacity=".5"/>' +
+      '<circle cx="24" cy="72" r="6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>' +
+      '<circle cx="38" cy="80" r="4.6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>';
+  };
+
+  /* الرياضة والصحة: طفل يجري وبجانبه كرة (قطعة «الرياضة والصحة») */
+  S.sport = function () {
+    return bg('spt', '#dcfce7', '#86efac') + sun(20, 15, 8) + ground(72, '#4ade80') +
+      '<circle cx="52" cy="34" r="8" fill="#fcd9b6"/>' +
+      '<path d="M44 32 q8 -8 16 0" stroke="#1f2937" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="49" cy="34" r="1.2" fill="#1f2937"/><circle cx="55" cy="34" r="1.2" fill="#1f2937"/>' +
+      '<path d="M50 38 q2 1.6 4 0" stroke="#1f2937" stroke-width="1" fill="none"/>' +
+      '<path d="M44 44 h16 q4 0 4 4 v10 h-24 v-10 q0 -4 4 -4 z" fill="#f97316"/>' +
+      '<path d="M42 48 l-8 6 M62 48 l8 5" stroke="#fcd9b6" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M50 58 l-7 12 M58 58 l8 11" stroke="#1d4ed8" stroke-width="4.4" stroke-linecap="round"/>' +
+      '<path d="M43 70 h-6 M66 69 h6" stroke="#f8fafc" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<circle cx="88" cy="72" r="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>' +
+      '<circle cx="88" cy="72" r="2" fill="#94a3b8"/>' +
+      '<path d="M14 78 q8 -4 16 0" stroke="#22c55e" stroke-width="2" fill="none"/>';
+  };
+
+  /* القراءة تفتح العقول: كتاب مفتوح ومصباح مضيء (قطعة «القراءة تفتح العقول») */
+  S.reading = function () {
+    return bg('rdg', '#ede9fe', '#c4b5fd') + sun(104, 14, 6, '#c4b5fd') +
+      '<circle cx="60" cy="24" r="16" fill="#fde047" opacity=".18"/>' +
+      '<circle cx="60" cy="24" r="9.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/>' +
+      '<path d="M56 26 q4 -6 8 0" stroke="#f59e0b" stroke-width="1.4" fill="none"/>' +
+      '<rect x="56" y="32" width="8" height="4" rx="1" fill="#f59e0b"/>' +
+      '<path d="M57 36 h6" stroke="#f59e0b" stroke-width="1.6"/>' +
+      '<path d="M24 60 q18 -8 36 0 q18 -8 36 0 v20 q-18 -7 -36 0 q-18 -7 -36 0 z" fill="#f8fafc" stroke="#a78bfa" stroke-width="1.6"/>' +
+      '<path d="M60 60 v20" stroke="#c4b5fd" stroke-width="1.4"/>' +
+      '<g stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round">' +
+      '<path d="M30 66 h24 M30 71 h22 M66 66 h24 M66 71 h22"/></g>';
+  };
+
+  /* محفظة مسطّحة بجلد وإبزيم وعملات (قطعة «الولد الأمين») */
+  S.wallet = function () {
+    return bg('wlt', '#fef9c3', '#fde68a') + sun(104, 14, 7) + ground(78, '#fcd34d') +
+      '<rect x="34" y="50" width="54" height="24" rx="6" fill="#6b4423"/>' +
+      '<rect x="34" y="46" width="54" height="22" rx="6" fill="#8b5a2b"/>' +
+      '<path d="M34 55 h54" stroke="#5c3a1c" stroke-width="1.4" opacity=".55"/>' +
+      '<path d="M42 47 v19" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="2 2" opacity=".55"/>' +
+      '<rect x="72" y="52" width="15" height="10" rx="3" fill="#fbbf24"/>' +
+      '<circle cx="79.5" cy="57" r="2" fill="#6b4423"/>' +
+      '<circle cx="22" cy="70" r="6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>' +
+      '<circle cx="34" cy="80" r="4.6" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>';
+  };
+
+  /* جمل أوضح: سنام عالٍ ورقبة طويلة وبطانية ملوّنة (قطعة «سفينة الصحراء») */
+  S.camel = function () {
+    return bg('cml', '#fef3c7', '#fdba74') + sun(102, 16, 8, '#fb923c') +
+      '<path d="M0 62 q20 -14 42 -4 q24 12 44 0 q18 -10 34 2 V90 H0 Z" fill="#f5d3a3"/>' +
+      '<path d="M0 74 q26 -8 52 -2 q26 6 68 0 V90 H0 Z" fill="#e8b878"/>' +
+      /* أرجل */
+      '<rect x="50" y="58" width="6" height="20" rx="3" fill="#b87b3f"/>' +
+      '<rect x="61" y="60" width="6" height="18" rx="3" fill="#b87b3f"/>' +
+      '<rect x="76" y="58" width="6" height="20" rx="3" fill="#b87b3f"/>' +
+      '<rect x="85" y="60" width="6" height="18" rx="3" fill="#b87b3f"/>' +
+      /* جسم */
+      '<ellipse cx="70" cy="52" rx="22" ry="11" fill="#c98a4b"/>' +
+      /* سنام */
+      '<path d="M56 45 q10 -19 24 -1 z" fill="#c98a4b"/>' +
+      /* بطانية ملوّنة على السنام */
+      '<path d="M60 42 q8 -12 16 -1 l-2 4 q-6 -8 -12 0 z" fill="#dc2626"/>' +
+      '<path d="M62 44 l12 0" stroke="#fbbf24" stroke-width="1.6"/>' +
+      /* رقبة ورقبة طويلة */
+      '<path d="M52 48 q-12 -4 -16 -20" stroke="#c98a4b" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+      /* رأس */
+      '<ellipse cx="35" cy="26" rx="8.5" ry="6" fill="#c98a4b"/>' +
+      '<path d="M29 22 q-3 -5 2 -5" stroke="#a9713f" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M40 21 q4 -4 6 0" stroke="#a9713f" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="37" cy="25" r="1.5" fill="#3b2410"/>' +
+      '<path d="M28 29 q-2 2 1 3" stroke="#8b5a2b" stroke-width="1.6" fill="none"/>' +
+      /* ذيل */
+      '<path d="M91 48 q8 4 6 12" stroke="#b87b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  };
+
   /* المشاهد المتاحة: استخدم مفتاح من المفاتيح دي في بيانات القطع */
   window.QIRAA_SCENES = S;
-  window.qiraaSceneSVG = function (key, cls) {
+
+  var uid = 0;
+  window.qiraaSceneSVG = function (key, cls, mode) {
     var f = S[key] || S.book;
-    return '<svg class="' + (cls || 'q-scene') + '" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + f() + '</svg>';
+    var id = (key || 'sc') + (++uid);
+    var hero = mode === 'hero';
+    var body = f();
+    if (mode === 'card') body = '<g transform="translate(60 45) scale(1.13) translate(-60 -45)">' + body + '</g>';
+    var defs = '';
+    var filt = '';
+    defs += '<filter id="ds' + id + '" x="-12%" y="-12%" width="124%" height="128%" color-interpolation-filters="sRGB">' +
+      '<feDropShadow dx="0" dy="' + (hero ? 1.8 : 1.1) + '" stdDeviation="' + (hero ? 1.6 : 1) + '" flood-color="#0b1a3a" flood-opacity="' + (hero ? 0.26 : 0.18) + '"/></filter>';
+    filt = ' filter="url(#ds' + id + ')"';
+    defs += '<linearGradient id="sh' + id + '" x1="0" y1="0" x2=".7" y2="1">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>' +
+      '<stop offset=".5" stop-color="#ffffff" stop-opacity=".03"/>' +
+      '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+      '<clipPath id="cp' + id + '"><rect width="120" height="90" rx="16"/></clipPath>';
+    return '<svg class="' + (cls || 'q-scene') + '" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+      '<defs>' + defs + '</defs>' +
+      '<g clip-path="url(#cp' + id + ')">' +
+      '<g' + filt + '>' + body + '</g>' +
+
+      '<rect x=".8" y=".8" width="118.4" height="88.4" rx="15.4" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.4"/>' +
+      '</g></svg>';
   };
 })();

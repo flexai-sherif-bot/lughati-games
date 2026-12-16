@@ -256,7 +256,7 @@
         a.style.setProperty('--c1', p.color);
         a.innerHTML =
           '<span class="qi-num">' + arNum(p.n) + '</span>' +
-          '<div class="qi-thumb">' + window.qiraaSceneSVG(p.scene, '') + '</div>' +
+          '<div class="qi-thumb">' + window.qiraaSceneSVG(p.scene, '', 'card') + '</div>' +
           '<h3 class="qi-ctitle">' + esc(p.title) + '</h3>' +
           '<div class="qi-chips"><span class="qi-chip">' + esc(p.topic) + '</span>' +
           '<span class="qi-chip dots">' + arNum(p.words) + ' كَلِمَة</span>' +
@@ -307,7 +307,7 @@
 
     paper.innerHTML =
       '<div class="qi-phead">' +
-      '<div class="qi-pthumb">' + window.qiraaSceneSVG(p.scene, '') + '</div>' +
+      '<div class="qi-pthumb">' + window.qiraaSceneSVG(p.scene, '', 'hero') + '</div>' +
       '<div class="qi-phead-txt"><h1 class="qi-ptitle">' + esc(p.title) + '</h1>' +
       '<div class="qi-pmeta"><span>' + esc(p.topic) + '</span><span>' + arNum(p.words) + ' كَلِمَة</span>' +
       '<span>مُشَكَّلَةٌ كَامِلَةً</span></div>' +
@@ -391,6 +391,18 @@
       box.innerHTML = '<div class="qi-done"><h3>أَحْسَنْتَ يَا بَطَلُ!</h3><p>' + msg + '</p>' +
         '<div class="qi-done-sig">إعداد أ/ شريف الدمرداش</div>' +
         '<button class="qi-btn gold" id="qiAgain">اقْرَأْ وَأَجِبْ مَرَّةً أُخْرَى</button></div>';
+      var doneBox = document.getElementById('qiDone').querySelector('.qi-done');
+      if (doneBox) {
+        var cols = ['#ffd84d', '#22c55e', '#38bdf8', '#f472b6', '#fb923c', '#a78bfa'];
+        for (var ci = 0; ci < 14; ci++) {
+          var sp = document.createElement('span');
+          sp.className = 'qi-confetti';
+          sp.style.left = (6 + Math.random() * 88) + '%';
+          sp.style.background = cols[ci % cols.length];
+          sp.style.animationDelay = (Math.random() * 0.55).toFixed(2) + 's';
+          doneBox.appendChild(sp);
+        }
+      }
       document.getElementById('qiAgain').onclick = function () { location.reload(); };
       playPraise();
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
