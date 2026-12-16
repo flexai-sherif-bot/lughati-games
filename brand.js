@@ -63,16 +63,25 @@
     d.appendChild(t); d.appendChild(dot); d.appendChild(sc);
     document.body.insertBefore(d, document.body.firstChild);
     // لو فيه شريط تنقّل ثابت فوق الصفحة، ننزّل شريط الاسم تحته ونزود مساحة فوق المحتوى
-    try {
-      var gb = document.querySelector('.gamebar');
-      if (gb && getComputedStyle(gb).position === 'fixed') {
-        var h = Math.round(gb.getBoundingClientRect().height);
-        if (h > 0) {
-          d.style.marginTop = h + 'px';
-          document.body.style.paddingTop = h + 'px';
+    var tries = 0;
+    function offsetBar() {
+      tries++;
+      try {
+        var gb = document.querySelector('.gamebar');
+        if (gb && getComputedStyle(gb).position === 'fixed') {
+          var h = Math.round(gb.getBoundingClientRect().height);
+          if (h > 0) {
+            d.style.marginTop = h + 'px';
+            document.body.style.paddingTop = h + 'px';
+            return true;
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+      return false;
+    }
+    if (!offsetBar()) {
+      var t1 = setInterval(function () { if (offsetBar() || tries > 20) clearInterval(t1); }, 250);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', namebar);
   else namebar();
