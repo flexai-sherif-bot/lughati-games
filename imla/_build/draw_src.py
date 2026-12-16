@@ -1355,3 +1355,61 @@ ART['apron'] = (
     '<rect x="26" y="38" width="20" height="13" rx="2" fill="#61b2e4"/>'
     '<path d="M14 36h-6M58 36h6" stroke="#61b2e4" stroke-width="3"/>'
 )
+
+ART['thobe'] = (
+    '<path d="M26 11h20l9 11v40H17V22z" fill="#ffffff"/>'
+    '<path d="M32 11l4 6 4-6" fill="none" stroke="#9aa0a6" stroke-width="2"/>'
+    '<path d="M36 22v34" stroke="#d0cfce" stroke-width="2"/>'
+    '<circle cx="36" cy="28" r="1.6" fill="#9aa0a6"/>'
+    '<circle cx="36" cy="38" r="1.6" fill="#9aa0a6"/>'
+)
+ART['crescent'] = (
+    '<path d="M46 10a26 26 0 1 0 0 52 21 21 0 1 1 0-52z" fill="#f1b31c"/>'
+)
+ART['badge'] = (
+    '<circle cx="36" cy="28" r="14" fill="#f1b31c"/>'
+    '<path d="M36 19l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffffff"/>'
+    '<path d="M28 40l-5 20 13-7 13 7-5-20z" fill="#d22f27"/>'
+)
+ART['broth'] = (
+    '<ellipse cx="36" cy="42" rx="25" ry="12" fill="#d0cfce"/>'
+    '<ellipse cx="36" cy="39" rx="19" ry="8" fill="#f1b31c"/>'
+    '<path d="M26 30c-3-4 3-6 0-10M36 28c-3-4 3-6 0-10M46 30c-3-4 3-6 0-10" fill="none" stroke="#9aa0a6" stroke-width="2"/>'
+    '<path d="M56 22c6 4 6 10 0 12" fill="none" stroke="#9aa0a6" stroke-width="2.5"/>'
+)
+ART['bay'] = (
+    '<rect x="0" y="18" width="72" height="54" fill="#b9e6a1"/>'
+    '<path d="M18 72c0-22 8-32 18-32s18 10 18 32z" fill="#61b2e4"/>'
+    '<path d="M26 56c4-3 8 3 12 0s8-3 10 0" fill="none" stroke="#ffffff" stroke-width="2"/>'
+)
+ART['mutabbaq'] = (
+    '<path d="M10 28h52v22H10z" fill="#f1b31c"/>'
+    '<path d="M10 34h52M10 44h52" stroke="#c99a5b" stroke-width="1.6"/>'
+    '<path d="M18 28l8 22M34 28l8 22M50 28l8 22" stroke="#c99a5b" stroke-width="1.4"/>'
+    '<circle cx="24" cy="32" r="1.4" fill="#4a4a4a"/>'
+    '<circle cx="44" cy="46" r="1.4" fill="#4a4a4a"/>'
+)
+ART['shawarma'] = (
+    '<path d="M28 8h16l-8 54z" fill="#f1b31c"/>'
+    '<path d="M30 8h12l-2 10H32z" fill="#c99a5b"/>'
+    '<path d="M32 20h8l-3 22h-2z" fill="#ffffff"/>'
+    '<path d="M33 18h6" stroke="#5c9e31" stroke-width="2"/>'
+)
+ART['trunk'] = (
+    '<path d="M28 62V24h16v38z" fill="#a57939"/>'
+    '<path d="M28 36l-10-8M44 42l10-9" stroke="#a57939" stroke-width="4"/>'
+    '<path d="M24 62h24" stroke="#8a5a2b" stroke-width="3"/>'
+    '<path d="M33 30h6M33 40h6M33 50h6" stroke="#8a5a2b" stroke-width="1.6"/>'
+)
+ART['zaatar'] = (
+    '<ellipse cx="36" cy="44" rx="23" ry="12" fill="#d0cfce"/>'
+    '<ellipse cx="36" cy="41" rx="17" ry="8" fill="#5c9e31"/>'
+    '<circle cx="30" cy="40" r="1.6" fill="#b9e6a1"/>'
+    '<circle cx="40" cy="42" r="1.6" fill="#b9e6a1"/>'
+    '<circle cx="36" cy="37" r="1.6" fill="#b9e6a1"/>'
+)
+ART['frost'] = (
+    '<path d="M36 8v56M14 20l44 32M58 20L14 52" stroke="#92d3f5" stroke-width="4"/>'
+    '<path d="M36 18l-5-5M36 18l5-5M36 54l-5 5M36 54l5 5" stroke="#92d3f5" stroke-width="3"/>'
+    '<path d="M22 24l-6 1M22 24l-1-6M50 48l6-1M50 48l1 6" stroke="#92d3f5" stroke-width="3"/>'
+)
