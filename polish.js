@@ -393,7 +393,10 @@
 (function () {
   var CSS = '.pol-num{display:inline-block;min-width:1.7em;padding:1px 8px;margin:0 3px;border-radius:999px;'
     + 'background:linear-gradient(180deg,#ffe27a,#f2b52e);color:#0a2a6b;font-weight:900;'
-    + 'font-family:Cairo,Tahoma,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}';
+    + 'font-family:Cairo,Tahoma,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}'
+    + '.sg-cat{display:inline-block;padding:5px 16px;margin:0 auto 6px;border-radius:999px;'
+    + 'background:linear-gradient(180deg,#123a8f,#0b2a6b);color:#ffe9a3 !important;border:1px solid rgba(255,216,77,.55);'
+    + 'font:800 13.5px/1.6 Cairo,Tahoma,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.22)}';
   function ensure() {
     if (document.getElementById('pol-num-css')) return;
     var st = document.createElement('style');
@@ -427,7 +430,7 @@
   }
   function run() {
     ensure();
-    var list = document.querySelectorAll('.sg-hint, .sg-count');
+    var list = document.querySelectorAll('.sg-hint, .sg-count, .sg-cat');
     for (var i = 0; i < list.length; i++) wrap(list[i]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
