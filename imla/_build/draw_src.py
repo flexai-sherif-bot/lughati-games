@@ -1413,3 +1413,43 @@ ART['frost'] = (
     '<path d="M36 18l-5-5M36 18l5-5M36 54l-5 5M36 54l5 5" stroke="#92d3f5" stroke-width="3"/>'
     '<path d="M22 24l-6 1M22 24l-1-6M50 48l6-1M50 48l1 6" stroke="#92d3f5" stroke-width="3"/>'
 )
+
+ART['fruits'] = (
+    '<ellipse cx="36" cy="54" rx="27" ry="8" fill="#d0cfce"/>'
+    '<circle cx="24" cy="40" r="11" fill="#d22f27"/>'
+    '<circle cx="42" cy="42" r="9.5" fill="#f1b31c"/>'
+    '<circle cx="52" cy="38" r="7" fill="#b9e6a1"/>'
+    '<path d="M24 29v-5" stroke="#a57939" stroke-width="2.5"/>'
+    '<path d="M14 50c10 4 34 4 44 0" fill="none" stroke="#9aa0a6" stroke-width="2"/>'
+)
+ART['vegetables'] = (
+    '<path d="M8 38h56l-6 22H14z" fill="#c99a5b"/>'
+    '<path d="M8 38h56" stroke="#a57939" stroke-width="3"/>'
+    '<path d="M28 36l-6-14h8l4 14z" fill="#f1b31c"/>'
+    '<circle cx="44" cy="32" r="7" fill="#d22f27"/>'
+    '<rect x="20" y="28" width="16" height="7" rx="3.5" fill="#5c9e31"/>'
+    '<path d="M18 46h36" stroke="#a57939" stroke-width="2"/>'
+)
+ART['pasta'] = (
+    '<ellipse cx="36" cy="50" rx="27" ry="10" fill="#d0cfce"/>'
+    '<path d="M18 44c0-10 8-16 18-16s18 6 18 16z" fill="#f1b31c"/>'
+    '<path d="M22 42c6-6 22-6 28 0M24 46c6-5 18-5 24 0" fill="none" stroke="#c99a5b" stroke-width="1.8"/>'
+    '<path d="M56 18v18M52 18v6M60 18v6" stroke="#9aa0a6" stroke-width="2.5"/>'
+)
+ART['room'] = (
+    '<rect x="6" y="10" width="60" height="52" rx="3" fill="#ffffff"/>'
+    '<rect x="6" y="10" width="60" height="52" rx="3" fill="none" stroke-width="3"/>'
+    '<rect x="12" y="36" width="26" height="18" rx="2" fill="#92d3f5"/>'
+    '<rect x="12" y="30" width="26" height="8" rx="2" fill="#d0cfce"/>'
+    '<rect x="46" y="18" width="14" height="14" fill="#b9e6a1"/>'
+    '<path d="M46 25h14M53 18v14" stroke="#4a4a4a" stroke-width="1.6"/>'
+)
+ART['kitchen'] = (
+    '<rect x="6" y="26" width="28" height="30" rx="2" fill="#d0cfce"/>'
+    '<rect x="10" y="30" width="20" height="10" rx="1" fill="#4a4a4a"/>'
+    '<circle cx="14" cy="46" r="2.6" fill="#9aa0a6"/>'
+    '<circle cx="22" cy="46" r="2.6" fill="#9aa0a6"/>'
+    '<rect x="38" y="14" width="26" height="42" rx="2" fill="#ffffff"/>'
+    '<path d="M38 30h26" stroke="#9aa0a6" stroke-width="2"/>'
+    '<path d="M46 22v-3M56 22v-3" stroke="#9aa0a6" stroke-width="2.5"/>'
+)
