@@ -62,6 +62,17 @@
     var sc = document.createElement('span'); sc.className = 'nb-s'; sc.textContent = SCHOOL;
     d.appendChild(t); d.appendChild(dot); d.appendChild(sc);
     document.body.insertBefore(d, document.body.firstChild);
+    // لو فيه شريط تنقّل ثابت فوق الصفحة، ننزّل شريط الاسم تحته ونزود مساحة فوق المحتوى
+    try {
+      var gb = document.querySelector('.gamebar');
+      if (gb && getComputedStyle(gb).position === 'fixed') {
+        var h = Math.round(gb.getBoundingClientRect().height);
+        if (h > 0) {
+          d.style.marginTop = h + 'px';
+          document.body.style.paddingTop = h + 'px';
+        }
+      }
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', namebar);
   else namebar();
