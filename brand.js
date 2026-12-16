@@ -71,7 +71,6 @@
         if (gb && getComputedStyle(gb).position === 'fixed') {
           var h = Math.round(gb.getBoundingClientRect().height);
           if (h > 0) {
-            d.style.marginTop = h + 'px';
             document.body.style.paddingTop = h + 'px';
             return true;
           }
