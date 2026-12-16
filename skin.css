@@ -1,0 +1,71 @@
+/* ===== طبقة الصقل البصري — أزرق ملكي + ذهبي =====
+   ملف إضافي فوق تنسيقات الصفحة. الرجوع عنه = شيل سطر الـ<link> بتاعه.
+   مفيش أي تحميل خارجي: خط «أميري» مستضاف محليًا في fonts/. */
+
+@font-face {
+  font-family: 'Amiri LG';
+  src: url('fonts/amiri-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Amiri LG';
+  src: url('fonts/amiri-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --lg-royal: #0b2a6b;
+  --lg-royal-2: #123a8f;
+  --lg-royal-3: #071c4a;
+  --lg-gold: #ffd84d;
+  --lg-gold-2: #f0b429;
+  --lg-ink: #0d1b3e;
+  --lg-r: 22px;
+  --lg-sh1: 0 1px 2px rgba(4, 12, 32, .18);
+  --lg-sh2: 0 12px 28px rgba(4, 12, 32, .34), 0 2px 6px rgba(4, 12, 32, .22);
+  --lg-sh3: 0 22px 48px rgba(4, 12, 32, .46), 0 6px 16px rgba(4, 12, 32, .28);
+}
+
+/* ---------- العناوين بخط نسخي ---------- */
+h1, h2, .hero-title, .wordmark, .about-h, .sec h2 {
+  font-family: 'Amiri LG', 'Segoe UI', Tahoma, serif !important;
+  letter-spacing: 0;
+}
+
+/* ---------- الكروت: حواف أنعم + ظل أعمق + خط ذهبي رفيع ---------- */
+.card {
+  border-radius: var(--lg-r) !important;
+  box-shadow: var(--lg-sh2) !important;
+  border: 1px solid rgba(240, 180, 41, .5) !important;
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1), box-shadow .3s ease !important;
+}
+.card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--lg-sh3) !important;
+  border-color: rgba(255, 216, 77, .95) !important;
+}
+/* لمعة ذهبية رقيقة أعلى الكارت */
+.card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 216, 77, .20) 0%, rgba(255, 216, 77, 0) 40%);
+}
+
+/* ---------- أزرار ذهبية أنعم ---------- */
+.btn-gold, .tabbtn.on {
+  box-shadow: 0 8px 20px rgba(240, 180, 41, .3), inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+
+/* ---------- دخول ناعم للعناصر ---------- */
+@keyframes lgUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.card, .about, .stats .stat { animation: lgUp .5s cubic-bezier(.2, .7, .3, 1) both; }
+.card:nth-child(2) { animation-delay: .04s; }
+.card:nth-child(3) { animation-delay: .08s; }
+.card:nth-child(4) { animation-delay: .12s; }
+.card:nth-child(5) { animation-delay: .16s; }
+.card:nth-child(6) { animation-delay: .2s; }
+.card:nth-child(7) { animation-delay: .24s; }
+.card:nth-child(8) { animation-delay: .28s; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .about, .stats .stat { animation: none !important; }
+  .card, .card:hover { transition: none !important; transform: none !important; }
+}

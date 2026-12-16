@@ -389,6 +389,51 @@
   else boot();
 }());
 
+/* ===== أرقام العدّادات في «بابليس» ذهبية عشان الرقم يبان ===== */
+(function () {
+  var CSS = '.pol-num{display:inline-block;min-width:1.7em;padding:1px 8px;margin:0 3px;border-radius:999px;'
+    + 'background:linear-gradient(180deg,#ffe27a,#f2b52e);color:#0a2a6b;font-weight:900;'
+    + 'font-family:Cairo,Tahoma,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}';
+  function ensure() {
+    if (document.getElementById('pol-num-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pol-num-css'; st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  var RE = /[٠-٩0-9]+/g;
+  function wrap(el) {
+    if (!el || el.getAttribute('data-polnum') === '1') return;
+    if (el.querySelector('.pol-num')) { el.setAttribute('data-polnum', '1'); return; }
+    var html = el.innerHTML;
+    if (!RE.test(html)) { RE.lastIndex = 0; return; }
+    RE.lastIndex = 0;
+    // بنلف الأرقام اللي برّه أي وسم موجود
+    var out = '', i = 0, m;
+    var tagRe = /<[^>]+>/g;
+    var tokens = [];
+    var last = 0;
+    while ((m = tagRe.exec(html))) {
+      tokens.push({ t: html.slice(last, m.index), tag: false });
+      tokens.push({ t: m[0], tag: true });
+      last = m.index + m[0].length;
+    }
+    tokens.push({ t: html.slice(last), tag: false });
+    tokens.forEach(function (tk) {
+      if (tk.tag) { out += tk.t; return; }
+      out += tk.t.replace(RE, function (d) { return '<span class="pol-num">' + d + '</span>'; });
+    });
+    el.innerHTML = out;
+    el.setAttribute('data-polnum', '1');
+  }
+  function run() {
+    ensure();
+    var list = document.querySelectorAll('.sg-hint, .sg-count');
+    for (var i = 0; i < list.length; i++) wrap(list[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+})();
+
 /* ===== إزالة أي إيموجي من نصوص الصفحة (بيطلع مربعات على أجهزة كتير) ===== */
 (function () {
   var RE = /[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{24FF}\u{25A0}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
