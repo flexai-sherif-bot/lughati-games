@@ -227,18 +227,19 @@
     audioCtx();
   }
 
+var QGRADE = { 1: 'الأَوَّلُ الابْتِدَائِيُّ', 2: 'الثَّانِي الابْتِدَائِيُّ', 3: 'الثَّالِثُ الابْتِدَائِيُّ', 4: 'الرَّابِعُ الابْتِدَائِيُّ', 5: 'الخَامِسُ الابْتِدَائِيُّ', 6: 'السَّادِسُ الابْتِدَائِيُّ' };
   /* ---------- صفحة الركن (الفهرس) ---------- */
   function initIndex() {
     var grid = document.getElementById('qiGrid');
     var tabs = document.getElementById('qiTabs');
     if (!grid || !window.QIRAA_DATA) return;
     var data = window.QIRAA_DATA;
-    var grades = [3, 4];
-    var cur = 3;
+    var grades = [1, 2, 3, 4, 5, 6].filter(function (g) { return data.some(function (p) { return p.grade === g; }); });
+    var cur = grades[0];
     grades.forEach(function (g) {
       var b = el('button', 'qi-tab' + (g === cur ? ' on' : ''));
       var list = data.filter(function (p) { return p.grade === g; });
-      b.innerHTML = (g === 3 ? 'الثَّالِثُ الابْتِدَائِيُّ' : 'الرَّابِعُ الابْتِدَائِيُّ') +
+      b.innerHTML = QGRADE[g] +
         ' <span class="qi-cnt">(' + arNum(list.length) + ' قِطْعَة)</span>';
       b.onclick = function () {
         cur = g;
@@ -280,7 +281,7 @@
 
     document.title = p.title + ' — التَّدْرِيبُ عَلَى القِرَاءَةِ';
     var chip = document.getElementById('qiChip');
-    if (chip) chip.innerHTML = (p.grade === 3 ? 'الثَّالِثُ الابْتِدَائِيُّ' : 'الرَّابِعُ الابْتِدَائِيُّ') +
+    if (chip) chip.innerHTML = QGRADE[p.grade] +
       ' · قِطْعَةٌ ' + arNum(p.n) + ' مِنْ ' + arNum(list.length);
 
     paper.style.setProperty('--c1', p.color);
