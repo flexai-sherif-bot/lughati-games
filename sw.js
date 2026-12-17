@@ -1,3 +1,4 @@
+/* sw-ver: 20261217a (manifest refresh) */
 var MANIFEST = null, KEY = null;
 function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
 self.addEventListener('install', function () { self.skipWaiting(); });
