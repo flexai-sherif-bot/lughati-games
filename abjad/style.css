@@ -22,3 +22,13 @@
 .card .btn{font-size:clamp(17px,2.2vw,21px);padding:14px 20px;min-height:58px}
 .card .quiz-top{margin-top:0}
 @media(max-width:690px){.card{min-height:calc(100svh - 215px)}}
+/* ضبط كارت اللعب: مجموعة واحدة متوسّطة، والخيارات بعرض الكارت */
+.card{text-align:center;align-items:center;gap:6px}
+.card .quiz-top{width:100%;justify-content:center;gap:14px}
+.card .quiz-top .tag{order:2}
+.card > p{width:100%;text-align:center}
+.card .actions{width:100%;justify-content:center;gap:12px}
+.card .actions > *{flex:1 1 0;min-width:0}
+.card .actions > a{flex:0 0 auto}
+.bigq{font-family:Abjad Naskh,Arial,sans-serif;font-weight:700;font-size:clamp(86px,14vw,190px);line-height:1.12;color:#fff}
+.bigw{font-family:Abjad Naskh,Arial,sans-serif;font-weight:700;font-size:clamp(54px,8.6vw,120px);line-height:1.2;color:var(--sun)}

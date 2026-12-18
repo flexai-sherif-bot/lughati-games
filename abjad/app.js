@@ -94,7 +94,7 @@ function hpick(seed=false){
  if(seed||!hr)hr={deck:shuffled(D2.words).slice(0,8),i:0,correct:0};
  const it=hr.deck[hr.i]; if(!it){screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(hr.correct)} مِنْ ${n(hr.deck.length)}.</p><div class="actions"><a class="btn gold" href="#hpick" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();hpick(true);}; return; }
  const opts=shuffled(D2.harakat).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
- screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 style="font-size:64px;line-height:1.3">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 class="bigq">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.h; screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -107,7 +107,7 @@ function mud(seed=false){
  if(seed||!md)md={deck:shuffled(D2.mudud).slice(0,8),i:0,correct:0};
  const it=md.deck[md.i]; if(!it){screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(md.correct)} مِنْ ${n(md.deck.length)}.</p><div class="actions"><a class="btn gold" href="#mud" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();mud(true);}; return; }
  const opts=shuffled([['ا','الْأَلِفُ'],['و','الْوَاوُ'],['ي','الْيَاءُ']]);
- screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><div class="quiz-top"><h2 style="font-size:40px">${it.w}</h2><span class="tag">${n(md.i+1)} / ${n(md.deck.length)}</span></div><p>بِأَيِّ حَرْفٍ مُدَّ الصَّوْتُ فِي هَذِهِ الْكَلِمَةِ؟</p><div class="actions" id="mopts">`+opts.map(([v,nm])=>`<button type="button" class="btn" data-v="${v}">${nm}</button>`).join('')+`</div><p id="mfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><div class="quiz-top"><h2 class="bigw">${it.w}</h2><span class="tag">${n(md.i+1)} / ${n(md.deck.length)}</span></div><p>بِأَيِّ حَرْفٍ مُدَّ الصَّوْتُ فِي هَذِهِ الْكَلِمَةِ؟</p><div class="actions" id="mopts">`+opts.map(([v,nm])=>`<button type="button" class="btn" data-v="${v}">${nm}</button>`).join('')+`</div><p id="mfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.v===it.vowel; screen.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
