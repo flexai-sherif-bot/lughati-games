@@ -107,7 +107,7 @@ function mud(seed=false){
  if(seed||!md)md={deck:shuffled(D2.mudud).slice(0,8),i:0,correct:0};
  const it=md.deck[md.i]; if(!it){screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(md.correct)} مِنْ ${n(md.deck.length)}.</p><div class="actions"><a class="btn gold" href="#mud" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();mud(true);}; return; }
  const opts=shuffled([['ا','الْأَلِفُ'],['و','الْوَاوُ'],['ي','الْيَاءُ']]);
- screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><div class="quiz-top"><h2 class="bigw">${it.w}</h2><span class="tag">${n(md.i+1)} / ${n(md.deck.length)}</span></div><p>بِأَيِّ حَرْفٍ مُدَّ الصَّوْتُ فِي هَذِهِ الْكَلِمَةِ؟</p><div class="actions" id="mopts">`+opts.map(([v,nm])=>`<button type="button" class="btn" data-v="${v}">${nm}</button>`).join('')+`</div><p id="mfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><div class="quiz-top"><h2 class="bigw">${it.w}</h2><span class="tag">${n(md.i+1)} / ${n(md.deck.length)}</span></div><p>بِأَيِّ حَرْفٍ يَمْتَدُّ الصَّوْتُ فِي هَذِهِ الْكَلِمَةِ؟</p><div class="actions" id="mopts">`+opts.map(([v,nm])=>`<button type="button" class="btn" data-v="${v}">${nm}</button>`).join('')+`</div><p id="mfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.v===it.vowel; screen.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -125,7 +125,7 @@ function home3(){
  screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الثَّالِثُ</span><h1>الْكَلِمَاتُ وَالْكِتَابَةُ</h1><p>نَقْرَأُ الْكَلِمَةَ، وَنَعْرِفُ أَوَّلَ حَرْفٍ فِيهَا، وَنَعُدُّ حُرُوفَهَا، وَنُرَتِّبُهَا.</p><div class="actions"><a class="btn gold" href="#wfirst">اِبْدَأْ: أَوَّلُ حَرْفٍ</a><a class="btn" href="#level2">الْمُسْتَوَى الثَّانِي</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
 <div class="section-head"><h2>أَلْعَابُ الْكَلِمَاتِ</h2><span class="tag">${n(A.length)} كَلِمَةً</span></div>
 <div class="grid"><article class="tile"><small>١ · أُحَدِّدُ</small><h2>أَوَّلُ حَرْفٍ</h2><p>اُنْظُرْ إِلَى الصُّورَةِ وَاخْتَرْ أَوَّلَ حَرْفٍ فِي الْكَلِمَةِ.</p><a class="btn" href="#wfirst">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile"><small>٢ · أَعُدُّ</small><h2>كَمْ حَرْفًا؟</h2><p>عُدَّ حُرُوفَ الْكَلِمَةِ مِنْ غَيْرِ الْحَرَكَاتِ.</p><a class="btn" href="#wcount">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٢ · أَعُدُّ</small><h2>كَمْ حَرْفًا؟</h2><p>عُدَّ حُرُوفَ الْكَلِمَةِ، فَالْحَرَكَاتُ لَيْسَتْ حُرُوفًا.</p><a class="btn" href="#wcount">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أُرَتِّبُ</small><h2>رَكِّبِ الْكَلِمَةَ</h2><p>حُرُوفٌ مُبَعْثَرَةٌ: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ.</p><a class="btn" href="#wbuild">اِبْدَأِ اللَّعِبَ</a></article></div>`;
 }
 function pick3(correct,pool){const o=shuffled(pool.filter(x=>x!==correct)).slice(0,2);o.push(correct);return shuffled(o);}
@@ -148,7 +148,7 @@ function wcount(seed=false){
  if(!it){screen.innerHTML=back('كَمْ حَرْفًا؟')+`<section class="card"><h2 class="bigw">خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(c3.ok)} مِنْ ${n(c3.deck.length)}.</p><div class="actions"><a class="btn gold" href="#wcount" data-r="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level3">رُجُوعٌ</a></div></section>`;const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();wcount(true);};return;}
  const len=bare(it.word).length;
  const opts=shuffled([...new Set([len-1,len,len+1].filter(v=>v>0))]).slice(0,3).map(String);
- screen.innerHTML=back('كَمْ حَرْفًا؟')+`<section class="card"><div class="quiz-top"><span class="tag">${n(c3.i+1)} / ${n(c3.deck.length)}</span></div><h2 class="bigw">${it.word}</h2><p>كَمْ حَرْفًا فِي هَذِهِ الْكَلِمَةِ (مِنْ غَيْرِ الْحَرَكَاتِ)؟</p><div class="actions">${opts.map(v=>`<button type="button" class="btn" data-v="${v}">${n(+v)}</button>`).join('')}</div><p id="cfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('كَمْ حَرْفًا؟')+`<section class="card"><div class="quiz-top"><span class="tag">${n(c3.i+1)} / ${n(c3.deck.length)}</span></div><h2 class="bigw">${it.word}</h2><p>عُدَّ حُرُوفَ هَذِهِ الْكَلِمَةِ. كَمْ حَرْفًا؟</p><div class="actions">${opts.map(v=>`<button type="button" class="btn" data-v="${v}">${n(+v)}</button>`).join('')}</div><p id="cfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
   const ok=+b.dataset.v===len;screen.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -178,7 +178,7 @@ function home4(){
  const D4=window.ABJAD4_DATA||{sentences:[],vowels:[]};
  screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الرَّابِعُ</span><h1>الْقِرَاءَةُ وَالْإِمْلَاءُ</h1><p>نَقْرَأُ الْجُمْلَةَ وَنُكْمِلُهَا بِالْكَلِمَةِ الصَّحِيحَةِ، وَنَخْتَارُ ضَبْطَ آخِرِ الْكَلِمَةِ.</p><div class="actions"><a class="btn gold" href="#read">اِبْدَأْ: اِقْرَأْ وَاخْتَرْ</a><a class="btn" href="#level3">الْمُسْتَوَى الثَّالِثُ</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
 <div class="section-head"><h2>أَلْعَابُ الْقِرَاءَةِ</h2><span class="tag">${n(D4.sentences.length+D4.vowels.length)} سُؤَالًا</span></div>
-<div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، وَاخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
+<div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، اخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٢ · أَضْبِطُ</small><h2>الضَّبْطُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِسْتَمِعْ إِلَى الْجُمْلَةِ، ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">مِنْ دَاخِلِ اللَّعِبِ</a></article></div>`;
 }
@@ -190,7 +190,7 @@ function q4(kind,st,pool,back_to,title){
   const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();st.i=0;st.ok=0;st.deck=shuffled(items);q4(kind,st,pool,back_to,title);};return;}
  const it=st.deck[st.i];
  const opts=shuffled([it.a,...it.w]);
- screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ'}</p><div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ'}</p><div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.a;screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
