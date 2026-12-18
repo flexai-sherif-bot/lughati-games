@@ -147,7 +147,13 @@
   try { revealedMap = JSON.parse(localStorage.getItem('lughati.imla.revealed') || '{}') || {}; } catch (e) { revealedMap = {}; }
   function saveRevealed() { try { localStorage.setItem('lughati.imla.revealed', JSON.stringify(revealedMap)); } catch (e) {} }
 
-  function numOf(i) { return i + 1; }   /* رقم الكلمة ثابت مربوط بالكلمة نفسها */
+  var posOf = {};            /* فهرس الكلمة → رقمها في ترتيب الجلسة (١ ٢ ٣ متسلسل) */
+  function numOf(i) { return (posOf[i] !== undefined ? posOf[i] : i) + 1; }   /* الرقم للعرض فقط؛ المفتاح المخزَّن هو فهرس الكلمة */
+  function setOrder() {
+    order = shuffle(WORDS.map(function (_, i) { return i; }));
+    posOf = {};
+    order.forEach(function (wi, pos) { posOf[wi] = pos; });
+  }
 
   function shufflePool(list, tgt) {
     for (var t = 0; t < 12; t++) {
@@ -186,9 +192,9 @@
     slice.forEach(function (i) {
       var b = document.createElement('button');
       b.type = 'button';
-      var _seen = revealedMap[numOf(i)] && !solvedMap[numOf(i)];
-      b.className = 'numbtn' + (solvedMap[numOf(i)] ? ' done' : (_seen ? ' seen' : ''));
-      b.innerHTML = '<span>' + ar(numOf(i)) + '</span>' + (solvedMap[numOf(i)] ? '<i>✓</i>' : (_seen ? '<i>•</i>' : ''));
+      var _seen = revealedMap[i] && !solvedMap[i];
+      b.className = 'numbtn' + (solvedMap[i] ? ' done' : (_seen ? ' seen' : ''));
+      b.innerHTML = '<span>' + ar(numOf(i)) + '</span>' + (solvedMap[i] ? '<i>✓</i>' : (_seen ? '<i>•</i>' : ''));
       b.setAttribute('aria-label', 'كلمة رقم ' + ar(numOf(i)));
       b.addEventListener('click', function () { openWord(i); });
       numGrid.appendChild(b);
@@ -249,7 +255,7 @@
     slots = new Array(target.length).fill(null);
     pool = target.map(function (ch) { return { ch: ch, used: false }; });
     shufflePool(pool, target);
-    attempts = attemptsMap[numOf(cur)] || 0;
+    attempts = attemptsMap[cur] || 0;
     marked = []; solved = false; wasRevealed = false;
     picEl.innerHTML = renderArt(w);
     catEl.textContent = w.cat || '';
@@ -327,7 +333,7 @@
   function renderPool() {
     poolEl.innerHTML = '';
     if (solved) {
-      if (revealedMap[numOf(cur)] && !solvedMap[numOf(cur)]) {
+      if (revealedMap[cur] && !solvedMap[cur]) {
         pool.forEach(function (t) {
           var tb = document.createElement('button');
           tb.type = 'button'; tb.className = 'tile keep'; tb.textContent = t.ch; tb.disabled = true;
@@ -409,7 +415,7 @@
     pool.forEach(function (t) { t.used = true; });
     marked = [];
     solved = true; wasRevealed = true;
-    revealedMap[numOf(cur)] = true;
+    revealedMap[cur] = true;
     saveRevealed();
     chime([440, 554.37], 0.1);
     var rule = w.rule ? '<span class="rule">قاعدة الكلمة: ' + w.rule + '</span>' : '';
@@ -439,7 +445,7 @@
     if (!bad.length) { success(); return; }
     marked = bad;
     attempts++;
-    attemptsMap[numOf(cur)] = attempts;
+    attemptsMap[cur] = attempts;
     sadSound();
     var names = bad.map(function (i) { return ORD[i]; });
     var list = names.length === 1 ? names[0] : names.slice(0, -1).join('، ') + ' و' + names[names.length - 1];
@@ -451,7 +457,7 @@
 
   function success() {
     solved = true;
-    solvedMap[numOf(cur)] = true;
+    solvedMap[cur] = true;
     praiseSound();
     var w = WORDS[cur];
     var text = attempts === 0 ? pick(PRAISE) : pick(PRAISE_AGAIN);
@@ -505,7 +511,7 @@
     solvedMap = {};
     revealedMap = {}; saveRevealed();
     attemptsMap = {};
-    order = shuffle(WORDS.map(function (_, i) { return i; }));
+    setOrder();
     doneEl.classList.remove('on');
     showGrid();
   }
@@ -531,7 +537,7 @@
     if (isNaN(n)) { inp.value = ''; inp.focus(); return; }
     n = Math.max(1, Math.min(WORDS.length, n));
     inp.value = '';
-    openWord(n - 1);
+    openWord(order[n - 1] !== undefined ? order[n - 1] : (n - 1));
   }
   var gotoInput = document.getElementById('gotoNum');
   var gotoBtn = document.getElementById('gotoBtn');
@@ -565,7 +571,7 @@
 
   window.__dbg = function () { return { cur: cur, len: WORDS.length, w: (WORDS[cur] || {}).w || null, solved: solved, attempts: attempts }; };
 
-  /* ترتيب عشوائي لكل تحميل */
-  order = shuffle(WORDS.map(function (_, i) { return i; }));
+  /* ترتيب عشوائي لكل تحميل — الترقيم يتسلسل ١ ٢ ٣ والمحتوى يتغيّر كل جلسة */
+  setOrder();
   showGrid();
 })();
