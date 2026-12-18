@@ -1,3 +1,20 @@
+/* ===== تبديل ترتيب عرض الأسئلة كل جلسة =====
+   الأرقام ١ ٢ ٣… تفضل بالترتيب، وكل رقم بيفتح سؤالًا مختلفًا كل جلسة،
+   من غير تكرار داخل نفس الجلسة. لا يغيّر نص أي سؤال ولا اختياراته. */
+(function () {
+  try {
+    var L = window.LESSON;
+    if (!L || !L.all || !L.all.length) return;
+    if (window.__qShuffled) return;
+    window.__qShuffled = true;
+    var a = L.all, i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+  } catch (e) {}
+})();
+
 // ===== طبقة تحسين التجربة: احتفال وحركة — لا تلمس منطق اللعبة =====
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
