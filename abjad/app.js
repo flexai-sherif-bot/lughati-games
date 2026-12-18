@@ -38,7 +38,7 @@ function home(){screen.innerHTML=`<section class="hero"><div><span class="tag">�
 <div class="grid"><article class="tile"><small>١ · أَتَعَرَّفُ</small><h2>حَرْفُ الْيَوْمِ</h2><p>حَرْفٌ كَبِيرٌ، وَصُورَةٌ، وَأَرْبَعَةُ أَشْكَالٍ.</p><a class="btn" href="#cards">اِفْتَحِ الْبِطَاقَةَ</a></article>
 <article class="tile"><small>٢ · أَسْمَعُ</small><h2>اِسْمَعْ وَاخْتَرْ</h2><p>اِسْمَعِ الصَّوْتَ، ثُمَّ اخْتَرِ الْحَرْفَ.</p><a class="btn" href="#listen">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أُمَيِّزُ</small><h2>الْحُرُوفُ الْمُتَشَابِهَةُ</h2><p>اِبْحَثْ عَنْ كُلِّ نُسَخِ الْحَرْفِ فِي اللَّوْحَةِ.</p><a class="btn" href="#search">اِبْدَأِ اللَّعِبَ</a></article></div>
-<div class="levels"><div class="level"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>قَرِيبًا</small></div><div class="level"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>قَرِيبًا</small></div><div class="level"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>قَرِيبًا</small></div></div>
+<div class="levels"><a class="level" href="#level2"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>اِبْدَأْ ←</small></a><div class="level"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>قَرِيبًا</small></div><div class="level"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>قَرِيبًا</small></div></div>
 <p class="note">التَّشْخِيصُ وَتَحْدِيدُ نُقْطَةِ الْبِدَايَةِ: قَرِيبًا. يُحْفَظُ التَّقَدُّمُ عَلَى هَذَا الْجِهَازِ فَقَطْ.</p>`;}
 function cards(focus=''){stop();const x=A[selected]; const seen=saved.visited.includes(x.id);screen.innerHTML=back('حَرْفُ الْيَوْمِ')+`<section class="card"><div class="quiz-top"><h2>${x.name}</h2>${progress()}</div><div class="flash"><div class="flash-main"><span class="letter main-letter">${x.letter}</span><b>${x.name}</b></div><div class="illustration">${img(x)}<span class="word">${x.word}</span></div></div><div class="actions card-controls"><button type="button" class="gold" id="play">◉ اِسْمَعْ صَوْتَ الْحَرْفِ: ${x.sound}</button><button type="button" id="mark" ${seen?'disabled':''}>${seen?'✓ تَعَرَّفْتَ إِلَى هَذَا الْحَرْفِ':'☆ تَعَرَّفْتُ إِلَى هَذَا الْحَرْفِ'}</button><button type="button" id="prev">السَّابِقُ</button><button type="button" id="more">التَّالِي</button></div>${forms(x)}${x.oneWay?`<p class="note">${info(x)}</p>`:''}${x.id==='alif'?'<p class="note">هُنَا نَتَعَلَّمُ صَوْتَ «أَ» فِي «أَسَدٌ». أَلِفُ الْمَدِّ لَهَا تَدْرِيبٌ آخَرُ.</p>':''}<p id="sound-feedback" role="status" class="note"></p></section><section aria-label="لوحة الحروف"><h2>لَوْحَةُ الْحُرُوفِ</h2><div class="board">${A.map((l,i)=>`<button id="letter-${i}" type="button" class="board-letter${saved.visited.includes(l.id)?' seen':''}" data-i="${i}" aria-label="${l.name}" aria-current="${i===selected}">${l.letter}</button>`).join('')}</div></section>`;
  const error=()=>{const f=document.querySelector('#sound-feedback');if(f)f.textContent='لَمْ يَعْمَلِ الصَّوْتُ. حَاوِلْ مَرَّةً أُخْرَى.';};
@@ -74,6 +74,49 @@ function search(seed=false){stop();if(seed||!sr)sr={deck:shuffled(data.groups),i
 }
 function finish(title,text,again){screen.innerHTML=back(title)+`<section class="card finish"><h1>أَحْسَنْتَ!</h1><p>${text}</p><div class="actions"><button type="button" id="again" class="gold">اِلْعَبْ مَرَّةً أُخْرَى</button><a class="btn" href="#home">أَلْعَابُ أَبْجَد</a></div></section>`;document.querySelector('#again').onclick=again;document.querySelector('#again').focus();}
 function printable(){screen.innerHTML=`<div class="do-not-print">${back('بِطَاقَاتُ الْحُرُوفِ')}<div class="section-head"><h2>بِطَاقَاتُ الْحُرُوفِ لِلطِّبَاعَةِ</h2><button type="button" id="do-print" class="gold">اِطْبَعِ الْبِطَاقَاتِ</button></div></div><div class="print-grid">${A.map(x=>`<article class="mini-card">${img(x)}<span class="word">${x.word}</span>${forms(x)}${x.oneWay?'<small>لَا يَتَّصِلُ بِمَا بَعْدَهُ.</small>':''}</article>`).join('')}</div>`;document.querySelector('#do-print').onclick=()=>window.print();}
-function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
+
+/* ===== المستوى الثاني: الحركات والمدود ===== */
+const D2=window.ABJAD2_DATA;
+let hr=null, md=null;
+function home2(){
+ const seenH=saved.harakat?Object.keys(saved.harakat).length:0;
+ screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الثَّانِي</span><h1>الْحَرَكَاتُ وَالْمُدُودُ</h1><p>نَتَعَرَّفُ الْفَتْحَةَ وَالْكَسْرَةَ وَالضَّمَّةَ وَالسُّكُونَ وَالشَّدَّةَ، وَنَمُدُّ الصَّوْتَ بِالْأَلِفِ وَالْوَاوِ وَالْيَاءِ.</p><div class="actions"><a class="btn gold" href="#hcards">اِبْدَأْ: بِطَاقَاتُ الْحَرَكَاتِ</a><a class="btn" href="#abjad1">المستوى الأول</a></div></div><div class="hero-art" aria-hidden="true"><span>َ</span><span>ِ</span><span>ُ</span></div></section>
+<div class="section-head"><h2>أَلْعَابُ الْحَرَكَاتِ</h2><span class="tag">تَعَرَّفْتَ إِلَى ${n(seenH)} مِنْ ${n(D2.harakat.length)}</span></div>
+<div class="grid"><article class="tile"><small>١ · أَتَعَرَّفُ</small><h2>بِطَاقَاتُ الْحَرَكَاتِ</h2><p>كُلُّ حَرَكَةٍ بِشَكْلِهَا وَصَوْتِهَا.</p><a class="btn" href="#hcards">اِفْتَحِ الْبِطَاقَاتِ</a></article>
+<article class="tile"><small>٢ · أُحَدِّدُ</small><h2>أَيُّ حَرَكَةٍ؟</h2><p>اُنْظُرْ إِلَى الْحَرْفِ وَاخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ.</p><a class="btn" href="#hpick">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٣ · أَمُدُّ</small><h2>الْمُدُودُ</h2><p>أَيُّ حَرْفٍ يَمُدُّ الصَّوْتَ؟</p><a class="btn" href="#mud">اِبْدَأِ اللَّعِبَ</a></article></div>`;
+}
+function hcards(){
+ screen.innerHTML=back('بِطَاقَاتُ الْحَرَكَاتِ')+`<div class="grid">`+D2.harakat.map(h=>`<article class="tile"><small>${h.name}</small><div style="font-size:64px;line-height:1.1;font-weight:900;color:#ffd84d">ـ${h.mark}</div><p>${h.desc}</p><button type="button" class="btn" data-h="${h.id}">عَلِّمْ كَمَا تَعَرَّفْتُ</button></article>`).join('')+`</div>`;
+ screen.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{saved.harakat=saved.harakat||{};saved.harakat[b.dataset.h]=true;write();points(2);b.textContent='✓ تَعَرَّفْتُ';b.disabled=true;});
+}
+function hpick(seed=false){
+ if(seed||!hr)hr={deck:shuffled(D2.words).slice(0,8),i:0,correct:0};
+ const it=hr.deck[hr.i]; if(!it){screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(hr.correct)} مِنْ ${n(hr.deck.length)}.</p><div class="actions"><a class="btn gold" href="#hpick" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();hpick(true);}; return; }
+ const opts=shuffled(D2.harakat).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
+ screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2>${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.o===it.h; screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#hfb'); if(fb)fb.textContent=ok?'أَحْسَنْتَ! '+(D2.harakat.find(o=>o.id===it.h).name):'الصَّحِيحُ: '+(D2.harakat.find(o=>o.id===it.h).name);
+  if(ok){hr.correct++;points(2);cue('right');}else cue('wrong');
+  setTimeout(()=>{hr.i++;hpick();},900);
+ });
+}
+function mud(seed=false){
+ if(seed||!md)md={deck:shuffled(D2.mudud).slice(0,8),i:0,correct:0};
+ const it=md.deck[md.i]; if(!it){screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(md.correct)} مِنْ ${n(md.deck.length)}.</p><div class="actions"><a class="btn gold" href="#mud" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();mud(true);}; return; }
+ const opts=shuffled([['ا','الْأَلِفُ'],['و','الْوَاوُ'],['ي','الْيَاءُ']]);
+ screen.innerHTML=back('الْمُدُودُ')+`<section class="card"><div class="quiz-top"><h2 style="font-size:40px">${it.w}</h2><span class="tag">${n(md.i+1)} / ${n(md.deck.length)}</span></div><p>بِأَيِّ حَرْفٍ مُدَّ الصَّوْتُ فِي هَذِهِ الْكَلِمَةِ؟</p><div class="actions" id="mopts">`+opts.map(([v,nm])=>`<button type="button" class="btn" data-v="${v}">${nm}</button>`).join('')+`</div><p id="mfb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.v===it.vowel; screen.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#mfb'); if(fb)fb.textContent=(ok?'أَحْسَنْتَ! ':'الصَّحِيحُ: ')+it.why;
+  if(ok){md.correct++;points(2);cue('right');}else cue('wrong');
+  setTimeout(()=>{md.i++;mud();},1400);
+ });
+}
+
+function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
 window.addEventListener('hashchange',render);top();muteUi();render();
 })();
