@@ -80,7 +80,7 @@ const D2=window.ABJAD2_DATA;
 let hr=null, md=null;
 function home2(){
  const seenH=saved.harakat?Object.keys(saved.harakat).length:0;
- screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الثَّانِي</span><h1>الْحَرَكَاتُ وَالْمُدُودُ</h1><p>نَتَعَرَّفُ الْفَتْحَةَ وَالْكَسْرَةَ وَالضَّمَّةَ وَالسُّكُونَ وَالشَّدَّةَ، وَنَمُدُّ الصَّوْتَ بِالْأَلِفِ وَالْوَاوِ وَالْيَاءِ.</p><div class="actions"><a class="btn gold" href="#hcards">اِبْدَأْ: بِطَاقَاتُ الْحَرَكَاتِ</a><a class="btn" href="#abjad1">المستوى الأول</a></div></div><div class="hero-art" aria-hidden="true"><span>َ</span><span>ِ</span><span>ُ</span></div></section>
+ screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الثَّانِي</span><h1>الْحَرَكَاتُ وَالْمُدُودُ</h1><p>نَتَعَرَّفُ الْفَتْحَةَ وَالْكَسْرَةَ وَالضَّمَّةَ وَالسُّكُونَ وَالشَّدَّةَ، وَنَمُدُّ الصَّوْتَ بِالْأَلِفِ وَالْوَاوِ وَالْيَاءِ.</p><div class="actions"><a class="btn gold" href="#hcards">اِبْدَأْ: بِطَاقَاتُ الْحَرَكَاتِ</a><a class="btn" href="#abjad1">الْمُسْتَوَى الْأَوَّلُ</a></div></div><div class="hero-art" aria-hidden="true"><span>َ</span><span>ِ</span><span>ُ</span></div></section>
 <div class="section-head"><h2>أَلْعَابُ الْحَرَكَاتِ</h2><span class="tag">تَعَرَّفْتَ إِلَى ${n(seenH)} مِنْ ${n(D2.harakat.length)}</span></div>
 <div class="grid"><article class="tile"><small>١ · أَتَعَرَّفُ</small><h2>بِطَاقَاتُ الْحَرَكَاتِ</h2><p>كُلُّ حَرَكَةٍ بِشَكْلِهَا وَصَوْتِهَا.</p><a class="btn" href="#hcards">اِفْتَحِ الْبِطَاقَاتِ</a></article>
 <article class="tile"><small>٢ · أُحَدِّدُ</small><h2>أَيُّ حَرَكَةٍ؟</h2><p>اُنْظُرْ إِلَى الْحَرْفِ وَاخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ.</p><a class="btn" href="#hpick">اِبْدَأِ اللَّعِبَ</a></article>
@@ -94,7 +94,7 @@ function hpick(seed=false){
  if(seed||!hr)hr={deck:shuffled(D2.words).slice(0,8),i:0,correct:0};
  const it=hr.deck[hr.i]; if(!it){screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(hr.correct)} مِنْ ${n(hr.deck.length)}.</p><div class="actions"><a class="btn gold" href="#hpick" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();hpick(true);}; return; }
  const opts=shuffled(D2.harakat).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
- screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2>${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 style="font-size:64px;line-height:1.3">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.h; screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
