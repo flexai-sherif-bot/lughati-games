@@ -195,6 +195,7 @@
       var n = document.createElement('span');
       n.className = 'lg-reveal-note';
       n.textContent = 'هذا السؤال لا يُحسب صحيحًا في النتيجة.';
+      try { var ob = card.querySelectorAll('.sg-options button'); for (var z = 0; z < ob.length; z++) { ob[z].disabled = true; ob[z].setAttribute('aria-disabled', 'true'); } } catch (e) {}
       d.appendChild(n);
       var row = card.querySelector('.sg-row');
       if (row && row.parentNode === card) card.insertBefore(d, row); else card.appendChild(d);
