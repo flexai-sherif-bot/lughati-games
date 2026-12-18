@@ -95,6 +95,7 @@ function hpick(seed=false){
  const it=hr.deck[hr.i]; if(!it){screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(hr.correct)} مِنْ ${n(hr.deck.length)}.</p><div class="actions"><a class="btn gold" href="#hpick" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();hpick(true);}; return; }
  const opts=shuffled(D2.harakat).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
  screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 class="bigq">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
+ const say=screen.querySelector('[data-say]');if(say)say.onclick=()=>{const u=new SpeechSynthesisUtterance(it.s.replace(/[_—]+/g,' '));u.lang='ar-SA';u.rate=.85;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.h; screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -180,7 +181,7 @@ function home4(){
 <div class="section-head"><h2>أَلْعَابُ الْقِرَاءَةِ</h2><span class="tag">${n(D4.sentences.length+D4.vowels.length)} سُؤَالًا</span></div>
 <div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، اخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٢ · أَضْبِطُ</small><h2>الضَّبْطُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِسْتَمِعْ إِلَى الْجُمْلَةِ، ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">مِنْ دَاخِلِ اللَّعِبِ</a></article></div>`;
+<article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِضْغَطْ «اِسْمَعِ الْجُمْلَةَ» ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article></div>`;
 }
 function q4(kind,st,pool,back_to,title){
  const D4=window.ABJAD4_DATA;
@@ -190,7 +191,7 @@ function q4(kind,st,pool,back_to,title){
   const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();st.i=0;st.ok=0;st.deck=shuffled(items);q4(kind,st,pool,back_to,title);};return;}
  const it=st.deck[st.i];
  const opts=shuffled([it.a,...it.w]);
- screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ'}</p><div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ'}</p>${kind==='read'?'<div class="actions" style="margin-bottom:6px"><button type="button" class="btn gold" data-say="1" aria-label="اِسْمَعِ الْجُمْلَةَ">🔊 اِسْمَعِ الْجُمْلَةَ</button></div>':''}<div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.a;screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
