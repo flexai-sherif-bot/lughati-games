@@ -38,7 +38,7 @@ function home(){screen.innerHTML=`<section class="hero"><div><span class="tag">�
 <div class="grid"><article class="tile"><small>١ · أَتَعَرَّفُ</small><h2>حَرْفُ الْيَوْمِ</h2><p>حَرْفٌ كَبِيرٌ، وَصُورَةٌ، وَأَرْبَعَةُ أَشْكَالٍ.</p><a class="btn" href="#cards">اِفْتَحِ الْبِطَاقَةَ</a></article>
 <article class="tile"><small>٢ · أَسْمَعُ</small><h2>اِسْمَعْ وَاخْتَرْ</h2><p>اِسْمَعِ الصَّوْتَ، ثُمَّ اخْتَرِ الْحَرْفَ.</p><a class="btn" href="#listen">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أُمَيِّزُ</small><h2>الْحُرُوفُ الْمُتَشَابِهَةُ</h2><p>اِبْحَثْ عَنْ كُلِّ نُسَخِ الْحَرْفِ فِي اللَّوْحَةِ.</p><a class="btn" href="#search">اِبْدَأِ اللَّعِبَ</a></article></div>
-<div class="levels"><a class="level" href="#level2"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>اِبْدَأْ ←</small></a><div class="level"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>قَرِيبًا</small></div><div class="level"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>قَرِيبًا</small></div></div>
+<div class="levels"><a class="level" href="#level2"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>اِبْدَأْ ←</small></a><a class="level" href="#level3"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>اِبْدَأْ ←</small></a><div class="level"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>قَرِيبًا</small></div></div>
 <p class="note">التَّشْخِيصُ وَتَحْدِيدُ نُقْطَةِ الْبِدَايَةِ: قَرِيبًا. يُحْفَظُ التَّقَدُّمُ عَلَى هَذَا الْجِهَازِ فَقَطْ.</p>`;}
 function cards(focus=''){stop();const x=A[selected]; const seen=saved.visited.includes(x.id);screen.innerHTML=back('حَرْفُ الْيَوْمِ')+`<section class="card"><div class="quiz-top"><h2>${x.name}</h2>${progress()}</div><div class="flash"><div class="flash-main"><span class="letter main-letter">${x.letter}</span><b>${x.name}</b></div><div class="illustration">${img(x)}<span class="word">${x.word}</span></div></div><div class="actions card-controls"><button type="button" class="gold" id="play">◉ اِسْمَعْ صَوْتَ الْحَرْفِ: ${x.sound}</button><button type="button" id="mark" ${seen?'disabled':''}>${seen?'✓ تَعَرَّفْتَ إِلَى هَذَا الْحَرْفِ':'☆ تَعَرَّفْتُ إِلَى هَذَا الْحَرْفِ'}</button><button type="button" id="prev">السَّابِقُ</button><button type="button" id="more">التَّالِي</button></div>${forms(x)}${x.oneWay?`<p class="note">${info(x)}</p>`:''}${x.id==='alif'?'<p class="note">هُنَا نَتَعَلَّمُ صَوْتَ «أَ» فِي «أَسَدٌ». أَلِفُ الْمَدِّ لَهَا تَدْرِيبٌ آخَرُ.</p>':''}<p id="sound-feedback" role="status" class="note"></p></section><section aria-label="لوحة الحروف"><h2>لَوْحَةُ الْحُرُوفِ</h2><div class="board">${A.map((l,i)=>`<button id="letter-${i}" type="button" class="board-letter${saved.visited.includes(l.id)?' seen':''}" data-i="${i}" aria-label="${l.name}" aria-current="${i===selected}">${l.letter}</button>`).join('')}</div></section>`;
  const error=()=>{const f=document.querySelector('#sound-feedback');if(f)f.textContent='لَمْ يَعْمَلِ الصَّوْتُ. حَاوِلْ مَرَّةً أُخْرَى.';};
@@ -117,6 +117,61 @@ function mud(seed=false){
  });
 }
 
-function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
+
+/* ===== المستوى الثالث: الكلمات والكتابة ===== */
+let f3=null,c3=null,b3=null;
+const bare=s=>s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+function home3(){
+ screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الثَّالِثُ</span><h1>الْكَلِمَاتُ وَالْكِتَابَةُ</h1><p>نَقْرَأُ الْكَلِمَةَ، وَنَعْرِفُ أَوَّلَ حَرْفٍ فِيهَا، وَنَعُدُّ حُرُوفَهَا، وَنُرَتِّبُهَا.</p><div class="actions"><a class="btn gold" href="#wfirst">اِبْدَأْ: أَوَّلُ حَرْفٍ</a><a class="btn" href="#level2">الْمُسْتَوَى الثَّانِي</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
+<div class="section-head"><h2>أَلْعَابُ الْكَلِمَاتِ</h2><span class="tag">${n(A.length)} كَلِمَةً</span></div>
+<div class="grid"><article class="tile"><small>١ · أُحَدِّدُ</small><h2>أَوَّلُ حَرْفٍ</h2><p>اُنْظُرْ إِلَى الصُّورَةِ وَاخْتَرْ أَوَّلَ حَرْفٍ فِي الْكَلِمَةِ.</p><a class="btn" href="#wfirst">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٢ · أَعُدُّ</small><h2>كَمْ حَرْفًا؟</h2><p>عُدَّ حُرُوفَ الْكَلِمَةِ مِنْ غَيْرِ الْحَرَكَاتِ.</p><a class="btn" href="#wcount">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٣ · أُرَتِّبُ</small><h2>رَكِّبِ الْكَلِمَةَ</h2><p>حُرُوفٌ مُبَعْثَرَةٌ: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ.</p><a class="btn" href="#wbuild">اِبْدَأِ اللَّعِبَ</a></article></div>`;
+}
+function pick3(correct,pool){const o=shuffled(pool.filter(x=>x!==correct)).slice(0,2);o.push(correct);return shuffled(o);}
+function wfirst(seed=false){
+ if(seed||!f3)f3={deck:shuffled(A).slice(0,8),i:0,ok:0};
+ const it=f3.deck[f3.i];
+ if(!it){screen.innerHTML=back('أَوَّلُ حَرْفٍ')+`<section class="card"><h2 class="bigw">خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(f3.ok)} مِنْ ${n(f3.deck.length)}.</p><div class="actions"><a class="btn gold" href="#wfirst" data-r="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level3">رُجُوعٌ</a></div></section>`;const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();wfirst(true);};return;}
+ const opts=pick3(it.letter,A.map(x=>x.letter));
+ screen.innerHTML=back('أَوَّلُ حَرْفٍ')+`<section class="card"><div class="quiz-top"><span class="tag">${n(f3.i+1)} / ${n(f3.deck.length)}</span></div><div class="illustration" style="max-width:320px;width:100%">${img(it)}</div><h2 class="bigw">${it.word}</h2><p>بِأَيِّ حَرْفٍ تَبْدَأُ الْكَلِمَةُ؟</p><div class="actions">${opts.map(l=>`<button type="button" class="btn" data-l="${l}" style="font-size:clamp(34px,5vw,58px);font-family:Abjad Naskh,Arial">${l}</button>`).join('')}</div><p id="wfb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.l===it.letter;screen.querySelectorAll('[data-l]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#wfb');if(fb)fb.textContent=ok?'أَحْسَنْتَ! تَبْدَأُ بِـ «'+it.letter+'»':'الصَّحِيحُ: تَبْدَأُ بِـ «'+it.letter+'»';
+  if(ok){f3.ok++;points(3);cue('right');}else cue('wrong');
+  setTimeout(()=>{f3.i++;wfirst();},900);});
+}
+function wcount(seed=false){
+ if(seed||!c3)c3={deck:shuffled(A).slice(0,8),i:0,ok:0};
+ const it=c3.deck[c3.i];
+ if(!it){screen.innerHTML=back('كَمْ حَرْفًا؟')+`<section class="card"><h2 class="bigw">خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(c3.ok)} مِنْ ${n(c3.deck.length)}.</p><div class="actions"><a class="btn gold" href="#wcount" data-r="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level3">رُجُوعٌ</a></div></section>`;const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();wcount(true);};return;}
+ const len=bare(it.word).length;
+ const opts=shuffled([...new Set([len-1,len,len+1].filter(v=>v>0))]).slice(0,3).map(String);
+ screen.innerHTML=back('كَمْ حَرْفًا؟')+`<section class="card"><div class="quiz-top"><span class="tag">${n(c3.i+1)} / ${n(c3.deck.length)}</span></div><h2 class="bigw">${it.word}</h2><p>كَمْ حَرْفًا فِي هَذِهِ الْكَلِمَةِ (مِنْ غَيْرِ الْحَرَكَاتِ)؟</p><div class="actions">${opts.map(v=>`<button type="button" class="btn" data-v="${v}">${n(+v)}</button>`).join('')}</div><p id="cfb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.v===len;screen.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#cfb');if(fb)fb.textContent=ok?'أَحْسَنْتَ! '+n(len)+' حُرُوفٍ':'الصَّحِيحُ: '+n(len)+' حُرُوفٍ ('+bare(it.word)+')';
+  if(ok){c3.ok++;points(3);cue('right');}else cue('wrong');
+  setTimeout(()=>{c3.i++;wcount();},1000);});
+}
+function wbuild(seed=false){
+ if(seed||!b3)b3={deck:shuffled(A.filter(x=>bare(x.word).length===3)).slice(0,8),i:0,ok:0};
+ const it=b3.deck[b3.i];
+ if(!it){screen.innerHTML=back('رَكِّبِ الْكَلِمَةَ')+`<section class="card"><h2 class="bigw">خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(b3.ok)} مِنْ ${n(b3.deck.length)}.</p><div class="actions"><a class="btn gold" href="#wbuild" data-r="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level3">رُجُوعٌ</a></div></section>`;const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();wbuild(true);};return;}
+ const others=shuffled(A.filter(x=>bare(x.word).length===3&&x.id!==it.id)).slice(0,2).map(x=>x.word);
+ const opts=shuffled([it.word,...others]);
+ const scr=shuffled(bare(it.word).split('')).join(' ');
+ screen.innerHTML=back('رَكِّبِ الْكَلِمَةَ')+`<section class="card"><div class="quiz-top"><span class="tag">${n(b3.i+1)} / ${n(b3.deck.length)}</span></div><h2 class="bigw" style="letter-spacing:.25em">${scr}</h2><p>أَيُّ الْكَلِمَاتِ تَتَرَكَّبُ مِنْ هَذِهِ الْحُرُوفِ؟</p><div class="actions">${opts.map(w=>`<button type="button" class="btn" data-w="${w}">${w}</button>`).join('')}</div><p id="bfb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.w===it.word;screen.querySelectorAll('[data-w]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#bfb');if(fb)fb.textContent=ok?'أَحْسَنْتَ!':'الصَّحِيحُ: '+it.word;
+  if(ok){b3.ok++;points(3);cue('right');}else cue('wrong');
+  setTimeout(()=>{b3.i++;wbuild();},1000);});
+}
+
+function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;case 'level3':home3();break;case 'wfirst':wfirst(previous!=='wfirst');break;case 'wcount':wcount(previous!=='wcount');break;case 'wbuild':wbuild(previous!=='wbuild');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
 window.addEventListener('hashchange',render);top();muteUi();render();
 })();
