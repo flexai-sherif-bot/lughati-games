@@ -16,3 +16,9 @@
 .mast-tools{display:flex;align-items:center;gap:5px}.effect-toggle{font-size:.85rem;min-height:39px;color:var(--sun);border-color:#b2955c}.effect-toggle[aria-pressed=true]{color:#edf1ff;border-color:#8190c6}.mast-tools .pill{white-space:nowrap}
 @media(max-width:690px){.mast-tools{display:grid;gap:3px}.mast-tools .pill{padding:4px 6px;font-size:.70rem;line-height:1.35;text-align:center}.mast-tools .effect-toggle{min-height:32px}}
 .sort-target .letter{font-size:clamp(68px,11vh,112px)}.sortboard .choice{font-size:clamp(52px,9vh,84px);min-height:1.05em;line-height:.88;padding:.05em .08em .13em}
+/* منطقة اللعب تاخد ارتفاع الشاشة المتاح وتتوسط رأسيًا */
+.card{min-height:calc(100svh - 270px);display:flex;flex-direction:column;justify-content:center}
+.card p{font-size:clamp(18px,2.5vw,24px)}
+.card .btn{font-size:clamp(17px,2.2vw,21px);padding:14px 20px;min-height:58px}
+.card .quiz-top{margin-top:0}
+@media(max-width:690px){.card{min-height:calc(100svh - 215px)}}
