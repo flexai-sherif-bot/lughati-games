@@ -229,6 +229,21 @@
 
 var QGRADE = { 1: 'الأَوَّلُ الابْتِدَائِيُّ', 2: 'الثَّانِي الابْتِدَائِيُّ', 3: 'الثَّالِثُ الابْتِدَائِيُّ', 4: 'الرَّابِعُ الابْتِدَائِيُّ', 5: 'الخَامِسُ الابْتِدَائِيُّ', 6: 'السَّادِسُ الابْتِدَائِيُّ' };
   /* ---------- صفحة الركن (الفهرس) ---------- */
+  /* ترتيب الجلسة: يتخلط مرة واحدة في الجلسة، والترقيم يتسلسل ١ ٢ ٣ عليه */
+  function sessionOrder(grade) {
+    var key = 'qiraa.order.' + grade;
+    var all = window.QIRAA_DATA.filter(function (p) { return p.grade === grade; }).map(function (p) { return p.id; });
+    var ids = null;
+    try { ids = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { ids = null; }
+    var ok = ids && ids.length === all.length && all.every(function (id) { return ids.indexOf(id) >= 0; });
+    if (!ok) {
+      ids = all.slice();
+      for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp; }
+      try { sessionStorage.setItem(key, JSON.stringify(ids)); } catch (e) {}
+    }
+    return ids;
+  }
+
   function initIndex() {
     var grid = document.getElementById('qiGrid');
     var tabs = document.getElementById('qiTabs');
@@ -251,12 +266,14 @@ var QGRADE = { 1: 'الأَوَّلُ الابْتِدَائِيُّ', 2: 'ال�
     });
     function paint() {
       grid.innerHTML = '';
-      data.filter(function (p) { return p.grade === cur; }).forEach(function (p) {
+      var byId = {};
+      data.forEach(function (x) { byId[x.id] = x; });
+      sessionOrder(cur).map(function (id) { return byId[id]; }).forEach(function (p, pos) {
         var a = el('a', 'qi-card');
         a.href = 'read.html?p=' + encodeURIComponent(p.id);
         a.style.setProperty('--c1', p.color);
         a.innerHTML =
-          '<span class="qi-num">' + arNum(p.n) + '</span>' +
+          '<span class="qi-num">' + arNum(pos + 1) + '</span>' +
           '<div class="qi-thumb">' + window.qiraaSceneSVG(p.scene, '', 'card') + '</div>' +
           '<h3 class="qi-ctitle">' + esc(p.title) + '</h3>' +
           '<div class="qi-chips"><span class="qi-chip">' + esc(p.topic) + '</span>' +
@@ -276,13 +293,15 @@ var QGRADE = { 1: 'الأَوَّلُ الابْتِدَائِيُّ', 2: 'ال�
     var data = window.QIRAA_DATA;
     var id = (new URLSearchParams(location.search)).get('p') || data[0].id;
     var p = data.filter(function (x) { return x.id === id; })[0] || data[0];
-    var list = data.filter(function (x) { return x.grade === p.grade; }).sort(function (a, b) { return a.n - b.n; });
-    var pos = list.findIndex(function (x) { return x.id === p.id; });
+    var ids = sessionOrder(p.grade);
+    var list = data.filter(function (x) { return x.grade === p.grade; });
+    var pos = ids.indexOf(p.id);
+    if (pos < 0) pos = 0;
 
     document.title = p.title + ' — التَّدْرِيبُ عَلَى القِرَاءَةِ';
     var chip = document.getElementById('qiChip');
     if (chip) chip.innerHTML = QGRADE[p.grade] +
-      ' · قِطْعَةٌ ' + arNum(p.n) + ' مِنْ ' + arNum(list.length);
+      ' · قِطْعَةٌ ' + arNum(pos + 1) + ' مِنْ ' + arNum(list.length);
 
     paper.style.setProperty('--c1', p.color);
     var qsHtml = '';
