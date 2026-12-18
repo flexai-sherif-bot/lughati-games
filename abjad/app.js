@@ -38,7 +38,7 @@ function home(){screen.innerHTML=`<section class="hero"><div><span class="tag">�
 <div class="grid"><article class="tile"><small>١ · أَتَعَرَّفُ</small><h2>حَرْفُ الْيَوْمِ</h2><p>حَرْفٌ كَبِيرٌ، وَصُورَةٌ، وَأَرْبَعَةُ أَشْكَالٍ.</p><a class="btn" href="#cards">اِفْتَحِ الْبِطَاقَةَ</a></article>
 <article class="tile"><small>٢ · أَسْمَعُ</small><h2>اِسْمَعْ وَاخْتَرْ</h2><p>اِسْمَعِ الصَّوْتَ، ثُمَّ اخْتَرِ الْحَرْفَ.</p><a class="btn" href="#listen">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أُمَيِّزُ</small><h2>الْحُرُوفُ الْمُتَشَابِهَةُ</h2><p>اِبْحَثْ عَنْ كُلِّ نُسَخِ الْحَرْفِ فِي اللَّوْحَةِ.</p><a class="btn" href="#search">اِبْدَأِ اللَّعِبَ</a></article></div>
-<div class="levels"><a class="level" href="#level2"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>اِبْدَأْ ←</small></a><a class="level" href="#level3"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>اِبْدَأْ ←</small></a><div class="level"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>قَرِيبًا</small></div></div>
+<div class="levels"><a class="level" href="#level2"><span>٢ · الْحَرَكَاتُ وَالْمُدُودُ</span><small>اِبْدَأْ ←</small></a><a class="level" href="#level3"><span>٣ · الْكَلِمَاتُ وَالْكِتَابَةُ</span><small>اِبْدَأْ ←</small></a><a class="level" href="#level4"><span>٤ · الْقِرَاءَةُ وَالْإِمْلَاءُ</span><small>اِبْدَأْ ←</small></a></div>
 <p class="note">التَّشْخِيصُ وَتَحْدِيدُ نُقْطَةِ الْبِدَايَةِ: قَرِيبًا. يُحْفَظُ التَّقَدُّمُ عَلَى هَذَا الْجِهَازِ فَقَطْ.</p>`;}
 function cards(focus=''){stop();const x=A[selected]; const seen=saved.visited.includes(x.id);screen.innerHTML=back('حَرْفُ الْيَوْمِ')+`<section class="card"><div class="quiz-top"><h2>${x.name}</h2>${progress()}</div><div class="flash"><div class="flash-main"><span class="letter main-letter">${x.letter}</span><b>${x.name}</b></div><div class="illustration">${img(x)}<span class="word">${x.word}</span></div></div><div class="actions card-controls"><button type="button" class="gold" id="play">◉ اِسْمَعْ صَوْتَ الْحَرْفِ: ${x.sound}</button><button type="button" id="mark" ${seen?'disabled':''}>${seen?'✓ تَعَرَّفْتَ إِلَى هَذَا الْحَرْفِ':'☆ تَعَرَّفْتُ إِلَى هَذَا الْحَرْفِ'}</button><button type="button" id="prev">السَّابِقُ</button><button type="button" id="more">التَّالِي</button></div>${forms(x)}${x.oneWay?`<p class="note">${info(x)}</p>`:''}${x.id==='alif'?'<p class="note">هُنَا نَتَعَلَّمُ صَوْتَ «أَ» فِي «أَسَدٌ». أَلِفُ الْمَدِّ لَهَا تَدْرِيبٌ آخَرُ.</p>':''}<p id="sound-feedback" role="status" class="note"></p></section><section aria-label="لوحة الحروف"><h2>لَوْحَةُ الْحُرُوفِ</h2><div class="board">${A.map((l,i)=>`<button id="letter-${i}" type="button" class="board-letter${saved.visited.includes(l.id)?' seen':''}" data-i="${i}" aria-label="${l.name}" aria-current="${i===selected}">${l.letter}</button>`).join('')}</div></section>`;
  const error=()=>{const f=document.querySelector('#sound-feedback');if(f)f.textContent='لَمْ يَعْمَلِ الصَّوْتُ. حَاوِلْ مَرَّةً أُخْرَى.';};
@@ -172,6 +172,35 @@ function wbuild(seed=false){
   setTimeout(()=>{b3.i++;wbuild();},1000);});
 }
 
-function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;case 'level3':home3();break;case 'wfirst':wfirst(previous!=='wfirst');break;case 'wcount':wcount(previous!=='wcount');break;case 'wbuild':wbuild(previous!=='wbuild');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
+/* ===== المستوى الرابع: القراءة والإملاء ===== */
+let r4=null,v4=null;
+function home4(){
+ const D4=window.ABJAD4_DATA||{sentences:[],vowels:[]};
+ screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الرَّابِعُ</span><h1>الْقِرَاءَةُ وَالْإِمْلَاءُ</h1><p>نَقْرَأُ الْجُمْلَةَ وَنُكْمِلُهَا بِالْكَلِمَةِ الصَّحِيحَةِ، وَنَخْتَارُ ضَبْطَ آخِرِ الْكَلِمَةِ.</p><div class="actions"><a class="btn gold" href="#read">اِبْدَأْ: اِقْرَأْ وَاخْتَرْ</a><a class="btn" href="#level3">الْمُسْتَوَى الثَّالِثُ</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
+<div class="section-head"><h2>أَلْعَابُ الْقِرَاءَةِ</h2><span class="tag">${n(D4.sentences.length+D4.vowels.length)} سُؤَالًا</span></div>
+<div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، وَاخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٢ · أَضْبِطُ</small><h2>الضَّبْطُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِسْتَمِعْ إِلَى الْجُمْلَةِ، ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">مِنْ دَاخِلِ اللَّعِبِ</a></article></div>`;
+}
+function q4(kind,st,pool,back_to,title){
+ const D4=window.ABJAD4_DATA;
+ const items=kind==='read'?D4.sentences:D4.vowels;
+ if(st.i>=items.length){
+  screen.innerHTML=back(title)+`<section class="card"><h2 class="bigw">خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(st.ok)} مِنْ ${n(items.length)}.</p><div class="actions"><a class="btn gold" href="#${kind}" data-r="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level4">رُجُوعٌ</a></div></section>`;
+  const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();st.i=0;st.ok=0;st.deck=shuffled(items);q4(kind,st,pool,back_to,title);};return;}
+ const it=st.deck[st.i];
+ const opts=shuffled([it.a,...it.w]);
+ screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ'}</p><div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
+ screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.o===it.a;screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
+  b.style.borderColor=ok?'#22c55e':'#ef4444';
+  const fb=screen.querySelector('#q4fb');if(fb)fb.textContent=ok?'أَحْسَنْتَ!':('الصَّحِيحُ: '+it.a);
+  if(ok){st.ok++;points(4);cue('right');}else cue('wrong');
+  setTimeout(()=>{st.i++;q4(kind,st,pool,back_to,title);},1100);});
+}
+function readgame(seed=false){ if(seed||!r4)r4={deck:shuffled(window.ABJAD4_DATA.sentences),i:0,ok:0}; q4('read',r4,null,'#level4','اِقْرَأْ وَاخْتَرْ'); }
+function vowgame(seed=false){ if(seed||!v4)v4={deck:shuffled(window.ABJAD4_DATA.vowels),i:0,ok:0}; q4('vow',v4,null,'#level4','الضَّبْطُ الصَّحِيحُ'); }
+
+function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;case 'level3':home3();break;case 'wfirst':wfirst(previous!=='wfirst');break;case 'wcount':wcount(previous!=='wcount');break;case 'wbuild':wbuild(previous!=='wbuild');break;case 'level4':home4();break;case 'read':readgame(previous!=='read');break;case 'vow':vowgame(previous!=='vow');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
 window.addEventListener('hashchange',render);top();muteUi();render();
 })();

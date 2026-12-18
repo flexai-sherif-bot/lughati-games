@@ -26,7 +26,7 @@
 .card{text-align:center;align-items:center;gap:6px}
 .card{position:relative}
 .card .quiz-top{width:100%;justify-content:center;gap:14px}
-.card .quiz-top .tag{position:absolute;top:14px;inset-inline-start:14px;order:0}
+.card .quiz-top .tag{position:absolute;top:14px;inset-inline-end:14px;order:0}
 .card > p{width:100%;text-align:center}
 .card .actions{width:100%;justify-content:center;gap:12px}
 .card .actions > *{flex:1 1 0;min-width:0}
