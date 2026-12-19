@@ -13,7 +13,7 @@
     var tf = [], rest = [], k;
     for (k = 0; k < a.length; k++) {
       var c = a[k] && a[k].correct;
-      if (c === '\u2714' || c === '\u2718') tf.push(a[k]); else rest.push(a[k]);
+      if (c === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c' || c === '\u062e\u064e\u0637\u064e\u0623\u064c') tf.push(a[k]); else rest.push(a[k]);
     }
     for (i = rest.length - 1; i > 0; i--) {
       j = Math.floor(Math.random() * (i + 1));
@@ -540,9 +540,9 @@
       var b = opts[i];
       if (b.dataset.tfDone === '1') continue;
       var t = (b.textContent || '').trim();
-      if (t === '\u2714' || t === '\u2713') {
+      if (t === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c' || t === '\u0635\u062d\u064a\u062d') {
         b.classList.add('sg-tf', 'sg-tf-yes'); b.setAttribute('aria-label', '\u0635\u064e\u062d\u064a\u062d'); b.dataset.tfDone = '1';
-      } else if (t === '\u2718' || t === '\u2717') {
+      } else if (t === '\u062e\u064e\u0637\u064e\u0623\u064c' || t === '\u062e\u0637\u0623') {
         b.classList.add('sg-tf', 'sg-tf-no'); b.setAttribute('aria-label', '\u062e\u064e\u0637\u064e\u0623'); b.dataset.tfDone = '1';
       }
     }
