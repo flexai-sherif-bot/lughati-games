@@ -18,11 +18,16 @@ body{
     linear-gradient(160deg,#04122f 0%,#0a2a6b 45%,#061a44 75%,#030f26 100%);
   background-attachment:fixed;display:flex;flex-direction:column;
 }
+.bgphoto{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('../img/sherif-portrait.webp') center 18%/cover no-repeat;
+  opacity:.22;filter:saturate(.9) contrast(1.02)}
+.bgphoto::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,18,47,.82) 0%,rgba(10,42,107,.78) 45%,rgba(3,15,38,.9) 100%)}
 body::before{content:"";position:fixed;inset:-20% -20%;z-index:0;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,216,77,.10),transparent 70%);
   animation:glow 14s ease-in-out infinite alternate}
 @keyframes glow{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
-.wrap{position:relative;z-index:1;flex:1;width:100%;max-width:1180px;margin:0 auto;padding:12px 16px 18px}
+.wrap{position:relative;z-index:2;flex:1;width:100%;max-width:1180px;margin:0 auto;padding:12px 16px 18px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
   padding:10px 16px;border-radius:20px;border:2px solid rgba(255,216,77,.55);
   background:linear-gradient(180deg,rgba(11,42,107,.95),rgba(4,18,47,.9));
@@ -38,8 +43,8 @@ header img.logo{height:56px;width:auto;background:#fff;border-radius:12px;paddin
 .portrait{display:block;margin:12px auto 6px;width:clamp(96px,14vw,132px);height:clamp(96px,14vw,132px);
   border-radius:50%;object-fit:cover;object-position:top center;border:5px solid #ffd84d;background:#fff;
   box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 10px rgba(255,216,77,.16)}
-h1.calli{font-family:'Aref Ruqaa','Cairo',serif;text-align:center;
-  font-size:clamp(26px,6vw,52px);line-height:1.4;margin:2px 0 2px;font-weight:700;
+h1.calli{font-family:'Aref Ruqaa',serif;text-align:center;
+  font-size:clamp(40px,9.5vw,86px);line-height:1.25;margin:4px 0 6px;font-weight:700;letter-spacing:1.5px;
   background:linear-gradient(180deg,#fff6d8 0%,#ffd84d 45%,#e0a800 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
@@ -61,13 +66,14 @@ h1{text-align:center;font-size:clamp(18px,4vw,30px);font-weight:900;color:#ffd84
 .card .btn{display:block;text-align:center;padding:11px;border-radius:14px;font-weight:900;
   font-size:clamp(15px,3vw,19px);color:#3a2400;background:linear-gradient(180deg,#ffd84d,#e0a800);
   box-shadow:0 8px 18px rgba(224,168,0,.35)}
-footer{position:relative;z-index:1;margin-top:26px;padding:12px 14px;text-align:center;
+footer{position:relative;z-index:2;margin-top:26px;padding:12px 14px;text-align:center;
   background:linear-gradient(0deg,#04122f,#0a2a6b);border-top:2px solid #ffd84d;line-height:1.7}
 footer .fa{display:block;font-size:clamp(12px,2.6vw,15px);font-weight:900;color:#ffd84d}
 footer .fb{display:block;font-size:clamp(11px,2.4vw,13.5px);font-weight:700;color:#ffe9a8;opacity:.95}
 </style>
 </head>
 <body>
+<div class="bgphoto"></div>
 <div class="wrap">
   <header>
     <img class="logo" src="../img/ibn-roshd-logo.png" alt="شعار مدارس ابن رشد">
@@ -108,7 +114,6 @@ footer .fb{display:block;font-size:clamp(11px,2.4vw,13.5px);font-weight:700;colo
 
 <footer>
   <span class="fa">إِعْدَادُ أ/ شَرِيفِ الدِّمِرْدَاشِ</span>
-  <span class="fb">الْمُشْرِفُ التَّرْبَوِيُّ أ/ كَارِمُ إِمْبَابِي · وَكِيلُ الْمَدْرَسَةِ د/ عَبْدُ الرَّحْمَنِ الْحَدَّادُ · مُدِيرُ الْمَدْرَسَةِ أ/ سَعْدٌ الشَّهْرَانِيُّ</span>
 </footer>
 </body>
 </html>
