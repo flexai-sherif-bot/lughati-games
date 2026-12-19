@@ -42,7 +42,11 @@
     var im = document.createElement('img'); im.className = 'sgtf-avatar'; im.src = AVATAR; im.alt = '';
     p.appendChild(im);
   }
-  setInterval(function () { build(); decoratePanel(); }, 700);
+  function shift() {
+    var g = document.querySelector('.gamebar');
+    if (g) { g.style.setProperty('top', '112px', 'important'); }
+  }
+  setInterval(function () { build(); decoratePanel(); shift(); }, 700);
   document.addEventListener('DOMContentLoaded', function () { build(); decoratePanel(); });
-  build(); decoratePanel();
+  build(); decoratePanel(); shift();
 })();
