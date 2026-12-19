@@ -63,8 +63,8 @@ function listen(seed=false){stop();if(seed||!qr)qr={deck:shuffled(A).slice(0,10)
 }
 function search(seed=false){stop();if(seed||!sr)sr={deck:shuffled(data.groups),i:0,found:0,misses:0};
  if(sr.i===sr.deck.length)return finish('الْحُرُوفُ الْمُتَشَابِهَةُ',`وَجَدْتَ ${n(sr.found)} حَرْفًا. عَدَدُ الْمُحَاوَلَاتِ غَيْرِ الصَّحِيحَةِ: ${n(sr.misses)}.`,()=>search(true));
- const group=sr.deck[sr.i],goal=shuffled(group)[0],others=group.filter(g=>g!==goal), cells=shuffled([goal,goal,goal,...Array.from({length:6},(_,j)=>others[j%others.length])]);let left=3;
- screen.innerHTML=back('الْحُرُوفُ الْمُتَشَابِهَةُ')+`<section class="card"><div class="quiz-top"><h2>جِدْ كُلَّ نُسَخِ الْحَرْفِ</h2><span class="tag quiz-progress">اللَّوْحَةُ ${n(sr.i+1)} مِنْ ${n(sr.deck.length)}</span></div><div class="sort-target"><span>الْحَرْفُ الْمَطْلُوبُ</span><b class="letter">${goal}</b><span class="pill" id="remaining">${n(left)} مُتَبَقِّيَةٌ</span></div><div class="sortboard">${cells.map((v,i)=>`<button type="button" class="choice" data-letter="${v}" aria-label="${B[v].name} · ${n(i+1)}">${v}</button>`).join('')}</div><p role="status" id="result" class="feedback">تَأَمَّلِ النِّقَاطَ وَشَكْلَ الْحَرْفِ.</p><button type="button" id="next" disabled>اللَّوْحَةُ التَّالِيَةُ ←</button></section>`;
+ const group=sr.deck[sr.i],goal=shuffled(group)[0],others=group.filter(g=>g!==goal), cells=shuffled([goal,goal,goal,...Array.from({length:9},(_,j)=>others[j%others.length])]);let left=3;
+ screen.innerHTML=back('الْحُرُوفُ الْمُتَشَابِهَةُ')+`<section class="card"><div class="quiz-top"><h2>جِدْ كُلَّ حَرْفِ «${goal}» فِي اللَّوْحَةِ</h2><span class="tag quiz-progress">اللَّوْحَةُ ${n(sr.i+1)} مِنْ ${n(sr.deck.length)}</span></div><div class="sort-target"><span>الْحَرْفُ الْمَطْلُوبُ</span><b class="letter">${goal}</b><span class="pill" id="remaining">${n(left)} مُتَبَقِّيَةٌ</span></div><div class="sortboard">${cells.map((v,i)=>`<button type="button" class="choice" data-letter="${v}" aria-label="${B[v].name} · ${n(i+1)}">${v}</button>`).join('')}</div><p role="status" id="result" class="feedback">تَأَمَّلِ النِّقَاطَ وَشَكْلَ الْحَرْفِ.</p><button type="button" id="next" disabled>اللَّوْحَةُ التَّالِيَةُ ←</button></section>`;
  const result=document.querySelector('#result'),buttons=[...screen.querySelectorAll('.choice')],next=document.querySelector('#next');
  buttons.forEach(b=>{b.onclick=()=>{
   if(b.disabled||left===0)return;b.disabled=true;
@@ -93,8 +93,9 @@ function hcards(){
 function hpick(seed=false){
  if(seed||!hr)hr={deck:shuffled(D2.words).slice(0,8),i:0,correct:0};
  const it=hr.deck[hr.i]; if(!it){screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><h2>خَلَصَتِ الْجَوْلَةُ</h2><p>أَجَبْتَ صَحِيحًا ${n(hr.correct)} مِنْ ${n(hr.deck.length)}.</p><div class="actions"><a class="btn gold" href="#hpick" data-restart="1">جَوْلَةٌ جَدِيدَةٌ</a><a class="btn" href="#level2">رُجُوعٌ</a></div></section>`; const r=screen.querySelector('[data-restart]'); if(r)r.onclick=e=>{e.preventDefault();hpick(true);}; return; }
- const opts=shuffled(D2.harakat).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
- screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 class="bigq">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
+ const isSh=it.h==='shadda'; const pool=isSh?D2.harakat.filter(o=>o.id!=='fatha'):D2.harakat;
+ const opts=shuffled(pool).slice(0,3); if(!opts.some(o=>o.id===it.h))opts[0]=D2.harakat.find(o=>o.id===it.h);
+ screen.innerHTML=back('أَيُّ حَرَكَةٍ؟')+`<section class="card"><div class="quiz-top"><h2 class="bigq">${it.show}</h2><span class="tag">${n(hr.i+1)} / ${n(hr.deck.length)}</span></div><p>${isSh?'مَا الشَّكْلُ الَّذِي يُضَاعِفُ الْحَرْفَ؟':`مَا الْحَرَكَةُ عَلَى حَرْفِ «${it.letter}»؟`}</p><div class="actions" id="hopts">`+opts.map(o=>`<button type="button" class="btn" data-o="${o.id}">${o.name}</button>`).join('')+`</div><p id="hfb" class="note" role="status"></p></section>`;
  const say=screen.querySelector('[data-say]');if(say)say.onclick=()=>{const u=new SpeechSynthesisUtterance(it.s.replace(/[_—]+/g,' '));u.lang='ar-SA';u.rate=.85;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.h; screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
@@ -127,7 +128,7 @@ function home3(){
 <div class="section-head"><h2>أَلْعَابُ الْكَلِمَاتِ</h2><span class="tag">${n(A.length)} كَلِمَةً</span></div>
 <div class="grid"><article class="tile"><small>١ · أُحَدِّدُ</small><h2>أَوَّلُ حَرْفٍ</h2><p>اُنْظُرْ إِلَى الصُّورَةِ وَاخْتَرْ أَوَّلَ حَرْفٍ فِي الْكَلِمَةِ.</p><a class="btn" href="#wfirst">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٢ · أَعُدُّ</small><h2>كَمْ حَرْفًا؟</h2><p>عُدَّ حُرُوفَ الْكَلِمَةِ، فَالْحَرَكَاتُ لَيْسَتْ حُرُوفًا.</p><a class="btn" href="#wcount">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile"><small>٣ · أُرَتِّبُ</small><h2>رَكِّبِ الْكَلِمَةَ</h2><p>حُرُوفٌ مُبَعْثَرَةٌ: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ.</p><a class="btn" href="#wbuild">اِبْدَأِ اللَّعِبَ</a></article></div>`;
+<article class="tile"><small>٣ · أُرَتِّبُ</small><h2>رَكِّبِ الْكَلِمَةَ</h2><p>حُرُوفٌ مَخْلُوطَةٌ: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ.</p><a class="btn" href="#wbuild">اِبْدَأِ اللَّعِبَ</a></article></div>`;
 }
 function pick3(correct,pool){const o=shuffled(pool.filter(x=>x!==correct)).slice(0,2);o.push(correct);return shuffled(o);}
 function wfirst(seed=false){
@@ -164,7 +165,7 @@ function wbuild(seed=false){
  const others=shuffled(A.filter(x=>bare(x.word).length===3&&x.id!==it.id)).slice(0,2).map(x=>x.word);
  const opts=shuffled([it.word,...others]);
  const scr=shuffled(bare(it.word).split('')).join(' ');
- screen.innerHTML=back('رَكِّبِ الْكَلِمَةَ')+`<section class="card"><div class="quiz-top"><span class="tag">${n(b3.i+1)} / ${n(b3.deck.length)}</span></div><h2 class="bigw" style="letter-spacing:.25em">${scr}</h2><p>أَيُّ الْكَلِمَاتِ تَتَرَكَّبُ مِنْ هَذِهِ الْحُرُوفِ؟</p><div class="actions">${opts.map(w=>`<button type="button" class="btn" data-w="${w}">${w}</button>`).join('')}</div><p id="bfb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back('رَكِّبِ الْكَلِمَةَ')+`<section class="card"><div class="quiz-top"><span class="tag">${n(b3.i+1)} / ${n(b3.deck.length)}</span></div><h2 class="bigw" style="letter-spacing:.25em">${scr}</h2><p>أَيُّ كَلِمَةٍ تَتَكَوَّنُ مِنْ هَذِهِ الْحُرُوفِ؟</p><div class="actions">${opts.map(w=>`<button type="button" class="btn" data-w="${w}">${w}</button>`).join('')}</div><p id="bfb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.w===it.word;screen.querySelectorAll('[data-w]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -177,11 +178,12 @@ function wbuild(seed=false){
 let r4=null,v4=null;
 function home4(){
  const D4=window.ABJAD4_DATA||{sentences:[],vowels:[]};
- screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الرَّابِعُ</span><h1>الْقِرَاءَةُ وَالْإِمْلَاءُ</h1><p>نَقْرَأُ الْجُمْلَةَ وَنُكْمِلُهَا بِالْكَلِمَةِ الصَّحِيحَةِ، وَنَخْتَارُ ضَبْطَ آخِرِ الْكَلِمَةِ.</p><div class="actions"><a class="btn gold" href="#read">اِبْدَأْ: اِقْرَأْ وَاخْتَرْ</a><a class="btn" href="#level3">الْمُسْتَوَى الثَّالِثُ</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
+ screen.innerHTML=`<section class="hero"><div><span class="tag">الْمُسْتَوَى الرَّابِعُ</span><h1>الْقِرَاءَةُ وَالْإِمْلَاءُ</h1><p>نَقْرَأُ الْجُمْلَةَ وَنُكْمِلُهَا بِالْكَلِمَةِ الصَّحِيحَةِ، وَنَخْتَارُ شَكْلَ آخِرِ الْكَلِمَةِ.</p><div class="actions"><a class="btn gold" href="#read">اِبْدَأْ: اِقْرَأْ وَاخْتَرْ</a><a class="btn" href="#level3">الْمُسْتَوَى الثَّالِثُ</a></div></div><div class="hero-art" aria-hidden="true"><span>ـ</span><span>ـ</span><span>ـ</span></div></section>
 <div class="section-head"><h2>أَلْعَابُ الْقِرَاءَةِ</h2><span class="tag">${n(D4.sentences.length+D4.vowels.length)} سُؤَالًا</span></div>
 <div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، اخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile"><small>٢ · أَضْبِطُ</small><h2>الضَّبْطُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِضْغَطْ «اِسْمَعِ الْجُمْلَةَ» ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article></div>`;
+<article class="tile"><small>٢ · أَضْبِطُ</small><h2>الشَّكْلُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِضْغَطْ «اِسْمَعِ الْجُمْلَةَ» ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
+<article class="tile" style="border-color:#ffd56a"><small>٤ · أَكْتُبُ مَا أَسْمَع</small><h2>الْإِمْلَاءُ الْمَسْمُوعُ</h2><p>اِسْمَعِ الْكَلِمَةَ بِصَوْتِ الْأُسْتَاذِ وَاخْتَرِ الْكِتَابَةَ الصَّحِيحَة.</p><a class="btn gold" href="#dict">اِبْدَأِ التَّحَدِّي</a></article></div>`;
 }
 function q4(kind,st,pool,back_to,title){
  const D4=window.ABJAD4_DATA;
@@ -191,7 +193,7 @@ function q4(kind,st,pool,back_to,title){
   const r=screen.querySelector('[data-r]');if(r)r.onclick=e=>{e.preventDefault();st.i=0;st.ok=0;st.deck=shuffled(items);q4(kind,st,pool,back_to,title);};return;}
  const it=st.deck[st.i];
  const opts=shuffled([it.a,...it.w]);
- screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الضَّبْطَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ'}</p>${kind==='read'?'<div class="actions" style="margin-bottom:6px"><button type="button" class="btn gold" data-say="1" aria-label="اِسْمَعِ الْجُمْلَةَ">🔊 اِسْمَعِ الْجُمْلَةَ</button></div>':''}<div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
+ screen.innerHTML=back(title)+`<section class="card"><div class="quiz-top"><span class="tag">${n(st.i+1)} / ${n(items.length)}</span></div><h2 class="bigw" style="font-size:clamp(30px,5vw,62px);line-height:1.5">${it.s}</h2><p>${kind==='read'?'أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ':'اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ'}</p>${kind==='read'?'<div class="actions" style="margin-bottom:6px"><button type="button" class="btn gold" data-say="1" aria-label="اِسْمَعِ الْجُمْلَةَ">🔊 اِسْمَعِ الْجُمْلَةَ</button></div>':''}<div class="actions">${opts.map(o=>`<button type="button" class="btn" data-o="${o}" style="font-size:clamp(22px,3.4vw,34px)">${o}</button>`).join('')}</div><p id="q4fb" class="note" role="status"></p></section>`;
  screen.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
   const ok=b.dataset.o===it.a;screen.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
   b.style.borderColor=ok?'#22c55e':'#ef4444';
@@ -200,8 +202,8 @@ function q4(kind,st,pool,back_to,title){
   setTimeout(()=>{st.i++;q4(kind,st,pool,back_to,title);},1100);});
 }
 function readgame(seed=false){ if(seed||!r4)r4={deck:shuffled(window.ABJAD4_DATA.sentences),i:0,ok:0}; q4('read',r4,null,'#level4','اِقْرَأْ وَاخْتَرْ'); }
-function vowgame(seed=false){ if(seed||!v4)v4={deck:shuffled(window.ABJAD4_DATA.vowels),i:0,ok:0}; q4('vow',v4,null,'#level4','الضَّبْطُ الصَّحِيحُ'); }
+function vowgame(seed=false){ if(seed||!v4)v4={deck:shuffled(window.ABJAD4_DATA.vowels),i:0,ok:0}; q4('vow',v4,null,'#level4','الشَّكْلُ الصَّحِيحُ'); }
 
-function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;case 'level3':home3();break;case 'wfirst':wfirst(previous!=='wfirst');break;case 'wcount':wcount(previous!=='wcount');break;case 'wbuild':wbuild(previous!=='wbuild');break;case 'level4':home4();break;case 'read':readgame(previous!=='read');break;case 'vow':vowgame(previous!=='vow');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
+function render(){const next=location.hash.slice(1)||'home'; if(next==='main')return;const previous=route;route=next;stop(); if(window.ABJAD_GAMES2&&window.ABJAD_GAMES2[next]){window.ABJAD_GAMES2[next]();document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);return;} switch(next){case 'cards':cards();break;case 'listen':listen(previous!=='listen');break;case 'search':search(previous!=='search');break;case 'print':printable();break;case 'level2':home2();break;case 'abjad1':home();break;case 'hcards':hcards();break;case 'hpick':hpick(previous!=='hpick');break;case 'mud':mud(previous!=='mud');break;case 'level3':home3();break;case 'wfirst':wfirst(previous!=='wfirst');break;case 'wcount':wcount(previous!=='wcount');break;case 'wbuild':wbuild(previous!=='wbuild');break;case 'level4':home4();break;case 'read':readgame(previous!=='read');break;case 'vow':vowgame(previous!=='vow');break;default:home();}document.querySelector('main').focus({preventScroll:true});window.scrollTo(0,0);}
 window.addEventListener('hashchange',render);top();muteUi();render();
 })();
