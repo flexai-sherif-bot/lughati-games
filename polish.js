@@ -586,7 +586,7 @@
       if (q && q.cat === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c' && q.options && q.options.length === 2) out.push(q);
     }
     for (i = out.length - 1; i > 0; i -= 1) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
-    return out.slice(0, 20);
+    return out.slice(0, 50);
   }
   function open() {
     var items = pool();
