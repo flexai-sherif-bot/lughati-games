@@ -528,7 +528,7 @@
 /* ===== أسئلة «صَحِيح / خَطَأ»: تكبير علامتي ✔ و✘ وتسميتها لقارئ الشاشة ===== */
 (function () {
   var CSS = ''
-    + '.sg-opt.sg-tf{font-size:34px !important;line-height:1.1 !important;font-weight:900 !important;'
+    + '.sg-opt.sg-tf{font-size:24px !important;line-height:1.1 !important;font-weight:900 !important;'
     + 'min-height:74px;display:flex;align-items:center;justify-content:center;padding:10px 8px !important}'
     + '.sg-opt.sg-tf-yes{color:#0b7a3b !important}'
     + '.sg-opt.sg-tf-no{color:#b91c1c !important}'
@@ -550,4 +550,111 @@
   setInterval(tag, 350);
   document.addEventListener('DOMContentLoaded', tag);
   tag();
+})();
+
+/* ===== لعبة «صح وخطأ» بدل «طابق الكلمات» — تالت ابتدائي ترم تاني فقط ===== */
+(function () {
+  if (!/\/g3-s2-/.test(location.pathname)) return;
+  var CSS = ''
+    + '.sgtf-ov{position:fixed;inset:0;z-index:99999;background:rgba(8,12,30,.8);display:flex;align-items:center;justify-content:center;padding:14px}'
+    + '.sgtf-panel{position:relative;background:#fff;border-radius:22px;max-width:640px;width:100%;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);direction:rtl;text-align:center;max-height:92vh;overflow:auto}'
+    + '.sgtf-h{font-size:15px;font-weight:900;color:#0f4c81;margin-bottom:4px}'
+    + '.sgtf-q{font-size:21px;font-weight:900;line-height:1.8;color:#12233d;margin:14px 0 18px}'
+    + '.sgtf-b{display:flex;gap:12px;justify-content:center}'
+    + '.sgtf-b button{flex:1;min-height:66px;border-radius:16px;border:2px solid #cbd5e1;background:#f8fafc;font-size:21px;font-weight:900;cursor:pointer}'
+    + '.sgtf-b button.yes{color:#0b7a3b;border-color:#0b7a3b;background:#f0fdf4}'
+    + '.sgtf-b button.no{color:#b91c1c;border-color:#b91c1c;background:#fef2f2}'
+    + '.sgtf-b button:disabled{opacity:.55;cursor:default}'
+    + '.sgtf-fb{margin-top:16px;font-size:18px;font-weight:900;line-height:1.7}'
+    + '.sgtf-ok{color:#0b7a3b}.sgtf-bad{color:#b91c1c}'
+    + '.sgtf-why{font-size:15px;font-weight:700;color:#334155;margin-top:8px;line-height:1.8}'
+    + '.sgtf-next{margin-top:16px;padding:13px 26px;border-radius:14px;border:0;background:#0f4c81;color:#fff;font-size:17px;font-weight:900;cursor:pointer}'
+    + '.sgtf-x{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:0;background:#e2e8f0;font-size:18px;font-weight:900;cursor:pointer}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+  function play(name) {
+    try { var a = new Audio('/lughati-games/sounds/' + name + '.mp3'); a.volume = .95; a.play(); } catch (e) {}
+  }
+  function pool() {
+    var L = window.LESSON, out = [], a, i, q;
+    if (!L || !L.all) return out;
+    a = L.all;
+    for (i = 0; i < a.length; i += 1) {
+      q = a[i];
+      if (q && q.cat === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c' && q.options && q.options.length === 2) out.push(q);
+    }
+    for (i = out.length - 1; i > 0; i -= 1) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out.slice(0, 20);
+  }
+  function open() {
+    var items = pool();
+    if (!items.length) return;
+    var i = 0, score = 0;
+    var ov = document.createElement('div'); ov.className = 'sgtf-ov';
+    var p = document.createElement('div'); p.className = 'sgtf-panel'; ov.appendChild(p);
+    var x = document.createElement('button'); x.className = 'sgtf-x'; x.textContent = '\u00d7';
+    x.onclick = function () { ov.remove(); };
+    p.appendChild(x);
+    var h = document.createElement('div'); h.className = 'sgtf-h';
+    var qEl = document.createElement('div'); qEl.className = 'sgtf-q';
+    var b1 = document.createElement('button'); b1.className = 'yes'; b1.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c';
+    var b2 = document.createElement('button'); b2.className = 'no'; b2.textContent = '\u062e\u064e\u0637\u064e\u0623\u064c';
+    var bw = document.createElement('div'); bw.className = 'sgtf-b'; bw.appendChild(b1); bw.appendChild(b2);
+    var fb = document.createElement('div'); fb.className = 'sgtf-fb';
+    var next = document.createElement('button'); next.className = 'sgtf-next'; next.textContent = '\u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 \u0627\u0644\u062a\u0651\u064e\u0627\u0644\u064a'; next.style.display = 'none';
+    p.appendChild(h); p.appendChild(qEl); p.appendChild(bw); p.appendChild(fb); p.appendChild(next);
+    document.body.appendChild(ov);
+
+    function render() {
+      var q = items[i];
+      h.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c \u00b7 \u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 ' + (i + 1) + ' \u0645\u0650\u0646\u0652 ' + items.length;
+      qEl.textContent = q.q;
+      fb.textContent = ''; next.style.display = 'none';
+      b1.disabled = false; b2.disabled = false;
+    }
+    function answer(chosen) {
+      var q = items[i], correct = q.options[q.answer], ok = (chosen === correct);
+      b1.disabled = true; b2.disabled = true;
+      if (ok) { score += 1; fb.className = 'sgtf-fb sgtf-ok'; fb.textContent = '\u062c\u064e\u0648\u064e\u0627\u0628\u064c \u0635\u064e\u062d\u0650\u064a\u062d\u064c'; play('cheer'); }
+      else { fb.className = 'sgtf-fb sgtf-bad'; fb.textContent = '\u0627\u0644\u0625\u0650\u062c\u064e\u0627\u0628\u064e\u0629\u064f \u0627\u0644\u0635\u0651\u064e\u062d\u0650\u064a\u062d\u064e\u0629\u064f: ' + correct; play('sad'); }
+      if (q.why) { var w = document.createElement('div'); w.className = 'sgtf-why'; w.textContent = q.why; fb.appendChild(w); }
+      next.style.display = 'inline-block';
+    }
+    b1.onclick = function () { answer(items[i].options[0]); };
+    b2.onclick = function () { answer(items[i].options[1]); };
+    next.onclick = function () {
+      i += 1;
+      if (i >= items.length) {
+        h.textContent = '\u0627\u0646\u062a\u0647\u064e\u062a\u0650 \u0627\u0644\u0644\u0651\u064e\u0639\u0628\u0629';
+        qEl.textContent = '\u0646\u064e\u062a\u0650\u064a\u062c\u064e\u062a\u064f\u0643: ' + score + ' \u0645\u0650\u0646\u0652 ' + items.length;
+        bw.style.display = 'none'; next.style.display = 'none'; fb.textContent = '';
+        play('champ_intro');
+        var again = document.createElement('button'); again.className = 'sgtf-next'; again.textContent = '\u0627\u0644\u0639\u064e\u0628\u0652 \u0645\u064e\u0631\u0651\u064e\u0629\u064b \u0623\u064f\u062e\u0631\u0649';
+        again.onclick = function () { ov.remove(); open(); };
+        p.appendChild(again);
+        return;
+      }
+      render();
+    };
+    render();
+  }
+
+  function swap() {
+    var btns = document.querySelectorAll('button'), i;
+    for (i = 0; i < btns.length; i += 1) {
+      var b = btns[i];
+      if (b.dataset.sgtf === '1') continue;
+      if (/\u0637\u0627\u0628\u0642 \u0627\u0644\u0643\u0644\u0645\u0627\u062a/.test(b.textContent || '')) {
+        var nb = b.cloneNode(true);
+        nb.dataset.sgtf = '1';
+        nb.textContent = '\u2705 \u0635\u062d \u0648\u062e\u0637\u0623';
+        nb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); }, true);
+        b.parentNode.replaceChild(nb, b);
+        return;
+      }
+    }
+  }
+  setInterval(swap, 500);
+  document.addEventListener('DOMContentLoaded', swap);
+  swap();
 })();
