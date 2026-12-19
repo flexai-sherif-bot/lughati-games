@@ -602,7 +602,7 @@
     var b1 = document.createElement('button'); b1.className = 'yes'; b1.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c';
     var b2 = document.createElement('button'); b2.className = 'no'; b2.textContent = '\u062e\u064e\u0637\u064e\u0623\u064c';
     var bw = document.createElement('div'); bw.className = 'sgtf-b'; bw.appendChild(b1); bw.appendChild(b2);
-    var spk = document.createElement('button'); spk.className = 'sgtf-spk'; spk.textContent = '\uD83D\uDD0A'; spk.setAttribute('aria-label', '\u0627\u0633\u0645\u0639 \u0627\u0644\u0633\u0624\u0627\u0644');
+    var spk = document.createElement('button'); spk.className = 'sgtf-spk'; spk.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#0f4c81"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>'; spk.setAttribute('aria-label', '\u0627\u0633\u0645\u0639 \u0627\u0644\u0633\u0624\u0627\u0644');
     var SLUG = location.pathname.split('/').filter(Boolean).pop();
     spk.onclick = function () { try { var a = new Audio('/lughati-games/audio/tf/' + SLUG + '/q' + (i + 1) + '.mp3'); a.play(); } catch (e) {} };
     fetch('/lughati-games/audio/tf/' + SLUG + '/q1.mp3', { method: 'HEAD' }).then(function (r) { if (r.ok) { spk.style.display = 'inline-block'; spk.dataset.ok = '1'; } }).catch(function () {});
