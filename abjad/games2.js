@@ -92,7 +92,7 @@
       { h: '#dict', ic: '✎', t: 'الْإِمْلَاءُ الْمَسْمُوع', d: 'اِسْمَعِ الْكَلِمَةَ أَوِ الْجُمْلَةَ وَاخْتَرِ الْكِتَابَةَ الصَّحِيحَة.', on: true, tag: '٦٠ كَلِمَة · ٤٠ جُمْلَة' },
       { h: '#syl', ic: '◍', t: 'الْمَقَاطِعُ الصَّوْتِيَّة', d: 'اِسْمَعِ الْمَقْطَعَ وَاخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهِ.', on: true, tag: '١٤٧ مَقْطَعًا' },
       { h: '#tashkeel', ic: 'َ', t: 'التَّشْكِيل', d: 'اِسْمَعِ الْكَلِمَةَ وَاخْتَرْ شَكْلَهَا الصَّحِيحَ بِالْحَرَكَات.', on: true, tag: '٦٠ كَلِمَة' },
-      { h: '#', ic: '✍', t: 'الْكِتَابَةُ عَلَى الشَّاشَة', d: 'اُرْسُمْ حُرُوفَ الْكَلِمَةِ بِإِصْبَعِكَ فَوْقَ النَّمُوذَج.', on: false, tag: 'قَرِيبًا' },
+      { h: '#write', ic: '✍', t: 'الْكِتَابَةُ عَلَى الشَّاشَة', d: 'اُرْسُمْ حَرْفَ الْيَوْمِ بِإِصْبَعِكَ فَوْقَ النَّمُوذَجِ الشَّفَّاف.', on: true, tag: '٢٨ حَرْفًا' },
       { h: '#keys', ic: '⌨', t: 'الْإِمْلَاءُ بِالْكِيبُورْد', d: 'اِسْمَعِ الْكَلِمَةَ وَاكْتُبْهَا بِنَفْسِكَ، وَنَقْبَلُ الْكِتَابَةَ بِدُونِ حَرَكَات.', on: true, tag: '٦٠ كَلِمَة' }
     ];
     scr().innerHTML = `<div class="dx">
@@ -534,7 +534,159 @@
     stage();
   }
 
-  const ROUTES = { studio, dict: dictHome, syl: sylHome, tashkeel: tashHome, keys: keyHome };
+
+  /* ---------- لعبة ٤: الكتابة على الشاشة ---------- */
+  const LETTERS = (window.ABJAD_DATA && window.ABJAD_DATA.letters) || [];
+  const letterAudio = (i) => `audio/p${String(i + 1).padStart(2, '0')}.mp3`;
+
+  function writeHome() {
+    const best = Number(S.wrBest) || 0, stars = Number(S.wrStars) || 0;
+    scr().innerHTML = `<div class="dx">
+      ${hero('اللَّعِبَةُ الرَّابِعَة', 'الْكِتَابَةُ', 'عَلَى الشَّاشَة',
+        'اِسْمَعْ صَوْتَ الْحَرْفِ، ثُمَّ ارْسُمْهُ بِإِصْبَعِكَ فَوْقَ النَّمُوذَجِ الشَّفَّاف. نُقَيِّمُ رَسْمَكَ بِنَفْسِنَا وَنُخْبِرُكَ إِنْ كَانَ الْحَرْفُ بَائِنًا.',
+        `<div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
+         <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
+         <div class="dx-stat"><b>${n(LETTERS.length)}</b><span>حَرْفًا</span></div>`,
+        `<button class="dx-btn gold" id="wr-start">اِبْدَأِ الْجَوْلَةَ · ٨ حُرُوف</button><a class="dx-btn" href="#studio">رُجُوعٌ لِلْوِرْشَة</a>`)}
+    </div>`;
+    document.querySelector('#wr-start').onclick = () => { sfx('tap'); writeGame(); };
+  }
+
+  function writeGame() {
+    const idxs = shuffle(LETTERS.map((l, i) => i)).slice(0, 8);
+    const st = { i: 0, score: 0, streak: 0, streakBest: 0, earned: 0 };
+    function stage() {
+      const li = idxs[st.i], L = LETTERS[li];
+      scr().innerHTML = `<div class="dx"><section class="dx-play" data-qid="${L.id}">
+        <div class="dx-bar">
+          <span class="dx-pill">حَرْف ${n(st.i + 1)} / ${n(idxs.length)}</span>
+          <span class="dx-pill" id="wr-streak">🔥 ${n(st.streak)}</span>
+          <span class="dx-pill" id="wr-pts">+${n(st.earned)}</span>
+        </div>
+        <div class="dx-prog"><i style="width:${Math.round((st.i / idxs.length) * 100)}%"></i></div>
+        <div class="dx-bar" style="justify-content:center;gap:10px">
+          <button class="dx-btn" id="wr-say">◉ اِسْمَعْ صَوْتَ الْحَرْف</button>
+          <button class="dx-btn" id="wr-ghost">أَظْهِرِ النَّمُوذَج</button>
+        </div>
+        <div class="dx-canvas-wrap"><canvas id="wr-ghostc"></canvas><canvas id="wr-draw"></canvas></div>
+        <div class="dx-bar" style="justify-content:center;gap:10px">
+          <button class="dx-btn" id="wr-clear">اِمْسَحْ</button>
+          <button class="dx-btn gold" id="wr-check">تَحَقَّقْ مِنْ رَسْمِي</button>
+        </div>
+        <div class="dx-feedback" id="wr-fb"></div>
+      </section></div>`;
+      const ghost = document.querySelector('#wr-ghostc'), draw = document.querySelector('#wr-draw');
+      const wrap = document.querySelector('.dx-canvas-wrap');
+      const size = Math.min(430, wrap.clientWidth || 340);
+      const W = size, H = Math.round(size * 0.82);
+      [ghost, draw].forEach(c => { c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px'; });
+      const gctx = ghost.getContext('2d'), dctx = draw.getContext('2d');
+      const glyph = L.letter;
+      const drawGlyph = (ctx, color, alpha) => {
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `700 ${Math.round(H * 0.82)}px 'Abjad Naskh', Arial`;
+        ctx.fillText(glyph, W / 2, H * 0.54);
+        ctx.restore();
+      };
+      drawGlyph(gctx, '#ffffff', .16);
+      document.querySelector('#wr-say').onclick = () => play(letterAudio(li), () => {});
+      document.querySelector('#wr-ghost').onclick = () => { drawGlyph(gctx, '#ffd56a', .85); sfx('tap'); };
+      document.querySelector('#wr-clear').onclick = () => { dctx.clearRect(0, 0, W, H); sfx('tap'); };
+      // الرسم
+      let drawing = false, last = null, strokes = 0;
+      const pos = e => { const r = draw.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (W / r.width), y: (t.clientY - r.top) * (H / r.height) }; };
+      const line = { w: Math.max(9, Math.round(W * 0.085)), c: '#ffd56a' };
+      const start = e => { e.preventDefault(); drawing = true; last = pos(e); strokes += 1; };
+      const move = e => {
+        if (!drawing) return; e.preventDefault();
+        const p = pos(e);
+        dctx.strokeStyle = line.c; dctx.lineWidth = line.w; dctx.lineCap = 'round'; dctx.lineJoin = 'round';
+        dctx.beginPath(); dctx.moveTo(last.x, last.y); dctx.lineTo(p.x, p.y); dctx.stroke();
+        last = p;
+      };
+      const end = e => { if (e) e.preventDefault(); drawing = false; last = null; };
+      draw.addEventListener('pointerdown', start); draw.addEventListener('pointermove', move);
+      draw.addEventListener('pointerup', end); draw.addEventListener('pointerleave', end);
+      draw.addEventListener('touchstart', start, { passive: false }); draw.addEventListener('touchmove', move, { passive: false });
+      draw.addEventListener('touchend', end, { passive: false });
+      // التقييم
+      function evaluate() {
+        const N = 120;
+        const mask = (src, isGhost) => {
+          const t = document.createElement('canvas'); t.width = N; t.height = N;
+          const c = t.getContext('2d');
+          c.drawImage(src, 0, 0, N, N);
+          const d = c.getImageData(0, 0, N, N).data; const m = new Uint8Array(N * N);
+          for (let i = 0; i < N * N; i += 1) m[i] = d[i * 4 + 3] > (isGhost ? 30 : 40) ? 1 : 0;
+          return m;
+        };
+        const g = mask(ghost, true), d = mask(draw, false);
+        const near = (m, x, y, r) => {
+          for (let dy = -r; dy <= r; dy += 1) for (let dx = -r; dx <= r; dx += 1) {
+            const xx = x + dx, yy = y + dy;
+            if (xx >= 0 && yy >= 0 && xx < N && yy < N && m[yy * N + xx]) return true;
+          }
+          return false;
+        };
+        let gTot = 0, gHit = 0, dTot = 0, dHit = 0;
+        for (let y = 0; y < N; y += 1) for (let x = 0; x < N; x += 1) {
+          const i = y * N + x;
+          if (g[i]) { gTot += 1; if (near(d, x, y, 3)) gHit += 1; }
+          if (d[i]) { dTot += 1; if (near(g, x, y, 3)) dHit += 1; }
+        }
+        return { recall: gTot ? gHit / gTot : 0, precision: dTot ? dHit / dTot : 0, drawn: dTot };
+      }
+      let locked = false;
+      document.querySelector('#wr-check').onclick = () => {
+        if (locked) return;
+        const r = evaluate();
+        const fb = document.querySelector('#wr-fb');
+        if (r.drawn < 30) { fb.className = 'dx-feedback'; fb.textContent = 'اُرْسُمِ الْحَرْفَ أَوَّلًا.'; return; }
+        locked = true;
+        const pass = r.recall >= 0.5 && r.precision >= 0.5;
+        drawGlyph(gctx, pass ? '#7ef0b8' : '#ffd56a', .5);
+        if (pass) {
+          st.score += 1; st.streak += 1; st.streakBest = Math.max(st.streakBest, st.streak);
+          const bonus = st.streak >= 3 ? 2 : 0, gain = 6 + bonus;
+          st.earned += gain; addPoints(gain);
+          fb.className = 'dx-feedback good';
+          fb.textContent = `رَسْمٌ جَمِيل! +${n(gain)}`;
+          sfx('right');
+          document.querySelector('#wr-pts').textContent = `+${n(st.earned)}`;
+        } else {
+          st.streak = 0; fb.className = 'dx-feedback bad';
+          fb.textContent = r.recall < 0.5 ? 'لَمْ تُكْمِلْ كُلَّ الْحَرْف — اُرْسُمْ خُطُوطَهُ كَامِلَةً.' : 'الرَّسْمُ بَعِيدٌ عَنْ شَكْلِ الْحَرْف — اِبْدَأْ مِنْ أَعْلَى الْحَرْف.';
+          sfx('wrong');
+        }
+        const sp = document.querySelector('#wr-streak');
+        if (sp) { sp.textContent = `🔥 ${n(st.streak)}`; sp.classList.toggle('hot', st.streak >= 3); sp.classList.add('pop'); setTimeout(() => sp.classList.remove('pop'), 460); }
+        setTimeout(() => { st.i += 1; if (st.i >= idxs.length) finish(); else stage(); }, 2000);
+      };
+    }
+    function finish() {
+      const pct = st.score / idxs.length;
+      const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+      S.wrBest = Math.max(Number(S.wrBest) || 0, st.score);
+      S.wrStars = Math.max(Number(S.wrStars) || 0, stars);
+      save(); syncTop();
+      if (stars >= 2) sfx('win');
+      scr().innerHTML = `<div class="dx"><section class="dx-play dx-end">
+        <div class="dx-stars">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'lit' : ''}" style="animation-delay:${k * .18}s">★</span>`).join('')}</div>
+        <div class="dx-big">${n(st.score)} / ${n(idxs.length)}</div>
+        <div class="dx-badge">✦ رَبَحْتَ ${n(st.earned)} نُقْطَة</div>
+        <div class="dx-cta" style="justify-content:center">
+          <button class="dx-btn gold" id="wr-again">اِلْعَبْ مَرَّةً أُخْرَى</button>
+          <a class="dx-btn" href="#write">رُجُوعٌ</a>
+        </div>
+      </section></div>`;
+      document.querySelector('#wr-again').onclick = () => { sfx('tap'); writeGame(); };
+    }
+    stage();
+  }
+
+  const ROUTES = { studio, dict: dictHome, syl: sylHome, tashkeel: tashHome, keys: keyHome, write: writeHome };
   window.ABJAD_GAMES2 = ROUTES;
   const boot = () => { const r = (location.hash || '').slice(1); if (ROUTES[r]) ROUTES[r](); };
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);

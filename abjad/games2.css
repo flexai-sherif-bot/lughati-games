@@ -126,3 +126,8 @@
 .dx-hbtn{min-height:52px;min-width:58px;border-radius:14px;border:1px solid #6d7cc9;background:#1b2a5c;color:#ffd56a;
   font:700 24px/1 'Abjad Naskh',Arial;padding:6px 10px}
 .dx-hbtn:hover{border-color:#ffd56a;background:#243572}
+.dx-canvas-wrap{position:relative;display:grid;place-items:center;margin:6px auto;touch-action:none;user-select:none;
+  background:linear-gradient(170deg,#0e1840,#121d4b);border:1px solid #4b58a0;border-radius:22px;padding:8px;max-width:100%}
+.dx-canvas-wrap canvas{display:block;border-radius:16px;touch-action:none}
+.dx-canvas-wrap canvas#wr-ghostc{position:absolute;inset:8px;margin:auto;pointer-events:none}
+.dx-canvas-wrap canvas#wr-draw{cursor:crosshair;background:transparent}
