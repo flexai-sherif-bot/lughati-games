@@ -558,10 +558,11 @@
   var CSS = ''
     + '.sgtf-ov{position:fixed;inset:0;z-index:99999;background:rgba(8,12,30,.8);display:flex;align-items:center;justify-content:center;padding:14px}'
     + '.sgtf-panel{position:relative;background:#fff;border-radius:22px;max-width:640px;width:100%;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);direction:rtl;text-align:center;max-height:92vh;overflow:auto}'
-    + '.sgtf-h{font-size:15px;font-weight:900;color:#0f4c81;margin-bottom:4px}'
-    + '.sgtf-q{font-size:21px;font-weight:900;line-height:1.8;color:#12233d;margin:14px 0 18px}'
+    + '.sgtf-h{font-size:17px;font-weight:900;color:#0f4c81;margin-bottom:4px}'
+    + '.sgtf-spk{display:none;margin:2px auto 0;width:56px;height:56px;border-radius:50%;border:2px solid #0f4c81;background:#e8f1fb;font-size:24px;cursor:pointer}'
+    + '.sgtf-q{font-size:29px;font-weight:900;line-height:1.9;color:#12233d;margin:16px 0 20px}'
     + '.sgtf-b{display:flex;gap:12px;justify-content:center}'
-    + '.sgtf-b button{flex:1;min-height:66px;border-radius:16px;border:2px solid #cbd5e1;background:#f8fafc;font-size:21px;font-weight:900;cursor:pointer}'
+    + '.sgtf-b button{flex:1;min-height:84px;border-radius:18px;border:2px solid #cbd5e1;background:#f8fafc;font-size:30px;font-weight:900;cursor:pointer}'
     + '.sgtf-b button.yes{color:#0f172a;border-color:#94a3b8;background:#f8fafc}'
     + '.sgtf-b button.no{color:#0f172a;border-color:#94a3b8;background:#f8fafc}'
     + '.sgtf-b button:disabled{opacity:.55;cursor:default}'
@@ -601,9 +602,13 @@
     var b1 = document.createElement('button'); b1.className = 'yes'; b1.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c';
     var b2 = document.createElement('button'); b2.className = 'no'; b2.textContent = '\u062e\u064e\u0637\u064e\u0623\u064c';
     var bw = document.createElement('div'); bw.className = 'sgtf-b'; bw.appendChild(b1); bw.appendChild(b2);
+    var spk = document.createElement('button'); spk.className = 'sgtf-spk'; spk.textContent = '\uD83D\uDD0A'; spk.setAttribute('aria-label', '\u0627\u0633\u0645\u0639 \u0627\u0644\u0633\u0624\u0627\u0644');
+    var SLUG = location.pathname.split('/').filter(Boolean).pop();
+    spk.onclick = function () { try { var a = new Audio('/lughati-games/audio/tf/' + SLUG + '/q' + (i + 1) + '.mp3'); a.play(); } catch (e) {} };
+    fetch('/lughati-games/audio/tf/' + SLUG + '/q1.mp3', { method: 'HEAD' }).then(function (r) { if (r.ok) { spk.style.display = 'inline-block'; spk.dataset.ok = '1'; } }).catch(function () {});
     var fb = document.createElement('div'); fb.className = 'sgtf-fb';
     var next = document.createElement('button'); next.className = 'sgtf-next'; next.textContent = '\u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 \u0627\u0644\u062a\u0651\u064e\u0627\u0644\u064a'; next.style.display = 'none';
-    p.appendChild(h); p.appendChild(qEl); p.appendChild(bw); p.appendChild(fb); p.appendChild(next);
+    p.appendChild(h); p.appendChild(spk); p.appendChild(qEl); p.appendChild(bw); p.appendChild(fb); p.appendChild(next);
     document.body.appendChild(ov);
 
     function render() {
