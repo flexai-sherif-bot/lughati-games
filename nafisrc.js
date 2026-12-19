@@ -54,8 +54,9 @@
     x.textContent = it.t;
     var f = document.createElement('div');
     f.className = 'ns-f';
-    // عزل اتجاهي لأرقام الصفحات عشان تفضل بترتيبها (٢٧، ٢٨) مش معكوسة في سياق RTL
-    f.textContent = 'المصدر: كتاب لغتي — صفحة ' + '\u2066' + it.p + '\u2069';
+    // المدى «١٥١-١٥٦» بيتعرض معكوس في RTL، فنكتبه «١٥١ و١٥٦» + عزل اتجاهي
+    var pgs = String(it.p || '').replace(/([٠-٩]+)\s*-\s*([٠-٩]+)/g, '$1 و$2');
+    f.textContent = 'المصدر: كتاب لغتي — صفحة ' + '\u2066' + pgs + '\u2069';
     b.onclick = function () {
       if (x.hasAttribute('hidden')) { x.removeAttribute('hidden'); b.textContent = 'إخفاء النص'; }
       else { x.setAttribute('hidden', ''); b.textContent = 'إظهار النص'; }
