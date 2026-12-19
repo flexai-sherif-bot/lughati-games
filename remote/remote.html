@@ -69,6 +69,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     <div id="qt" class="empty">مستني الشاشة…</div>
     <div id="pg"></div>
   </div>
+  <div id="tabs" class="grid3" style="margin-bottom:10px"></div>
   <div class="grid">
     <button class="b" id="b-next"><span class="em">⏭</span>التَّالِي</button>
     <button class="b" id="b-audio"><span class="em">🔊</span>الصَّوْت</button>
@@ -143,6 +144,14 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     $('b-reveal').disabled = !(s.caps && s.caps.reveal);
     $('b-reset').disabled = !(s.caps && s.caps.reset);
     $('b-back').disabled = !(s.caps && s.caps.back);
+    var tw = $('tabs'); tw.innerHTML = '';
+    (s.tabs||[]).forEach(function(name, i){
+      var t = document.createElement('button');
+      t.className = 'b s';
+      t.textContent = name;
+      t.onclick = function(){ send({c:'tab', t:name}); };
+      tw.appendChild(t);
+    });
     var ex = $('extra'); ex.innerHTML = '';
     (s.buttons||[]).forEach(function(b){
       var el = document.createElement('button');

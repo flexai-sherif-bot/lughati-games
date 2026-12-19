@@ -62,6 +62,7 @@
         reset: !!(findBtn(/حصة جديدة|إنهاء اللعبة/)),
         back: openQ
       },
+      tabs: [].slice.call(document.querySelectorAll('.sg-tab')).filter(vis).map(function(t){ return t.innerText.trim().replace(/\s+/g,' ').slice(0,22); }),
       buttons: btns.slice(0, 28)
     };
   }
@@ -76,6 +77,14 @@
     tl[n - 1].click();
     cur = n;
     return true;
+  }
+
+  async function openTileRetry(n) {
+    for (var i = 0; i < 5; i++) {
+      if (openTile(n)) return true;
+      await sleep(350);
+    }
+    return false;
   }
 
   function overlay() { return document.querySelector('.sgtf-ov'); }
@@ -122,18 +131,18 @@
   async function run(c) {
     var r = 'ok';
     if (c.c === 'goto') {
-      if (openQish()) { doBack(); await sleep(450); }
-      if (!openTile(parseInt(c.n, 10))) r = 'no-tile';
+      if (openQish()) { doBack(); await sleep(500); }
+      if (!(await openTileRetry(parseInt(c.n, 10)))) r = 'no-tile';
     } else if (c.c === 'next') {
       var nb = findBtn(/السؤال التالي/);
       if (nb && nb.offsetParent !== null) nb.click();
       else {
-        if (openQish()) { doBack(); await sleep(450); }
-        if (!openTile(cur + 1)) r = 'no-next';
+        if (openQish()) { doBack(); await sleep(500); }
+        if (!(await openTileRetry(cur + 1))) r = 'no-next';
       }
     } else if (c.c === 'prev') {
-      if (openQish()) { doBack(); await sleep(450); }
-      if (!openTile(Math.max(1, cur - 1))) r = 'no-prev';
+      if (openQish()) { doBack(); await sleep(500); }
+      if (!(await openTileRetry(Math.max(1, cur - 1)))) r = 'no-prev';
     } else if (c.c === 'audio') {
       if (!doAudio()) r = 'no-audio';
     } else if (c.c === 'reveal') {
