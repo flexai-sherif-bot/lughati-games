@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050d20">
+<title>ريموت الفصل — الموبايل</title>
+<link rel="stylesheet" href="/lughati-games/fonts.css?v=1">
+<style>
+:root{--gold:#ffd84d;--gold2:#f0b429}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Tahoma,system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#0b2350,#050d20 60%);color:#eaf1ff}
+body{padding:12px 12px 26px}
+h1{font-size:19px;margin:6px 0 10px;text-align:center;color:var(--gold)}
+#entry{max-width:420px;margin:12vh auto 0;text-align:center}
+#entry p{font-size:14px;opacity:.85;line-height:1.8}
+#cin{width:100%;font-size:34px;letter-spacing:10px;text-align:center;padding:14px;border-radius:16px;border:2px solid rgba(255,216,77,.5);
+background:#0a1733;color:var(--gold);direction:ltr;font-family:Tahoma;text-transform:uppercase}
+#go{margin-top:14px;width:100%;padding:16px;font-size:20px;font-weight:900;border:0;border-radius:16px;font-family:inherit;
+background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 4px 0 #8a6200}
+#top{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;opacity:.9;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
+.dot.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.dot.wait{background:#ffc107;box-shadow:0 0 8px #ffc107}
+#code2{color:var(--gold);letter-spacing:2px;direction:ltr;font-weight:900}
+#card{background:#0a1733;border:1px solid rgba(255,216,77,.22);border-radius:16px;padding:11px 13px;margin-bottom:10px;min-height:74px}
+#qt{font-size:16px;line-height:1.85;font-weight:700}
+#qt.empty{opacity:.55;font-weight:400;font-size:14px}
+#pg{font-size:12px;opacity:.8;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.b{border:0;border-radius:16px;padding:20px 8px;font-family:inherit;font-size:19px;font-weight:900;cursor:pointer;
+background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 4px 0 #8a6200,0 8px 18px rgba(0,0,0,.35);line-height:1.3}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6200}
+.b.s{background:linear-gradient(180deg,#2a4b86,#183259);color:#eaf1ff;box-shadow:0 4px 0 #0d1d36;font-size:15px;padding:15px 6px}
+.b:disabled{opacity:.35;filter:grayscale(.6)}
+.b .em{display:block;font-size:24px;margin-bottom:2px}
+#jump{display:flex;gap:8px;margin-top:10px}
+#jn{flex:1;font-size:20px;text-align:center;padding:13px;border-radius:14px;border:2px solid rgba(255,216,77,.35);background:#0a1733;color:#fff;font-family:inherit}
+#jb{border:0;border-radius:14px;padding:0 20px;font-size:16px;font-weight:900;font-family:inherit;background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600}
+details{margin-top:14px;background:#0a1733;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+summary{font-size:14px;font-weight:800;color:var(--gold);cursor:pointer}
+#extra{margin-top:8px;max-height:44vh;overflow:auto}
+#extra button{display:block;width:100%;text-align:right;margin:6px 0;padding:13px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;
+background:#12224a;color:#eaf1ff;font-family:inherit;font-size:14px}
+#extra button:active{background:#1b3268}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0d1d36;border:1px solid var(--gold);color:var(--gold);
+padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="entry">
+  <h1>ريموت الفصل</h1>
+  <p>افتح الشاشة في الفصل، هيظهر عليها كود من ٦ حروف.<br>اكتبه هنا وتبقى إيدك على اللعبة.</p>
+  <input id="cin" inputmode="latin" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="ABC123">
+  <button id="go">اتَّصِلْ</button>
+</div>
+
+<div id="app" class="hide">
+  <div id="top">
+    <div class="dot wait" id="dot"></div>
+    <span id="stxt">بيدوّر على الشاشة…</span>
+    <span>·</span>
+    <span id="code2"></span>
+  </div>
+  <div id="card">
+    <div id="qt" class="empty">مستني الشاشة…</div>
+    <div id="pg"></div>
+  </div>
+  <div class="grid">
+    <button class="b" id="b-next"><span class="em">⏭</span>التَّالِي</button>
+    <button class="b" id="b-audio"><span class="em">🔊</span>الصَّوْت</button>
+    <button class="b" id="b-reveal"><span class="em">💡</span>الْحَلّ</button>
+    <button class="b" id="b-reset"><span class="em">🔄</span>تَصْفِير</button>
+  </div>
+  <div class="grid3">
+    <button class="b s" id="b-prev">السَّابِق</button>
+    <button class="b s" id="b-wheel">الدَّوْر 🎡</button>
+    <button class="b s" id="b-back">اللَّوْحَة</button>
+  </div>
+  <div id="jump">
+    <input id="jn" inputmode="numeric" placeholder="رقم السؤال">
+    <button id="jb">افتح</button>
+  </div>
+  <details id="more">
+    <summary>أزرار الشاشة (كل الألعاب)</summary>
+    <div id="extra"></div>
+  </details>
+</div>
+
+<div id="toast"></div>
+
+<script src="/lughati-games/remote/bus.js?v=1"></script>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.hash.replace(/^#/,''));
+  var code = (qs.get('c')||'').toUpperCase();
+  var bus = null, state = null, resetArm = 0;
+
+  function $(id){ return document.getElementById(id); }
+  function toast(t){
+    var el = $('toast'); el.textContent = t; el.classList.add('on');
+    clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('on'); }, 1600);
+  }
+
+  function connect(){
+    $('entry').classList.add('hide');
+    $('app').classList.remove('hide');
+    $('code2').textContent = code;
+    bus = LRBus({
+      code: code,
+      onStatus: function(s){
+        var dot = $('dot'), t = $('stxt');
+        if (s.indexOf('online')===0) { dot.className='dot on'; t.textContent='متصل'; }
+        else if (s==='connecting'||s==='reconnecting') { dot.className='dot wait'; t.textContent='بيتصل…'; }
+        else if (s==='offline') { dot.className='dot'; t.textContent='مفيش اتصال'; }
+      },
+      onMsg: function(m){
+        if (m.k==='state' && m.s) { state = m.s; render(); }
+        else if (m.k==='ack') { afterAck(m); }
+      }
+    });
+    setTimeout(function(){ bus.send({k:'hi'}); }, 600);
+    setTimeout(function(){ if(!state) toast('الشاشة لسه ما ردّتش — اتأكد إنها فاتحة بنفس الكود'); }, 7000);
+  }
+
+  function render(){
+    var s = state;
+    $('qt').textContent = s.q || (s.title ? 'اللوحة: ' + s.title : 'مستني الشاشة…');
+    $('qt').className = s.q ? '' : 'empty';
+    var pg = [];
+    if (s.progress) pg.push(s.progress);
+    if (s.cur) pg.push('سؤال ' + s.cur + (s.tiles? ' من ' + s.tiles : ''));
+    $('pg').textContent = pg.join(' · ');
+    $('b-audio').disabled = !(s.caps && s.caps.audio);
+    $('b-reveal').disabled = !(s.caps && s.caps.reveal);
+    $('b-reset').disabled = !(s.caps && s.caps.reset);
+    $('b-back').disabled = !(s.caps && s.caps.back);
+    var ex = $('extra'); ex.innerHTML = '';
+    (s.buttons||[]).forEach(function(b){
+      var el = document.createElement('button');
+      el.textContent = b.t;
+      el.onclick = function(){ send({c:'tap', id:b.id}); };
+      ex.appendChild(el);
+    });
+  }
+
+  function send(o){ if (!bus) return; bus.send(Object.assign({k:'cmd'}, o)); }
+
+  function afterAck(m){
+    if (m.c==='audio' && m.r==='no-audio') toast('مفيش صوت في السؤال ده');
+    else if (m.c==='reveal' && m.r==='no-reveal') toast('مفيش زر حل في السؤال ده');
+    else if (m.c==='next' && m.r==='no-next') toast('خلصت الأسئلة');
+    else if (m.c==='reset') {
+      if (m.r==='reset') toast('اتصفّرت الحصة');
+      else if (m.r==='ended') toast('اللعبة خلصت — دوّس تَصْفِير تاني');
+      else toast('مفيش حاجة تتصفّر دلوقتي');
+    }
+  }
+
+  $('go').onclick = function(){
+    var v = ($('cin').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if (v.length < 4) { toast('الكود ٦ حروف'); return; }
+    code = v; location.hash = 'c=' + code; connect();
+  };
+  $('cin').addEventListener('keydown', function(e){ if (e.key==='Enter') $('go').click(); });
+
+  $('b-next').onclick = function(){ send({c:'next'}); };
+  $('b-audio').onclick = function(){ send({c:'audio'}); };
+  $('b-reveal').onclick = function(){ send({c:'reveal'}); };
+  $('b-prev').onclick = function(){ send({c:'prev'}); };
+  $('b-wheel').onclick = function(){ send({c:'wheel'}); };
+  $('b-back').onclick = function(){ send({c:'back'}); };
+  $('b-reset').onclick = function(){
+    var now = Date.now();
+    if (now - resetArm < 4000) { resetArm = 0; send({c:'reset'}); }
+    else { resetArm = now; toast('دوّس تاني خلال ٤ ثواني لو متأكد من التصفير'); }
+  };
+  $('jb').onclick = function(){
+    var n = parseInt(($('jn').value||'').replace(/[^0-9٠-٩]/g,''), 10);
+    if (!n) { toast('اكتب رقم السؤال'); return; }
+    send({c:'goto', n:n});
+    $('jn').value = '';
+  };
+
+  if (/^[A-Z0-9]{4,8}$/.test(code)) connect();
+})();
+</script>
+</body>
+</html>

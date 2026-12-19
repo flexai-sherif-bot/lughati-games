@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ريموت الفصل — ألعاب لغتي الجميلة</title>
+<link rel="stylesheet" href="/lughati-games/fonts.css?v=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,system-ui,sans-serif;color:#eaf1ff;
+background:radial-gradient(120% 70% at 50% 0%,#0d2a5e,#050d20 65%)}
+body{padding:26px 16px 40px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;color:#ffd84d;text-align:center}
+.sub{text-align:center;opacity:.82;font-size:14px;line-height:1.9;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:#0a1733;border:1px solid rgba(255,216,77,.25);border-radius:20px;padding:20px 16px;
+box-shadow:0 10px 26px rgba(0,0,0,.35)}
+a.card:hover{border-color:#ffd84d}
+.card .em{font-size:34px;display:block;margin-bottom:8px}
+.card b{display:block;font-size:18px;color:#ffd84d;margin-bottom:6px}
+.card span.d{font-size:13px;opacity:.85;line-height:1.8}
+.pick{margin-top:20px;background:#0a1733;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+.pick label{font-size:13px;opacity:.85;display:block;margin-bottom:8px}
+.pick input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,216,77,.3);background:#081229;color:#fff;font-family:inherit;direction:ltr;text-align:center}
+.pick .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pick button{border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;cursor:pointer}
+.hint{margin-top:16px;font-size:13px;line-height:2;opacity:.8}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ريموت الفصل</h1>
+  <div class="sub">اللعبة على شاشة الفصل، وإيدك على الموبايل: تختار السؤال اللي بعده، تشغّل الصوت، تعرض الحل، وتصفّر الحصة.</div>
+
+  <div class="cards">
+    <a class="card" href="#" id="a-screen">
+      <span class="em">🖥️</span>
+      <b>الشاشة</b>
+      <span class="d">افتحها على شاشة الفصل. هتطلع لك لعبة الدرس وكود من ٦ حروف.</span>
+    </a>
+    <a class="card" href="#" id="a-remote">
+      <span class="em">📱</span>
+      <b>الموبايل</b>
+      <span class="d">افتحها على موبايلك واكتب الكود اللي على الشاشة. تبقى ريموت.</span>
+    </a>
+  </div>
+
+  <div class="pick">
+    <label>الدرس (اسم الصفحة في الموقع)</label>
+    <input id="slug" value="g3-s2-u8-l1" spellcheck="false">
+    <div class="row">
+      <button id="open">افتح الشاشة على الدرس ده</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    الطريقة: افتح الشاشة الأول ← هتلاقي كود كبير فوق ← افتح الموبايل واكتب نفس الكود ← خلاص، كل زرار في الموبايل بيتنفّذ على الشاشة.<br>
+    الشاشة كمان فيها أزرار صغيرة فوق لو الموبايل فصل.
+  </div>
+</div>
+
+<script>
+(function(){
+  var slug = function(){ return (document.getElementById('slug').value||'g3-s2-u8-l1').trim().replace(/^\/+|\/+$/g,''); };
+  document.getElementById('a-screen').href = 'screen.html#g=' + encodeURIComponent(slug());
+  document.getElementById('a-remote').href = 'remote.html';
+  document.getElementById('open').onclick = function(){ location.href = 'screen.html#g=' + encodeURIComponent(slug()); };
+  document.getElementById('slug').addEventListener('input', function(){
+    document.getElementById('a-screen').href = 'screen.html#g=' + encodeURIComponent(slug());
+  });
+})();
+</script>
+</body>
+</html>

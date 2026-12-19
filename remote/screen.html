@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ريموت الفصل — الشاشة</title>
+<link rel="stylesheet" href="/lughati-games/fonts.css?v=1">
+<style>
+:root{--gold:#ffd84d;--gold2:#f0b429;--ink:#061229}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Tahoma,system-ui,sans-serif;background:#050d20;color:#eaf1ff}
+#bar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:linear-gradient(180deg,#0a1c3d,#071430);border-bottom:2px solid rgba(255,216,77,.25);flex-wrap:wrap}
+#code{font-size:30px;font-weight:900;letter-spacing:5px;color:var(--gold);text-shadow:0 2px 0 #7a5200;direction:ltr;font-family:Tahoma}
+#codelab{font-size:12px;opacity:.75}
+.dot{width:11px;height:11px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 10px #ff5a5a}
+.dot.on{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.dot.wait{background:#ffc107;box-shadow:0 0 10px #ffc107}
+#st{font-size:13px;opacity:.85}
+#st b{color:var(--gold)}
+.mbtn{border:0;border-radius:14px;padding:11px 16px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;
+background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3px 0 #8a6200,0 6px 14px rgba(0,0,0,.35)}
+.mbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6200}
+.mbtn.alt{background:linear-gradient(180deg,#2a4b86,#183259);color:#eaf1ff;box-shadow:0 3px 0 #0d1d36}
+#spacer{flex:1}
+#stage{position:absolute;inset:0;top:0;border:0;width:100%;height:100%;background:#050d20}
+#wrap{position:absolute;top:var(--h,74px);left:0;right:0;bottom:0}
+#hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:17px;line-height:1.9;color:#cfe0ff;background:#050d20}
+#hint .box{max-width:560px}
+#hint code{background:#12224a;padding:3px 8px;border-radius:8px;color:var(--gold);direction:ltr;display:inline-block}
+.hide{display:none!important}
+@media (max-width:760px){
+  #code{font-size:22px;letter-spacing:3px}
+  .mbtn{padding:9px 12px;font-size:14px}
+  #bar{gap:9px;padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<div id="bar">
+  <div>
+    <div id="codelab">كود الريموت</div>
+    <div id="code">------</div>
+  </div>
+  <div class="dot wait" id="dot"></div>
+  <div id="st">جارٍ التحضير…</div>
+  <div id="spacer"></div>
+  <button class="mbtn" id="b-next">التَّالِي ⏭</button>
+  <button class="mbtn" id="b-audio">الصَّوْت 🔊</button>
+  <button class="mbtn" id="b-reveal">الْحَلّ 💡</button>
+  <button class="mbtn alt" id="b-back">اللَّوْحَة ⬅</button>
+  <button class="mbtn alt" id="b-full">⛶</button>
+</div>
+<div id="wrap"><iframe id="stage" src="about:blank" allow="autoplay; fullscreen"></iframe></div>
+
+<script src="/lughati-games/remote/bus.js?v=1"></script>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.hash.replace(/^#/,''));
+  var game = qs.get('g') || 'g3-s2-u8-l1';
+  var code = (qs.get('c') || '').toUpperCase();
+  if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+    var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; code='';
+    for (var i=0;i<6;i++) code += A[Math.floor(Math.random()*A.length)];
+    location.hash = 'c='+code+'&g='+game;
+  }
+  document.getElementById('code').textContent = code;
+
+  var frame = document.getElementById('stage');
+  var dot = document.getElementById('dot'), st = document.getElementById('st');
+  frame.src = '/lughati-games/' + game.replace(/^\/+|\/+$/g,'') + '/';
+
+  var lastState = null, lastSent = '';
+  function setStatus(kind, text){
+    dot.className = 'dot ' + (kind==='on'?'on':kind==='wait'?'wait':'');
+    st.innerHTML = text;
+  }
+
+  var bus = LRBus({
+    code: code,
+    onStatus: function(s){
+      if (s==='online:') return;
+      if (s.indexOf('online')===0) setStatus('on','متصل — الريموت شغّال');
+      else if (s==='connecting') setStatus('wait','بيجهّز الاتصال…');
+      else if (s==='reconnecting') setStatus('wait','بيعيد الاتصال…');
+      else if (s==='offline') setStatus('','مفيش اتصال — الشاشة شغالة لوحدها');
+    },
+    onMsg: function(m){
+      if (m.k==='cmd') { toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t}); }
+      else if (m.k==='hi') { sendState(true); }
+    }
+  });
+
+  function toFrame(msg){ try { frame.contentWindow.postMessage(msg,'*'); } catch(e){} }
+
+  function sendState(force){
+    if (!lastState) return;
+    var s = JSON.stringify(lastState);
+    if (!force && s === lastSent) return;
+    lastSent = s;
+    bus.send({k:'state', s: lastState});
+  }
+
+  window.addEventListener('message', function(ev){
+    var d = ev.data || {};
+    if (d.__lr === 'state' && d.s) {
+      lastState = d.s;
+      sendState(false);
+      var t = d.s.title || '';
+      setStatus(bus.online()?'on':'wait', (bus.online()?'متصل — ':'') + 'شغّال على: <b>' + t.slice(0,42) + '</b>');
+    } else if (d.__lr === 'ack') {
+      bus.send({k:'ack', c:d.c, r:d.r});
+    }
+  });
+
+  var tries = 0;
+  function inject(){
+    tries++;
+    try {
+      var doc = frame.contentDocument;
+      if (!doc) return;
+      if (doc.defaultView && doc.defaultView.__LRB) return;
+      var s = doc.createElement('script');
+      s.src = '/lughati-games/remote/bridge.js?v=1';
+      (doc.head || doc.documentElement).appendChild(s);
+    } catch(e){}
+  }
+  frame.addEventListener('load', function(){ setTimeout(inject, 300); setTimeout(inject, 1500); });
+  setInterval(inject, 2500);
+
+  document.getElementById('b-next').onclick = function(){ toFrame({__lr:'cmd',c:'next'}); };
+  document.getElementById('b-audio').onclick = function(){ toFrame({__lr:'cmd',c:'audio'}); };
+  document.getElementById('b-reveal').onclick = function(){ toFrame({__lr:'cmd',c:'reveal'}); };
+  document.getElementById('b-back').onclick = function(){ toFrame({__lr:'cmd',c:'back'}); };
+  document.getElementById('b-full').onclick = function(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  };
+
+  setInterval(function(){ sendState(false); }, 4000);
+  bus.send({k:'hi'});
+})();
+</script>
+</body>
+</html>
