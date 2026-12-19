@@ -91,7 +91,7 @@
     const tiles = [
       { h: '#dict', ic: '✎', t: 'الْإِمْلَاءُ الْمَسْمُوع', d: 'اِسْمَعِ الْكَلِمَةَ أَوِ الْجُمْلَةَ وَاخْتَرِ الْكِتَابَةَ الصَّحِيحَة.', on: true, tag: '٦٠ كَلِمَة · ٤٠ جُمْلَة' },
       { h: '#syl', ic: '◍', t: 'الْمَقَاطِعُ الصَّوْتِيَّة', d: 'اِسْمَعِ الْمَقْطَعَ وَاخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهِ.', on: true, tag: '١٤٧ مَقْطَعًا' },
-      { h: '#', ic: 'َ', t: 'التَّشْكِيل', d: 'ضَعِ الْحَرَكَةَ الصَّحِيحَةَ عَلَى حُرُوفِ الْكَلِمَة.', on: false, tag: 'قَرِيبًا' },
+      { h: '#tashkeel', ic: 'َ', t: 'التَّشْكِيل', d: 'اِسْمَعِ الْكَلِمَةَ وَاخْتَرْ شَكْلَهَا الصَّحِيحَ بِالْحَرَكَات.', on: true, tag: '٦٠ كَلِمَة' },
       { h: '#', ic: '✍', t: 'الْكِتَابَةُ عَلَى الشَّاشَة', d: 'اُرْسُمْ حُرُوفَ الْكَلِمَةِ بِإِصْبَعِكَ فَوْقَ النَّمُوذَج.', on: false, tag: 'قَرِيبًا' },
       { h: '#', ic: '⌨', t: 'الْإِمْلَاءُ بِالْكِيبُورْد', d: 'اِسْمَعِ الْكَلِمَةَ وَاكْتُبْهَا بِنَفْسِكَ.', on: false, tag: 'قَرِيبًا' }
     ];
@@ -318,7 +318,121 @@
     stage();
   }
 
-  const ROUTES = { studio, dict: dictHome, syl: sylHome };
+
+  /* ---------- لعبة ٣: التشكيل ---------- */
+  const SHORT = ['َ', 'ُ', 'ِ'];
+  const MARKSET = ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'];
+  function variants(word, k) {
+    const chars = [...word];
+    const slots = chars.map((c, i) => (SHORT.includes(c) ? i : -1)).filter(i => i >= 0);
+    const out = new Set();
+    let guard = 0;
+    while (out.size < k && guard < 80) {
+      guard += 1;
+      if (!slots.length) break;
+      const i = pick(slots);
+      const alt = pick(SHORT.filter(x => x !== chars[i]));
+      const copy = [...chars]; copy[i] = alt;
+      const w = copy.join('');
+      if (w !== word) out.add(w);
+    }
+    return [...out];
+  }
+  const tashItems = DICT.words.filter(x => variants(x.word, 2).length >= 2);
+  const bareWord = w => w.split('').filter(c => !MARKSET.includes(c)).join('');
+
+  function tashHome() {
+    const best = Number(S.tashBest) || 0, stars = Number(S.tashStars) || 0;
+    scr().innerHTML = `<div class="dx">
+      ${hero('اللَّعِبَةُ الثَّالِثَة', 'التَّشْكِيل', '',
+        'اِسْمَعِ الْكَلِمَةَ ثُمَّ اخْتَرِ الشَّكْلَ الصَّحِيحَ لِحُرُوفِهَا. الحَرَكَاتُ هِيَ رُوحُ الْكَلِمَة: بِهَا نَعْرِفُ كَيْفَ نَقْرَؤُهَا.',
+        `<div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
+         <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
+         <div class="dx-stat"><b>${n(tashItems.length)}</b><span>كَلِمَةً</span></div>`,
+        `<button class="dx-btn gold" id="th-start">اِبْدَأِ الْجَوْلَةَ · ١٠ أَسْئِلَة</button><a class="dx-btn" href="#studio">رُجُوعٌ لِلْوِرْشَة</a>`)}
+    </div>`;
+    document.querySelector('#th-start').onclick = () => { sfx('tap'); tashGame(); };
+  }
+
+  function tashGame() {
+    const pool = shuffle(tashItems).slice(0, 10);
+    const st = { i: 0, score: 0, streak: 0, streakBest: 0, earned: 0 };
+    function stage() {
+      const it = pool[st.i];
+      const opts = shuffle([it.word, ...variants(it.word, 2)]);
+      scr().innerHTML = `<div class="dx"><section class="dx-play">
+        <div class="dx-bar">
+          <span class="dx-pill">سُؤَال ${n(st.i + 1)} / ${n(pool.length)}</span>
+          <span class="dx-pill" id="th-streak">🔥 ${n(st.streak)}</span>
+          <span class="dx-pill" id="th-pts">+${n(st.earned)}</span>
+        </div>
+        <div class="dx-prog"><i style="width:${Math.round((st.i / pool.length) * 100)}%"></i></div>
+        <div class="dx-speaker-zone">
+          <button class="dx-spk" id="th-spk" aria-label="اِسْمَعِ الْكَلِمَة">${SPK}</button>
+          <div class="dx-waves" id="th-waves"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="dx-hintline" id="th-snd">اِسْمَعِ الْكَلِمَةَ ثُمَّ اخْتَرْ شَكْلَهَا</div>
+        </div>
+        <div class="dx-bare">${bareWord(it.word)}</div>
+        <div class="dx-opts dx-opts3" id="th-opts">
+          ${opts.map(o => `<button class="dx-opt dx-word" data-v="${o}"><span class="mark">✓</span>${o}</button>`).join('')}
+        </div>
+        <div class="dx-feedback" id="th-fb"></div>
+      </section></div>`;
+      const spk = document.querySelector('#th-spk'), waves = document.querySelector('#th-waves'), snd = document.querySelector('#th-snd');
+      const playIt = () => play(`audio/dict/${it.id}.mp3`, (on, err) => {
+        spk.classList.toggle('on', !!on); waves.classList.toggle('on', !!on);
+        snd.textContent = err ? 'الصَّوْتُ لَمْ يَصِلْ بَعْد' : (on ? 'جَارِي السَّمَاع…' : 'اِضْغَطْ لِلسَّمَاع مَرَّةً أُخْرَى');
+      });
+      spk.onclick = () => { sfx('tap'); playIt(); };
+      setTimeout(playIt, 120);
+      let locked = false;
+      document.querySelectorAll('.dx-opt').forEach(b => {
+        b.onclick = () => {
+          if (locked) return; locked = true;
+          const ok = b.dataset.v === it.word;
+          document.querySelectorAll('.dx-opt').forEach(x => {
+            x.disabled = true;
+            if (x.dataset.v === it.word) { x.classList.add('ok'); x.querySelector('.mark').textContent = '✓'; }
+            if (x === b && !ok) { x.classList.add('bad'); x.querySelector('.mark').textContent = '✕'; }
+          });
+          const fb = document.querySelector('#th-fb');
+          if (ok) {
+            st.score += 1; st.streak += 1; st.streakBest = Math.max(st.streakBest, st.streak);
+            const bonus = st.streak >= 3 ? 3 : 0, gain = 5 + bonus;
+            st.earned += gain; addPoints(gain);
+            fb.className = 'dx-feedback good';
+            fb.textContent = bonus ? `أَحْسَنْتَ! سِلْسِلَةٌ ×${n(st.streak)} · +${n(gain)}` : `أَحْسَنْتَ! +${n(gain)}`;
+            sfx(st.streak >= 3 ? 'streak' : 'right');
+            const p = document.querySelector('#th-pts'); if (p) p.textContent = `+${n(st.earned)}`;
+          } else { st.streak = 0; fb.className = 'dx-feedback bad'; fb.textContent = `الصَّحِيحُ: ${it.word}`; sfx('wrong'); }
+          const sp = document.querySelector('#th-streak');
+          if (sp) { sp.textContent = `🔥 ${n(st.streak)}`; sp.classList.toggle('hot', st.streak >= 3); sp.classList.add('pop'); setTimeout(() => sp.classList.remove('pop'), 460); }
+          setTimeout(() => { st.i += 1; if (st.i >= pool.length) finish(); else stage(); }, 1700);
+        };
+      });
+    }
+    function finish() {
+      const pct = st.score / pool.length;
+      const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+      S.tashBest = Math.max(Number(S.tashBest) || 0, st.score);
+      S.tashStars = Math.max(Number(S.tashStars) || 0, stars);
+      save(); syncTop();
+      if (stars >= 2) sfx('win');
+      scr().innerHTML = `<div class="dx"><section class="dx-play dx-end">
+        <div class="dx-stars">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'lit' : ''}" style="animation-delay:${k * .18}s">★</span>`).join('')}</div>
+        <div class="dx-big">${n(st.score)} / ${n(pool.length)}</div>
+        <div class="dx-badge">✦ رَبَحْتَ ${n(st.earned)} نُقْطَة</div>
+        <div class="dx-cta" style="justify-content:center">
+          <button class="dx-btn gold" id="th-again">اِلْعَبْ مَرَّةً أُخْرَى</button>
+          <a class="dx-btn" href="#tashkeel">رُجُوعٌ</a>
+        </div>
+      </section></div>`;
+      document.querySelector('#th-again').onclick = () => { sfx('tap'); tashGame(); };
+    }
+    stage();
+  }
+
+  const ROUTES = { studio, dict: dictHome, syl: sylHome, tashkeel: tashHome };
   window.ABJAD_GAMES2 = ROUTES;
   const boot = () => { const r = (location.hash || '').slice(1); if (ROUTES[r]) ROUTES[r](); };
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
