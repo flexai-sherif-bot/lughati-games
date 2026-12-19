@@ -162,11 +162,11 @@ footer .fa{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-siz
   /* على الموبايل: مفيش خلفية CSS خالص — صورة <img> حقيقية في هيرو ظاهر */
   .bg{display:none}
   body{background:linear-gradient(160deg,#04122f 0%,#0a2a6b 45%,#061a44 75%,#030f26 100%);background-attachment:scroll}
-  .mhero{display:block;position:relative;margin:10px calc(var(--pad) * -1) 0;height:42vh;min-height:300px;max-height:440px;
+  .mhero{display:block;position:relative;margin:10px calc(var(--pad) * -1) 0;aspect-ratio:4/5;min-height:300px;max-height:52vh;
     overflow:hidden;border-radius:0 0 26px 26px;border-bottom:2px solid rgba(255,216,77,.55);
     box-shadow:0 16px 40px rgba(0,0,0,.55)}
   .mhero picture,.mhero img{display:block;width:100%;height:100%}
-  .mhero img{object-fit:cover;object-position:center 20%}
+  .mhero img{object-fit:cover;object-position:center center}
   .mhero::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(3,12,38,.45) 0%,rgba(3,12,38,.05) 26%,rgba(3,12,38,.10) 62%,rgba(3,12,38,.70) 100%)}
   main{gap:12px;padding-top:12px}
@@ -176,7 +176,7 @@ footer .fa{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-siz
 }
 @media(max-width:420px){
   .wrap{--pad:12px;padding:10px var(--pad) 14px}
-  .mhero{height:40vh;min-height:280px}
+  .mhero{min-height:270px;max-height:48vh}
 }
 @media(prefers-reduced-motion:reduce){
   body::before,h1.calli .l1,h1.calli .l2{animation:none}
@@ -199,8 +199,8 @@ footer .fa{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-siz
   <main>
     <div class="mhero">
       <picture>
-        <source srcset="../img/nafis-bg-mobile.webp?v=3" type="image/webp">
-        <img src="../img/nafis-bg-mobile.jpg?v=3" alt="أ/ شريف الدمرداش في مكتبته" width="1080" height="1920" fetchpriority="high" decoding="async">
+        <source srcset="../img/hero-face-mobile.webp?v=1" type="image/webp">
+        <img src="../img/hero-face-mobile.jpg?v=1" alt="أ/ شريف الدمرداش في مكتبته" width="900" height="1125" fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="hero">
