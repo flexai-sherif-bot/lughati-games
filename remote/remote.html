@@ -122,8 +122,13 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
         else if (m.k==='ack') { afterAck(m); }
       }
     });
-    setTimeout(function(){ bus.send({k:'hi'}); }, 600);
-    setTimeout(function(){ if(!state) toast('الشاشة لسه ما ردّتش — اتأكد إنها فاتحة بنفس الكود'); }, 7000);
+    var tries = 0;
+    var helloTimer = setInterval(function(){
+      if (state || tries > 8) { clearInterval(helloTimer); return; }
+      tries++;
+      bus.send({k:'hi'});
+    }, 2200);
+    setTimeout(function(){ if(!state) toast('الشاشة لسه ما ردّتش — اتأكد إنها فاتحة بنفس الكود'); }, 9000);
   }
 
   function render(){

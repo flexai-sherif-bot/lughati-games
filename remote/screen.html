@@ -79,7 +79,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     code: code,
     onStatus: function(s){
       if (s==='online:') return;
-      if (s.indexOf('online')===0) setStatus('on','متصل — الريموت شغّال');
+      if (s.indexOf('online')===0) { setStatus('on','متصل — الريموت شغّال'); setTimeout(function(){ sendState(true); }, 400); }
       else if (s==='connecting') setStatus('wait','بيجهّز الاتصال…');
       else if (s==='reconnecting') setStatus('wait','بيعيد الاتصال…');
       else if (s==='offline') setStatus('','مفيش اتصال — الشاشة شغالة لوحدها');
@@ -96,8 +96,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     if (!lastState) return;
     var s = JSON.stringify(lastState);
     if (!force && s === lastSent) return;
-    lastSent = s;
-    bus.send({k:'state', s: lastState});
+    if (bus.send({k:'state', s: lastState})) lastSent = s;
   }
 
   window.addEventListener('message', function(ev){
@@ -136,7 +135,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     else document.documentElement.requestFullscreen();
   };
 
-  setInterval(function(){ sendState(false); }, 4000);
+  setInterval(function(){ sendState(true); }, 5000);
   bus.send({k:'hi'});
 })();
 </script>
