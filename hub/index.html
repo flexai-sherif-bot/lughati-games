@@ -40,17 +40,26 @@ body::before{content:"";position:fixed;inset:-20% -20%;z-index:0;pointer-events:
   box-shadow:0 18px 44px rgba(2,8,24,.55),inset 0 1px 0 rgba(255,246,201,.22)}
 
 .mhero{display:none}
-header{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);flex-wrap:wrap;justify-content:center;
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(8px,1.3vw,20px);
   padding:clamp(9px,1vw,14px) clamp(12px,1.6vw,22px);border-radius:22px}
+.mark{grid-column:1;grid-row:1;justify-self:start}
+.hd-txt{grid-column:2;grid-row:1}
+header img.logo{grid-column:3;grid-row:1;justify-self:end}
 header img.logo{height:clamp(44px,4.4vw,62px);width:auto;background:#fff;border-radius:12px;padding:4px 6px}
 .hd-txt{text-align:center;line-height:1.6}
 .hd-k{display:block;font-size:clamp(11px,1vw,15px);font-weight:800;color:#ffe9a8;line-height:1.6}
-.hd-s{display:block;font-size:clamp(15px,1.7vw,26px);font-weight:900;color:#fff;line-height:1.5}
-.hd-badge{padding:clamp(6px,0.7vw,11px) clamp(13px,1.3vw,20px);border-radius:16px;
-  background:linear-gradient(180deg,#ffd84d,#e0a800);color:#3a2400;font-weight:900;
-  font-size:clamp(12px,1.15vw,18px);box-shadow:0 6px 16px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;align-items:center;line-height:1.35}
-.hd-badge small{font-size:clamp(10px,0.9vw,13px);font-weight:800;opacity:.85}
+.hd-s{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(17px,1.95vw,31px);line-height:1.6;
+  background:linear-gradient(180deg,#fffdf0 0%,#ffe98a 32%,#ffd84d 58%,#e0a800 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+/* اللوجو المعتمد: كلمة «الدمرداش» بخط الرقعة بنفس تدرّج غلاف لغتي */
+.mark{display:flex;flex-direction:column;align-items:center;line-height:1.05;padding:0 4px;flex:0 0 auto}
+.mark .mk1{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(26px,3.2vw,48px);
+  background:linear-gradient(180deg,#fffdf0 0%,#ffe98a 28%,#ffd84d 52%,#ffb703 78%,#c98200 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+  filter:drop-shadow(0 2px 0 rgba(122,79,0,.5)) drop-shadow(0 8px 18px rgba(255,183,3,.35))}
+.mark .mk2{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(11px,1.05vw,16px);
+  color:#ffe9a8;margin-top:2px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 
 main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:10px}
 
@@ -107,13 +116,16 @@ h1.calli .l1,h1.calli .l2{
   box-shadow:0 8px 20px rgba(224,168,0,.38),inset 0 1px 0 rgba(255,255,255,.65);min-height:48px}
 
 footer{position:relative;z-index:2;margin-top:14px;padding:12px;text-align:center;line-height:1.7}
-footer .fa{display:block;font-size:clamp(12px,1.05vw,16px);font-weight:900;color:#ffd84d;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+footer .fa{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(14px,1.25vw,21px);
+  background:linear-gradient(180deg,#fff8e2 0%,#ffd84d 50%,#e0a800 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))}
 
 /* ===== الشاشة التفاعلية والكمبيوتر الكبير ===== */
 @media(min-width:1500px){
   .wrap{max-width:1480px}
   .panel{max-width:760px}
-  .hd-k{font-size:16px}.hd-s{font-size:28px}.hd-badge{font-size:19px}.hd-badge small{font-size:14px}
+  .hd-k{font-size:16px}.hd-s{font-size:31px}.mark .mk1{font-size:52px}.mark .mk2{font-size:17px}
   .card p{font-size:17px}
   .card .btn{font-size:21px;padding:17px}
   footer .fa{font-size:17px}
@@ -138,12 +150,15 @@ footer .fa{display:block;font-size:clamp(12px,1.05vw,16px);font-weight:900;color
 }
 /* ===== الموبايل: صورة موبايل مرسومة + العنوان تحت وشه ===== */
 @media(max-width:820px){
-  header{padding:8px 10px;gap:8px;border-radius:18px}
-  header img.logo{height:36px;border-radius:9px;padding:3px 4px}
+  header{grid-template-columns:auto 1fr;gap:5px 8px;padding:9px 10px;border-radius:18px}
+  .mark{grid-column:1;grid-row:1;justify-self:start}
+  header img.logo{grid-column:2;grid-row:1;justify-self:end;height:34px;border-radius:9px;padding:3px 4px}
+  .hd-txt{grid-column:1/-1;grid-row:2}
   .hd-k{font-size:10px}
   .hd-s{font-size:14.5px}
-  .hd-badge{padding:5px 12px;border-radius:12px;font-size:11.5px}
-  .hd-badge small{font-size:9.5px}
+  .mark .mk1{font-size:34px}
+  .mark .mk2{font-size:11px}
+  .hd-s{font-size:16px}
   /* على الموبايل: مفيش خلفية CSS خالص — صورة <img> حقيقية في هيرو ظاهر */
   .bg{display:none}
   body{background:linear-gradient(160deg,#04122f 0%,#0a2a6b 45%,#061a44 75%,#030f26 100%);background-attachment:scroll}
@@ -178,7 +193,7 @@ footer .fa{display:block;font-size:clamp(12px,1.05vw,16px);font-weight:900;color
       <span class="hd-k">الْمَمْلَكَةُ الْعَرَبِيَّةُ السَّعُودِيَّةُ · مَدَارِسُ ابْنِ رُشْدٍ بِالْمَهْدِيَّةِ</span>
       <span class="hd-s">أُسْتَاذُ اللُّغَةِ: شَرِيفُ الدِّمِرْدَاشِ</span>
     </div>
-    <div class="hd-badge"><span>الدِّمِرْدَاش</span><small>لُغَتِي الْجَمِيلَة</small></div>
+    <div class="mark" aria-label="الدِّمِرْدَاش — لُغَتِي الْجَمِيلَة"><span class="mk1">الدِّمِرْدَاش</span><span class="mk2">لُغَتِي الْجَمِيلَة</span></div>
   </header>
 
   <main>
