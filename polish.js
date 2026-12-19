@@ -572,6 +572,7 @@
     + '.sgtf-x{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:0;background:#e2e8f0;font-size:18px;font-weight:900;cursor:pointer}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); }); }
   function play(name) {
     try { var a = new Audio('/lughati-games/sounds/' + name + '.mp3'); a.volume = .95; a.play(); } catch (e) {}
   }
@@ -615,6 +616,8 @@
     function answer(chosen) {
       var q = items[i], correct = q.options[q.answer], ok = (chosen === correct);
       b1.disabled = true; b2.disabled = true;
+      var bset = [[items[i].options[0], b1], [items[i].options[1], b2]];
+      bset.forEach(function (pr) { if (pr[0] === correct) { pr[1].style.borderColor = '#0b7a3b'; pr[1].style.background = '#dcfce7'; } else if (pr[0] === chosen) { pr[1].style.borderColor = '#b91c1c'; pr[1].style.background = '#fee2e2'; } });
       if (ok) { score += 1; fb.className = 'sgtf-fb sgtf-ok'; fb.textContent = '\u062c\u064e\u0648\u064e\u0627\u0628\u064c \u0635\u064e\u062d\u0650\u064a\u062d\u064c'; play('cheer'); }
       else { fb.className = 'sgtf-fb sgtf-bad'; fb.textContent = '\u0627\u0644\u0625\u0650\u062c\u064e\u0627\u0628\u064e\u0629\u064f \u0627\u0644\u0635\u0651\u064e\u062d\u0650\u064a\u062d\u064e\u0629\u064f: ' + correct; play('sad'); }
       if (q.why) { var w = document.createElement('div'); w.className = 'sgtf-why'; w.textContent = q.why; fb.appendChild(w); }
@@ -626,7 +629,7 @@
       i += 1;
       if (i >= items.length) {
         h.textContent = '\u0627\u0646\u062a\u0647\u064e\u062a\u0650 \u0627\u0644\u0644\u0651\u064e\u0639\u0628\u0629';
-        qEl.textContent = '\u0646\u064e\u062a\u0650\u064a\u062c\u064e\u062a\u064f\u0643: ' + score + ' \u0645\u0650\u0646\u0652 ' + items.length;
+        qEl.textContent = '\u0646\u064e\u062a\u0650\u064a\u062c\u064e\u062a\u064f\u0643: ' + ar(score) + ' \u0645\u0650\u0646\u0652 ' + ar(items.length);
         bw.style.display = 'none'; next.style.display = 'none'; fb.textContent = '';
         play('champ_intro');
         var again = document.createElement('button'); again.className = 'sgtf-next'; again.textContent = '\u0627\u0644\u0639\u064e\u0628\u0652 \u0645\u064e\u0631\u0651\u064e\u0629\u064b \u0623\u064f\u062e\u0631\u0649';
