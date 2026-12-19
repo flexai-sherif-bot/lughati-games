@@ -578,13 +578,20 @@
   function play(name) {
     try { var a = new Audio('/lughati-games/sounds/' + name + '.mp3'); a.volume = .95; a.play(); } catch (e) {}
   }
+  function indexMap() {
+    var src = (window.LESSON_SRC && window.LESSON_SRC.questions) || [], m = {}, k = 0, i;
+    for (i = 0; i < src.length; i += 1) {
+      if (src[i] && src[i].cat === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c') { k += 1; m[src[i].q] = k; }
+    }
+    return m;
+  }
   function pool() {
-    var L = window.LESSON, out = [], a, i, q;
+    var L = window.LESSON, out = [], a, i, q, m = indexMap();
     if (!L || !L.all) return out;
     a = L.all;
     for (i = 0; i < a.length; i += 1) {
       q = a[i];
-      if (q && q.cat === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c' && q.options && q.options.length === 2) out.push({ q: q, n: out.length + 1 });
+      if (q && q.cat === '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c' && q.options && q.options.length === 2) if (m[q.q]) out.push({ q: q, n: m[q.q] });
     }
     for (i = out.length - 1; i > 0; i -= 1) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
     return out.slice(0, 50);
