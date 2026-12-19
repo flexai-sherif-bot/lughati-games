@@ -1,0 +1,64 @@
+/* ===== ثيم «الدمرداش» الفاخر — لصفحة لعبة صح/خطأ (تالت ترم تاني) ===== */
+body.tf-lux{
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(255,216,77,.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(255,216,77,.14), transparent 60%),
+    linear-gradient(160deg,#04122f 0%,#0a2a6b 45%,#061a44 75%,#030f26 100%) !important;
+  background-attachment:fixed !important;
+}
+body.tf-lux::before{
+  content:"";position:fixed;inset:-20% -20%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,216,77,.10),transparent 70%);
+  animation:tfGlow 14s ease-in-out infinite alternate;
+}
+@keyframes tfGlow{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+body.tf-lux #root{position:relative;z-index:1}
+
+/* الشريط العلوي */
+#tf-band{position:fixed;top:0;inset-inline:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;background:linear-gradient(180deg,#0b2a6b 0%,#071d4a 60%,#04122f 100%);
+  border-bottom:2px solid #ffd84d;box-shadow:0 10px 26px rgba(2,8,24,.55);font-family:Cairo,Tahoma,sans-serif}
+#tf-band .tb-logo{height:44px;width:auto;background:#fff;border-radius:8px;padding:3px 5px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#tf-band .tb-mid{flex:1;text-align:center;line-height:1.5}
+#tf-band .tb-k{display:block;font-size:clamp(11px,2.4vw,13px);font-weight:800;color:#ffe9a8;letter-spacing:.2px}
+#tf-band .tb-s{display:block;font-size:clamp(12px,2.8vw,15px);font-weight:900;color:#fff}
+#tf-band .tb-badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;border-radius:12px;
+  background:linear-gradient(180deg,#ffd84d,#e0a800);color:#3a2400;font-weight:900;font-size:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+#tf-band .tb-badge small{font-size:10px;font-weight:800;opacity:.85}
+
+/* شرائط الدرس والصف */
+#tf-strips{position:fixed;top:62px;inset-inline:0;z-index:55;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:6px;padding:7px 10px;background:linear-gradient(180deg,rgba(4,18,47,.92),rgba(4,18,47,.55));
+  border-bottom:1px solid rgba(255,216,77,.35);font-family:Cairo,Tahoma,sans-serif}
+#tf-strips .st-title{flex:1 1 100%;text-align:center;font-size:clamp(13px,3vw,17px);font-weight:900;color:#ffd84d;
+  text-shadow:0 1px 0 rgba(0,0,0,.45)}
+#tf-strips .st-pill{padding:3px 12px;border-radius:999px;font-size:clamp(10px,2.4vw,12px);font-weight:800;color:#04122f;
+  background:linear-gradient(180deg,#ffe9a8,#ffd84d);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#tf-strips .st-pill.alt{background:linear-gradient(180deg,#cfe0ff,#9dbcf7)}
+
+/* التذييل الذهبي */
+#tf-foot{position:fixed;bottom:0;inset-inline:0;z-index:60;padding:6px 10px 7px;text-align:center;
+  background:linear-gradient(0deg,#04122f 0%,#0a2a6b 55%,#123a8f 100%);
+  border-top:2px solid #ffd84d;font-family:Cairo,Tahoma,sans-serif;line-height:1.55}
+#tf-foot .ft-a{display:block;font-size:clamp(10px,2.4vw,12.5px);font-weight:900;color:#ffd84d}
+#tf-foot .ft-b{display:block;font-size:clamp(9.5px,2.2vw,11.5px);font-weight:700;color:#ffe9a8;opacity:.95}
+
+body.tf-lux #root{padding-top:118px;padding-bottom:56px}
+body.tf-lux #srcnote{bottom:52px}
+
+/* بطاقة اللعبة */
+.sgtf-panel{border:3px solid #e0a800 !important;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 6px rgba(255,216,77,.18) inset !important;
+  background:linear-gradient(180deg,#fffdf5,#fff7e0) !important}
+.sgtf-avatar{position:absolute;top:-26px;inset-inline-start:-18px;width:74px;height:74px;border-radius:50%;
+  object-fit:cover;border:3px solid #ffd84d;background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35);z-index:2}
+.sgtf-q{color:#0a2a6b !important}
+.sgtf-b button{background:linear-gradient(180deg,#ffffff,#f1f5ff) !important}
+@media(max-width:520px){
+  #tf-band{padding:6px 8px;gap:6px}
+  #tf-band .tb-logo{height:34px}
+  #tf-band .tb-badge{padding:3px 8px;font-size:10.5px}
+  body.tf-lux #root{padding-top:104px;padding-bottom:52px}
+  .sgtf-avatar{width:58px;height:58px;top:-20px}
+}
