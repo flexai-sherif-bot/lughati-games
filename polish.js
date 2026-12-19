@@ -590,7 +590,7 @@
   function open() {
     var items = pool();
     if (!items.length) return;
-    var i = 0, score = 0;
+    var i = 0, score = 0, b1v = '', b2v = '';
     var ov = document.createElement('div'); ov.className = 'sgtf-ov';
     var p = document.createElement('div'); p.className = 'sgtf-panel'; ov.appendChild(p);
     var x = document.createElement('button'); x.className = 'sgtf-x'; x.textContent = '\u00d7';
@@ -611,20 +611,23 @@
       h.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c \u00b7 ' + ar(i + 1) + '/' + ar(items.length);
       qEl.textContent = q.q;
       fb.textContent = ''; next.style.display = 'none';
+      b1v = q.options[0]; b2v = q.options[1];
+      b1.textContent = b1v; b2.textContent = b2v;
+      [b1, b2].forEach(function (x) { x.style.borderColor = ''; x.style.background = ''; });
       b1.disabled = false; b2.disabled = false;
     }
     function answer(chosen) {
       var q = items[i], correct = q.options[q.answer], ok = (chosen === correct);
       b1.disabled = true; b2.disabled = true;
-      var bset = [[items[i].options[0], b1], [items[i].options[1], b2]];
+      var bset = [[b1v, b1], [b2v, b2]];
       bset.forEach(function (pr) { if (pr[0] === correct) { pr[1].style.borderColor = '#0b7a3b'; pr[1].style.background = '#dcfce7'; } else if (pr[0] === chosen) { pr[1].style.borderColor = '#b91c1c'; pr[1].style.background = '#fee2e2'; } });
       if (ok) { score += 1; fb.className = 'sgtf-fb sgtf-ok'; fb.textContent = '\u062c\u064e\u0648\u064e\u0627\u0628\u064c \u0635\u064e\u062d\u0650\u064a\u062d\u064c'; play('cheer'); }
       else { fb.className = 'sgtf-fb sgtf-bad'; fb.textContent = '\u0627\u0644\u0625\u0650\u062c\u064e\u0627\u0628\u064e\u0629\u064f \u0627\u0644\u0635\u0651\u064e\u062d\u0650\u064a\u062d\u064e\u0629\u064f: ' + correct; play('sad'); }
       if (q.why) { var w = document.createElement('div'); w.className = 'sgtf-why'; w.textContent = q.why; fb.appendChild(w); }
       next.style.display = 'inline-block';
     }
-    b1.onclick = function () { answer(items[i].options[0]); };
-    b2.onclick = function () { answer(items[i].options[1]); };
+    b1.onclick = function () { answer(b1v); };
+    b2.onclick = function () { answer(b2v); };
     next.onclick = function () {
       i += 1;
       if (i >= items.length) {
