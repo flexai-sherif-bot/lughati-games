@@ -2,7 +2,7 @@
 (function () {
   if (!/\/g3-s2-u8-l1\/?$/.test(location.pathname)) return;
   var LOGO = '/lughati-games/img/ibn-roshd-logo.png';
-  var AVATAR = '/lughati-games/img/char-teacher.png';
+  var AVATAR = '/lughati-games/img/hero-teacher-1.webp';
 
   function build() {
     if (!document.body || document.getElementById('tf-band')) return;
@@ -44,7 +44,7 @@
   }
   function shift() {
     var g = document.querySelector('.gamebar');
-    if (g) { g.style.setProperty('top', '112px', 'important'); }
+    if (g) { g.style.setProperty('top', '146px', 'important'); }
   }
   setInterval(function () { build(); decoratePanel(); shift(); }, 700);
   document.addEventListener('DOMContentLoaded', function () { build(); decoratePanel(); });
