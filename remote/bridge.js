@@ -35,8 +35,9 @@
   }
 
   function state() {
-    var qb = document.querySelector('.sg-qbox');
-    var openQ = !!findBtn(/العودة إلى اللوحة/);
+    var ov = overlay();
+    var qb = document.querySelector('.sg-qbox') || (ov ? ov.querySelector('.sgtf-q') : null);
+    var openQ = !!findBtn(/العودة إلى اللوحة/) || !!ov;
     var tl = tiles();
     var btns = [];
     allBtns().forEach(function (el, i) {
@@ -77,7 +78,11 @@
     return true;
   }
 
+  function overlay() { return document.querySelector('.sgtf-ov'); }
+
   function doBack() {
+    var ov = overlay();
+    if (ov) { var x = ov.querySelector('.sgtf-x'); if (x) { x.click(); return true; } ov.remove(); return true; }
     var b = findBtn(/العودة إلى اللوحة/);
     if (b) { b.click(); return true; }
     return false;
@@ -112,19 +117,22 @@
     return 'ended';
   }
 
+  function openQish() { return !!overlay() || !!findBtn(/العودة إلى اللوحة/); }
+
   async function run(c) {
     var r = 'ok';
     if (c.c === 'goto') {
+      if (openQish()) { doBack(); await sleep(450); }
       if (!openTile(parseInt(c.n, 10))) r = 'no-tile';
     } else if (c.c === 'next') {
       var nb = findBtn(/السؤال التالي/);
-      if (nb) nb.click();
+      if (nb && nb.offsetParent !== null) nb.click();
       else {
-        if (findBtn(/العودة إلى اللوحة/)) { doBack(); await sleep(450); }
+        if (openQish()) { doBack(); await sleep(450); }
         if (!openTile(cur + 1)) r = 'no-next';
       }
     } else if (c.c === 'prev') {
-      if (findBtn(/العودة إلى اللوحة/)) { doBack(); await sleep(450); }
+      if (openQish()) { doBack(); await sleep(450); }
       if (!openTile(Math.max(1, cur - 1))) r = 'no-prev';
     } else if (c.c === 'audio') {
       if (!doAudio()) r = 'no-audio';
