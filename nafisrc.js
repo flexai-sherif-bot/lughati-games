@@ -73,13 +73,15 @@
       if (!wrap) return;
       var qbox = wrap.querySelector('.sg-qbox');
       if (!qbox) return;
+      // البلوك بيتحط فوق صف السؤال كله (مش جواه) لأن الصف flex وبيتزق لو دخلنا عنصر جواه
+      var host = wrap.parentElement || wrap;
       var it = map[norm(qbox.textContent)];
-      var cur = wrap.querySelector('.nafis-src');
+      var cur = host.querySelector('.nafis-src');
       if (!it) { if (cur) cur.parentNode.removeChild(cur); return; }
       if (cur && cur.getAttribute('data-k') === it.q) return;
       if (cur) cur.parentNode.removeChild(cur);
       css();
-      wrap.insertBefore(build(it), wrap.firstChild);
+      host.insertBefore(build(it), wrap);
     } finally {
       setTimeout(function () { busy = false; }, 0);
     }
