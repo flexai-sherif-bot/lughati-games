@@ -93,7 +93,7 @@
       { h: '#syl', ic: '◍', t: 'الْمَقَاطِعُ الصَّوْتِيَّة', d: 'اِسْمَعِ الْمَقْطَعَ وَاخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهِ.', on: true, tag: '١٤٧ مَقْطَعًا' },
       { h: '#tashkeel', ic: 'َ', t: 'التَّشْكِيل', d: 'اِسْمَعِ الْكَلِمَةَ وَاخْتَرْ شَكْلَهَا الصَّحِيحَ بِالْحَرَكَات.', on: true, tag: '٦٠ كَلِمَة' },
       { h: '#', ic: '✍', t: 'الْكِتَابَةُ عَلَى الشَّاشَة', d: 'اُرْسُمْ حُرُوفَ الْكَلِمَةِ بِإِصْبَعِكَ فَوْقَ النَّمُوذَج.', on: false, tag: 'قَرِيبًا' },
-      { h: '#', ic: '⌨', t: 'الْإِمْلَاءُ بِالْكِيبُورْد', d: 'اِسْمَعِ الْكَلِمَةَ وَاكْتُبْهَا بِنَفْسِكَ.', on: false, tag: 'قَرِيبًا' }
+      { h: '#keys', ic: '⌨', t: 'الْإِمْلَاءُ بِالْكِيبُورْد', d: 'اِسْمَعِ الْكَلِمَةَ وَاكْتُبْهَا بِنَفْسِكَ، وَنَقْبَلُ الْكِتَابَةَ بِدُونِ حَرَكَات.', on: true, tag: '٦٠ كَلِمَة' }
     ];
     scr().innerHTML = `<div class="dx">
       ${hero('وِرْشَةُ الْقِرَاءَةِ وَالْإِمْلَاء', 'وِرْشَةُ', 'الْقِرَاءَة', 'أَلْعَابٌ تَأْخُذُ بِيَدِكَ مِنْ مَعْرِفَةِ الْحَرْفِ إِلَى الْقِرَاءَةِ وَالْكِتَابَةِ الصَّحِيحَة، بِنِقَاطٍ وَتَحَدٍّ وَمُؤَثِّرَات.', '', '<a class="dx-btn gold" href="#dict">اِبْدَأْ بِالْإِمْلَاءِ الْمَسْمُوع</a><a class="dx-btn" href="#level4">رُجُوعٌ</a>')}
@@ -137,7 +137,7 @@
       const opts = shuffle(it.options);
       const shown = it.kind === 's' ? it.text.replace(it.target, '﴿ … ﴾') : '';
       scr().innerHTML = `<div class="dx">
-        <section class="dx-play">
+        <section class="dx-play" data-qid="${it.id}">
           <div class="dx-bar">
             <span class="dx-pill">سُؤَال ${n(st.i + 1)} / ${n(pool.length)}</span>
             <span class="dx-pill" id="dx-streak">🔥 ${n(st.streak)}</span>
@@ -432,7 +432,109 @@
     stage();
   }
 
-  const ROUTES = { studio, dict: dictHome, syl: sylHome, tashkeel: tashHome };
+
+  /* ---------- لعبة ٥: الإملاء بالكيبورد ---------- */
+  const norm = w => (w || '').normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/\s+/g, '');
+  const HARA = [['َ', 'فَتْحَة'], ['ُ', 'ضَمَّة'], ['ِ', 'كَسْرَة'], ['ْ', 'سُكُون'], ['ّ', 'شَدَّة'], ['ً', 'تَنْوِين فَتْح'], ['ٌ', 'تَنْوِين ضَم'], ['ٍ', 'تَنْوِين كَسْر']];
+  const keyItems = DICT.words;
+
+  function keyHome() {
+    const best = Number(S.keyBest) || 0, stars = Number(S.keyStars) || 0;
+    scr().innerHTML = `<div class="dx">
+      ${hero('اللَّعِبَةُ الْخَامِسَة', 'الْإِمْلَاءُ', 'بِالْكِيبُورْد',
+        'اِسْمَعِ الْكَلِمَةَ ثُمَّ اكْتُبْهَا بِنَفْسِكَ. نَقْبَلُ الْكِتَابَةَ بِدُونِ حَرَكَاتٍ، وَإِذَا ضَبَطْتَ الْحَرَكَاتِ كَامِلَةً تَأْخُذُ نُقْطَةَ إِتْقَانٍ زَائِدَة.',
+        `<div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
+         <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
+         <div class="dx-stat"><b>${n(keyItems.length)}</b><span>كَلِمَةً</span></div>`,
+        `<button class="dx-btn gold" id="kb-start">اِبْدَأِ الْجَوْلَةَ · ٨ كَلِمَات</button><a class="dx-btn" href="#studio">رُجُوعٌ لِلْوِرْشَة</a>`)}
+    </div>`;
+    document.querySelector('#kb-start').onclick = () => { sfx('tap'); keyGame(); };
+  }
+
+  function keyGame() {
+    const pool = shuffle(keyItems).slice(0, 8);
+    const st = { i: 0, score: 0, streak: 0, streakBest: 0, earned: 0 };
+    function stage() {
+      const it = pool[st.i];
+      scr().innerHTML = `<div class="dx"><section class="dx-play" data-qid="${it.id}">
+        <div class="dx-bar">
+          <span class="dx-pill">كَلِمَة ${n(st.i + 1)} / ${n(pool.length)}</span>
+          <span class="dx-pill" id="kb-streak">🔥 ${n(st.streak)}</span>
+          <span class="dx-pill" id="kb-pts">+${n(st.earned)}</span>
+        </div>
+        <div class="dx-prog"><i style="width:${Math.round((st.i / pool.length) * 100)}%"></i></div>
+        <div class="dx-speaker-zone">
+          <button class="dx-spk" id="kb-spk" aria-label="اِسْمَعِ الْكَلِمَة">${SPK}</button>
+          <div class="dx-waves" id="kb-waves"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="dx-hintline" id="kb-snd">اِسْمَعْ ثُمَّ اكْتُبْ</div>
+        </div>
+        <div class="dx-typing">
+          <input id="kb-in" class="dx-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اُكْتُبِ الْكَلِمَةَ هُنَا" aria-label="اُكْتُبِ الْكَلِمَة">
+          <div class="dx-hara">${HARA.map(([m, nm]) => `<button type="button" class="dx-hbtn" data-m="${m}" aria-label="${nm}">ـ${m}</button>`).join('')}</div>
+        </div>
+        <div class="dx-cta" style="justify-content:center"><button class="dx-btn gold" id="kb-ok">تَحَقَّقْ</button></div>
+        <div class="dx-feedback" id="kb-fb"></div>
+      </section></div>`;
+      const spk = document.querySelector('#kb-spk'), waves = document.querySelector('#kb-waves'), snd = document.querySelector('#kb-snd');
+      const playIt = () => play(`audio/dict/${it.id}.mp3`, (on, err) => {
+        spk.classList.toggle('on', !!on); waves.classList.toggle('on', !!on);
+        snd.textContent = err ? 'الصَّوْتُ لَمْ يَصِلْ بَعْد' : (on ? 'جَارِي السَّمَاع…' : 'اِضْغَطْ لِلسَّمَاع مَرَّةً أُخْرَى');
+      });
+      spk.onclick = () => { sfx('tap'); playIt(); };
+      setTimeout(playIt, 120);
+      const inp = document.querySelector('#kb-in');
+      document.querySelectorAll('.dx-hbtn').forEach(b => { b.onclick = () => { const p = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, p) + b.dataset.m + inp.value.slice(p); inp.focus(); inp.setSelectionRange(p + 1, p + 1); sfx('tap'); }; });
+      let locked = false;
+      const check = () => {
+        if (locked) return;
+        const typed = inp.value.trim();
+        if (!typed) { document.querySelector('#kb-fb').className = 'dx-feedback'; document.querySelector('#kb-fb').textContent = 'اُكْتُبِ الْكَلِمَةَ أَوَّلًا.'; return; }
+        locked = true;
+        const ok = norm(typed) === norm(it.word);
+        const perfect = typed.normalize('NFC') === it.word.normalize('NFC');
+        const fb = document.querySelector('#kb-fb');
+        inp.disabled = true; document.querySelector('#kb-ok').disabled = true;
+        if (ok) {
+          st.score += 1; st.streak += 1; st.streakBest = Math.max(st.streakBest, st.streak);
+          const bonus = (perfect ? 3 : 0) + (st.streak >= 3 ? 2 : 0), gain = 6 + bonus;
+          st.earned += gain; addPoints(gain);
+          fb.className = 'dx-feedback good';
+          fb.textContent = (perfect ? 'إِتْقَان! كِتَابَةٌ وَضَبْطٌ صَحِيح · ' : 'أَحْسَنْتَ! ') + `+${n(gain)}`;
+          sfx(perfect ? 'streak' : 'right');
+          document.querySelector('#kb-pts').textContent = `+${n(st.earned)}`;
+        } else {
+          st.streak = 0; fb.className = 'dx-feedback bad';
+          fb.textContent = `الصَّحِيحُ: ${it.word}`; sfx('wrong');
+        }
+        const sp = document.querySelector('#kb-streak');
+        if (sp) { sp.textContent = `🔥 ${n(st.streak)}`; sp.classList.toggle('hot', st.streak >= 3); sp.classList.add('pop'); setTimeout(() => sp.classList.remove('pop'), 460); }
+        setTimeout(() => { st.i += 1; if (st.i >= pool.length) finish(); else stage(); }, 1800);
+      };
+      document.querySelector('#kb-ok').onclick = check;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    }
+    function finish() {
+      const pct = st.score / pool.length;
+      const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+      S.keyBest = Math.max(Number(S.keyBest) || 0, st.score);
+      S.keyStars = Math.max(Number(S.keyStars) || 0, stars);
+      save(); syncTop();
+      if (stars >= 2) sfx('win');
+      scr().innerHTML = `<div class="dx"><section class="dx-play dx-end">
+        <div class="dx-stars">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'lit' : ''}" style="animation-delay:${k * .18}s">★</span>`).join('')}</div>
+        <div class="dx-big">${n(st.score)} / ${n(pool.length)}</div>
+        <div class="dx-badge">✦ رَبَحْتَ ${n(st.earned)} نُقْطَة</div>
+        <div class="dx-cta" style="justify-content:center">
+          <button class="dx-btn gold" id="kb-again">اِلْعَبْ مَرَّةً أُخْرَى</button>
+          <a class="dx-btn" href="#keys">رُجُوعٌ</a>
+        </div>
+      </section></div>`;
+      document.querySelector('#kb-again').onclick = () => { sfx('tap'); keyGame(); };
+    }
+    stage();
+  }
+
+  const ROUTES = { studio, dict: dictHome, syl: sylHome, tashkeel: tashHome, keys: keyHome };
   window.ABJAD_GAMES2 = ROUTES;
   const boot = () => { const r = (location.hash || '').slice(1); if (ROUTES[r]) ROUTES[r](); };
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
