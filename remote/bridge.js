@@ -18,13 +18,16 @@
   var tiles = function () { return [].slice.call(document.querySelectorAll('.sg-tile')).filter(vis); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-  var cur = 0;
+  var cur = 0, timerLeft = 0, timerId = null;
+
+  function overlay() { return document.querySelector('.sgtf-ov'); }
+  function openQish() { return !!overlay() || !!findBtn(/العودة إلى اللوحة/); }
 
   function hasAudio() {
     var a = [].slice.call(document.querySelectorAll('audio')).filter(function (e) { return e.currentSrc || e.getAttribute('src'); });
     if (a.length) return true;
     return allBtns().some(function (e) {
-      return /replay|audio|speak|sound|voice|speaker/i.test(e.className) || /صوت|اسمع|سماع/.test(txt(e));
+      return /replay|audio|speak|sound|voice|speaker|sgtf-spk/i.test(e.className) || /صوت|اسمع|سماع/.test(txt(e));
     });
   }
 
@@ -34,10 +37,17 @@
     return m ? m[0].replace(/\s+/g, ' ').trim() : '';
   }
 
+  function students() {
+    return [].slice.call(document.querySelectorAll('.sg-chip-pick')).map(function (el, i) {
+      var parts = String(el.innerText || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      return { i: i, name: (parts[0] || '').slice(0, 22), pts: (parts[1] || '0').slice(0, 6) };
+    });
+  }
+
   function state() {
     var ov = overlay();
     var qb = document.querySelector('.sg-qbox') || (ov ? ov.querySelector('.sgtf-q') : null);
-    var openQ = !!findBtn(/العودة إلى اللوحة/) || !!ov;
+    var openQ = openQish();
     var tl = tiles();
     var btns = [];
     allBtns().forEach(function (el, i) {
@@ -50,19 +60,23 @@
     var h1 = document.querySelector('h1');
     return {
       title: h1 ? h1.innerText.trim().replace(/\s+/g, ' ').slice(0, 70) : document.title,
+      slug: (location.pathname.split('/').filter(Boolean).pop() || ''),
       q: openQ && qb ? qb.innerText.trim().replace(/\s+/g, ' ').slice(0, 180) : '',
       progress: progressText(),
       tiles: tl.length,
       cur: cur,
       open: openQ,
+      timer: timerLeft,
+      students: students().slice(0, 40),
       caps: {
         next: !!(findBtn(/السؤال التالي|السؤال التالية/) || tl.length),
         audio: hasAudio(),
         reveal: !!findBtn(/إظهار الحل|إظهار الإجابة/),
         reset: !!(findBtn(/حصة جديدة|إنهاء اللعبة/)),
-        back: openQ
+        back: openQ,
+        wheel: !!(findBtn(/دوّر/) || document.querySelector('.sg-wheel-go'))
       },
-      tabs: [].slice.call(document.querySelectorAll('.sg-tab')).filter(vis).map(function(t){ return t.innerText.trim().replace(/\s+/g,' ').slice(0,22); }),
+      tabs: [].slice.call(document.querySelectorAll('.sg-tab')).filter(vis).map(function (t) { return t.innerText.trim().replace(/\s+/g, ' ').slice(0, 22); }),
       buttons: btns.slice(0, 28)
     };
   }
@@ -70,6 +84,40 @@
   function emit() {
     try { parent.postMessage({ __lr: 'state', s: state() }, '*'); } catch (e) {}
   }
+
+  /* ===== مؤقت السؤال ===== */
+  function timerBox() {
+    var b = document.getElementById('lr-timer');
+    if (b) return b;
+    b = document.createElement('div');
+    b.id = 'lr-timer';
+    b.style.cssText = 'position:fixed;top:10px;inset-inline-start:10px;z-index:99999;font-family:Tahoma,sans-serif;' +
+      'font-weight:900;font-size:30px;padding:6px 16px;border-radius:16px;background:rgba(6,18,41,.92);color:#ffd84d;' +
+      'box-shadow:0 6px 18px rgba(0,0,0,.4);border:2px solid rgba(255,216,77,.5);display:none;direction:ltr';
+    (document.body || document.documentElement).appendChild(b);
+    return b;
+  }
+  function timerRender() {
+    var b = timerBox();
+    if (timerLeft <= 0) { b.style.display = 'none'; return; }
+    var m = Math.floor(timerLeft / 60), s = timerLeft % 60;
+    b.textContent = m + ':' + (s < 10 ? '0' + s : s);
+    b.style.display = 'block';
+    b.style.color = timerLeft <= 10 ? '#ff6b6b' : '#ffd84d';
+  }
+  function timerStart(sec) {
+    clearInterval(timerId);
+    timerLeft = Math.max(0, parseInt(sec, 10) || 0);
+    timerRender();
+    timerId = setInterval(function () {
+      timerLeft--;
+      timerRender();
+      if (timerLeft <= 0) { clearInterval(timerId); emit(); }
+      else if (timerLeft % 5 === 0) emit();
+    }, 1000);
+    emit();
+  }
+  function timerStop() { clearInterval(timerId); timerLeft = 0; timerRender(); emit(); }
 
   function openTile(n) {
     var tl = tiles();
@@ -87,8 +135,6 @@
     return false;
   }
 
-  function overlay() { return document.querySelector('.sgtf-ov'); }
-
   function doBack() {
     var ov = overlay();
     if (ov) { var x = ov.querySelector('.sgtf-x'); if (x) { x.click(); return true; } ov.remove(); return true; }
@@ -101,7 +147,7 @@
     var a = [].slice.call(document.querySelectorAll('audio')).filter(function (e) { return e.currentSrc || e.getAttribute('src'); });
     if (a.length) { try { a[0].currentTime = 0; a[0].play(); return true; } catch (e) {} }
     var el = allBtns().filter(function (e) {
-      return /replay|audio|speak|sound|voice|speaker/i.test(e.className);
+      return /replay|audio|speak|sound|voice|speaker|sgtf-spk/i.test(e.className);
     })[0];
     if (!el) el = allBtns().filter(function (e) { return /صوت|اسمع|سماع|🔊/.test(txt(e)); })[0];
     if (el) { el.click(); return true; }
@@ -125,8 +171,6 @@
     if (neu2) { neu2.click(); return 'reset'; }
     return 'ended';
   }
-
-  function openQish() { return !!overlay() || !!findBtn(/العودة إلى اللوحة/); }
 
   async function run(c) {
     var r = 'ok';
@@ -155,8 +199,15 @@
       var p = document.querySelector('.sg-pause') || findBtn(/إيقاف مؤقت|استئناف/);
       if (p) p.click(); else r = 'no-pause';
     } else if (c.c === 'wheel') {
-      var w = findBtn(/دوّر/);
+      var w = document.querySelector('.sg-wheel-go') || findBtn(/دوّر/);
       if (w) w.click(); else r = 'no-wheel';
+    } else if (c.c === 'student') {
+      var st = document.querySelectorAll('.sg-chip-pick')[parseInt(c.i, 10)];
+      if (st) st.click(); else r = 'no-student';
+    } else if (c.c === 'timer') {
+      timerStart(c.sec); r = 'timer';
+    } else if (c.c === 'timerStop') {
+      timerStop(); r = 'timer';
     } else if (c.c === 'tab') {
       var tb = allBtns().filter(function (e) { return /sg-tab/.test(e.className) && txt(e).indexOf(c.t) >= 0; })[0];
       if (tb) { tb.click(); cur = 0; } else r = 'no-tab';

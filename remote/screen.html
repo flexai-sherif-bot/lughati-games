@@ -85,12 +85,39 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
       else if (s==='offline') setStatus('','مفيش اتصال — الشاشة شغالة لوحدها');
     },
     onMsg: function(m){
-      if (m.k==='cmd') { toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t}); }
+      if (m.k==='cmd') {
+        if (m.c==='lesson' && m.slug) { loadLesson(m.slug); return; }
+        toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t, i:m.i, sec:m.sec});
+      }
       else if (m.k==='hi') { sendState(true); }
+      else if (m.k==='lock') { lockScreen(); }
     }
   });
 
   function toFrame(msg){ try { frame.contentWindow.postMessage(msg,'*'); } catch(e){} }
+
+  function loadLesson(slug){
+    slug = String(slug).replace(/[^a-z0-9-]/gi,'');
+    if (!slug) return;
+    game = slug;
+    location.hash = 'c=' + code + '&g=' + game;
+    lastState = null; lastSent = '';
+    document.getElementById('st').textContent = 'بحمّل: ' + slug + ' …';
+    frame.src = '/lughati-games/' + slug + '/?r=' + Date.now();
+  }
+
+  function lockScreen(){
+    try { bus.close(); } catch(e){}
+    var ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
+      'flex-direction:column;gap:16px;background:rgba(3,10,26,.96);color:#eaf1ff;font-family:Tahoma,sans-serif;text-align:center;padding:24px';
+    ov.innerHTML = '<div style="font-size:26px;font-weight:900;color:#ffd84d">اتقفلت الجلسة</div>' +
+      '<div style="font-size:15px;opacity:.85;line-height:1.9">عشان تكمّل، اكتب الكود من جديد من الموبايل<br>أو أعد تحميل الصفحة.</div>' +
+      '<button id="unlock" style="border:0;border-radius:14px;padding:13px 22px;font-family:inherit;font-weight:900;font-size:16px;' +
+      'background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600">فتح تاني</button>';
+    document.body.appendChild(ov);
+    ov.querySelector('#unlock').onclick = function(){ location.reload(); };
+  }
 
   function sendState(force){
     if (!lastState) return;
