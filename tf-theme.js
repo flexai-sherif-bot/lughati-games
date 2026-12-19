@@ -2,7 +2,7 @@
 (function () {
   if (!/\/g3-s2-u8-l1\/?$/.test(location.pathname)) return;
   var LOGO = '/lughati-games/img/ibn-roshd-logo.png';
-  var AVATAR = '/lughati-games/img/hero-teacher-glasses.webp';
+  var AVATAR = '/lughati-games/img/char-teacher.png';
 
   function build() {
     if (!document.body || document.getElementById('tf-band')) return;
