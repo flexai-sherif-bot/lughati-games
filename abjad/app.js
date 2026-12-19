@@ -183,7 +183,7 @@ function home4(){
 <div class="grid"><article class="tile"><small>١ · أَقْرَأُ</small><h2>اِقْرَأْ وَاخْتَرْ</h2><p>جُمْلَةٌ نَاقِصَةٌ، اخْتَرِ الْكَلِمَةَ الَّتِي تُكْمِلُهَا.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٢ · أَضْبِطُ</small><h2>الشَّكْلُ الصَّحِيحُ</h2><p>اخْتَرِ الشَّكْلَ الصَّحِيحَ لِآخِرِ الْكَلِمَةِ فِي الْجُمْلَةِ.</p><a class="btn" href="#vow">اِبْدَأِ اللَّعِبَ</a></article>
 <article class="tile"><small>٣ · أَقْرَأُ بِصَوْتٍ عَالٍ</small><h2>اِقْرَأْ لِي</h2><p>اِضْغَطْ «اِسْمَعِ الْجُمْلَةَ» ثُمَّ اقْرَأْهَا بِنَفْسِكَ.</p><a class="btn" href="#read">اِبْدَأِ اللَّعِبَ</a></article>
-<article class="tile" style="border-color:#ffd56a"><small>٤ · أَكْتُبُ مَا أَسْمَع</small><h2>الْإِمْلَاءُ الْمَسْمُوعُ</h2><p>اِسْمَعِ الْكَلِمَةَ بِصَوْتِ الْأُسْتَاذِ وَاخْتَرِ الْكِتَابَةَ الصَّحِيحَة.</p><a class="btn gold" href="#dict">اِبْدَأِ التَّحَدِّي</a></article></div>`;
+<article class="tile" style="border-color:#ffd56a"><small>٤ · أَكْتُبُ مَا أَسْمَع</small><h2>وِرْشَةُ الْقِرَاءَةِ وَالْإِمْلَاء</h2><p>إِمْلَاءٌ مَسْمُوعٌ وَمَقَاطِعُ صَوْتِيَّة، بِنِقَاطٍ وَتَحَدٍّ وَمُؤَثِّرَات.</p><a class="btn gold" href="#studio">اِبْدَأِ التَّحَدِّي</a></article></div>`;
 }
 function q4(kind,st,pool,back_to,title){
  const D4=window.ABJAD4_DATA;

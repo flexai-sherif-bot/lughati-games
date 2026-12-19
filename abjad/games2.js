@@ -1,21 +1,22 @@
 /* ===== ورشة القراءة والإملاء — محرّك الألعاب الجديدة ===== */
 'use strict';
 (() => {
-  const DATA = window.ABJAD_DICT || { items: [] };
+  const DICT = window.ABJAD_DICT || { words: [], sentences: [] };
+  const SYL = window.ABJAD_SYL || { syllables: [] };
   const NF = new Intl.NumberFormat('ar-SA');
   const n = x => NF.format(x);
   const S = (() => { try { return JSON.parse(localStorage.getItem('abjad-lughati-v1') || '{}') || {}; } catch { return {}; } })();
   const save = () => { try { localStorage.setItem('abjad-lughati-v1', JSON.stringify(S)); } catch {} };
   const syncTop = () => { const t = document.querySelector('#topscore'); if (t) t.textContent = `النِّقَاطُ: ${n(Number(S.points) || 0)}`; };
   const addPoints = x => { S.points = Math.max(0, (Number(S.points) || 0) + x); save(); syncTop(); };
-  const screenEl = () => document.querySelector('#screen');
+  const scr = () => document.querySelector('#screen');
   const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-  const back = (label) => `<a class="btn" href="#level4" style="margin-bottom:12px;display:inline-flex">‹ ${label}</a>`;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
 
   /* ---------- مؤثرات صوتية ---------- */
   let ac = null, master = null;
   const ctx = () => { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); master = ac.createGain(); master.connect(ac.destination); } if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
-  function beep(freq, at, dur, type = 'sine', vol = .18) {
+  function beep(freq, at, dur, type = 'sine', vol = .16) {
     const c = ctx(); if (!c || S.mute) return;
     const o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.value = freq;
@@ -25,11 +26,11 @@
     o.connect(g); g.connect(master); o.start(c.currentTime + at); o.stop(c.currentTime + at + dur + .05);
   }
   const sfx = k => {
-    if (k === 'right') { beep(660, 0, .16, 'triangle', .2); beep(880, .1, .2, 'triangle', .18); beep(1180, .2, .26, 'sine', .14); }
-    else if (k === 'wrong') { beep(220, 0, .22, 'sawtooth', .12); beep(165, .12, .28, 'sawtooth', .1); }
-    else if (k === 'streak') { beep(990, 0, .12, 'square', .1); beep(1320, .09, .16, 'square', .09); }
-    else if (k === 'win') { [523, 659, 784, 1046].forEach((f, i) => beep(f, i * .13, .3, 'triangle', .16)); }
-    else if (k === 'tap') { beep(440, 0, .07, 'sine', .08); }
+    if (k === 'right') { beep(660, 0, .16, 'triangle', .18); beep(880, .1, .2, 'triangle', .16); beep(1180, .2, .26, 'sine', .12); }
+    else if (k === 'wrong') { beep(220, 0, .22, 'sawtooth', .1); beep(165, .12, .28, 'sawtooth', .09); }
+    else if (k === 'streak') { beep(990, 0, .12, 'square', .09); beep(1320, .09, .16, 'square', .08); }
+    else if (k === 'win') { [523, 659, 784, 1046].forEach((f, i) => beep(f, i * .13, .3, 'triangle', .15)); }
+    else if (k === 'tap') { beep(440, 0, .07, 'sine', .07); }
   };
 
   /* ---------- تشغيل الصوت ---------- */
@@ -44,34 +45,83 @@
     a.play().catch(() => ui && ui(false, true));
     return a;
   }
-
   const SPK = '<svg viewBox="0 0 24 24" fill="#241a04"><path d="M3 9v6h4l6 5V4L7 9H3zm14.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM16 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
-  /* ---------- الصفحة التعريفية ---------- */
+  /* ---------- قواعد الإملاء بحسب نوع الخطأ ---------- */
+  const RULES = {
+    'هَمْزَة': 'الْهَمْزَةُ لَهَا رَسْمٌ ثَابِتٌ: «ء» عَلَى السَّطْرِ، أَوْ عَلَى أَلِفٍ «أ»، أَوْ عَلَى نَبْرَةٍ «ئ»، أَوْ عَلَى وَاوٍ «ؤ»، وَلَا تُبْدَلُ هَاءً وَلَا يَاءً.',
+    'تَاءٌ مَرْبُوطَةٌ أَوْ مَفْتُوحَة': 'نَنْظُرُ إِلَى آخِرِ الْكَلِمَةِ: إِذَا نَطَقْنَا «ة» فَهِيَ تَاءٌ مَرْبُوطَةٌ، وَإِذَا نَطَقْنَا «ت» فَهِيَ تَاءٌ مَفْتُوحَةٌ.',
+    'تَنْوِين': 'التَّنْوِينُ فِي آخِرِ الْكَلِمَةِ يُكْتَبُ تَنْوِينًا وَاحِدًا: «ـًا» أَلِفٌ ثُمَّ تَنْوِينُ فَتْحٍ، وَلَا نَكْتُبُ أَلِفَيْنِ.',
+    'مَدّ': 'حُرُوفُ الْمَدِّ ثَلَاثَةٌ: الْأَلِفُ وَالْوَاوُ وَالْيَاءُ، وَلَا تُحْذَفُ مِنْ رَسْمِ الْكَلِمَةِ.',
+    'شَدَّة': 'الشَّدَّةُ تُضَاعِفُ الْحَرْفَ، فَيُكْتَبُ الْحَرْفُ مَرَّةً وَاحِدَةً عَلَيْهَا شَدَّةٌ، لَا مَرَّتَيْنِ.'
+  };
+  const ruleOf = t => RULES[t] || 'رَاجِعْ رَسْمَ الْكَلِمَةِ فِي الْمُعْجَمِ.';
+
+  /* ---------- فتح مقطع الكلمة ---------- */
+  const MARKS = /[\u064B-\u0652]/;
+  function opening(w) {
+    const c = [...w]; const i = c.findIndex(x => !MARKS.test(x)); if (i < 0) return '';
+    const L = c[i]; let j = i + 1, h = '';
+    while (j < c.length && MARKS.test(c[j])) { if ('َُِ'.includes(c[j])) h = c[j]; j += 1; }
+    let s = L + h; const nx = c[j];
+    if (h === 'َ' && nx === 'ا') s += 'ا'; else if (h === 'ُ' && nx === 'و') s += 'و'; else if (h === 'ِ' && nx === 'ي') s += 'ي';
+    return s;
+  }
+
+  /* ---------- بيانات اللعبتين ---------- */
+  const dictItems = [
+    ...DICT.words.map(x => ({ id: x.id, kind: 'w', text: x.word, target: x.word, options: x.options, answer: x.answer, type: x.error_type_ar })),
+    ...DICT.sentences.map(x => ({ id: x.id, kind: 's', text: x.sentence, target: x.target, options: x.options, answer: x.answer, type: x.error_type_ar }))
+  ];
+  const sylAll = SYL.syllables.map((x, i) => ({ ...x, idx: i + 1 }));
+  const sylStart = sylAll.filter(x => x.words.some(w => opening(w) === x.syllable));
+  const allWords = [...new Set(sylStart.flatMap(x => x.words))];
+
+  /* ---------- واجهة مشتركة ---------- */
+  const hero = (kicker, title, em, desc, stats, cta) => `<section class="dx-hero">
+      <span class="dx-kicker">◈ ${kicker}</span>
+      <h1>${title} <em>${em}</em></h1>
+      <p>${desc}</p>
+      ${stats ? `<div class="dx-stats">${stats}</div>` : ''}
+      <div class="dx-cta">${cta}</div>
+    </section>`;
+
+  /* ---------- مركز الورشة ---------- */
+  function studio() {
+    const tiles = [
+      { h: '#dict', ic: '✎', t: 'الْإِمْلَاءُ الْمَسْمُوع', d: 'اِسْمَعِ الْكَلِمَةَ أَوِ الْجُمْلَةَ وَاخْتَرِ الْكِتَابَةَ الصَّحِيحَة.', on: true, tag: '٦٠ كَلِمَة · ٤٠ جُمْلَة' },
+      { h: '#syl', ic: '◍', t: 'الْمَقَاطِعُ الصَّوْتِيَّة', d: 'اِسْمَعِ الْمَقْطَعَ وَاخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهِ.', on: true, tag: '١٤٧ مَقْطَعًا' },
+      { h: '#', ic: 'َ', t: 'التَّشْكِيل', d: 'ضَعِ الْحَرَكَةَ الصَّحِيحَةَ عَلَى حُرُوفِ الْكَلِمَة.', on: false, tag: 'قَرِيبًا' },
+      { h: '#', ic: '✍', t: 'الْكِتَابَةُ عَلَى الشَّاشَة', d: 'اُرْسُمْ حُرُوفَ الْكَلِمَةِ بِإِصْبَعِكَ فَوْقَ النَّمُوذَج.', on: false, tag: 'قَرِيبًا' },
+      { h: '#', ic: '⌨', t: 'الْإِمْلَاءُ بِالْكِيبُورْد', d: 'اِسْمَعِ الْكَلِمَةَ وَاكْتُبْهَا بِنَفْسِكَ.', on: false, tag: 'قَرِيبًا' }
+    ];
+    scr().innerHTML = `<div class="dx">
+      ${hero('وِرْشَةُ الْقِرَاءَةِ وَالْإِمْلَاء', 'وِرْشَةُ', 'الْقِرَاءَة', 'أَلْعَابٌ تَأْخُذُ بِيَدِكَ مِنْ مَعْرِفَةِ الْحَرْفِ إِلَى الْقِرَاءَةِ وَالْكِتَابَةِ الصَّحِيحَة، بِنِقَاطٍ وَتَحَدٍّ وَمُؤَثِّرَات.', '', '<a class="dx-btn gold" href="#dict">اِبْدَأْ بِالْإِمْلَاءِ الْمَسْمُوع</a><a class="dx-btn" href="#level4">رُجُوعٌ</a>')}
+      <div class="dx-tiles">${tiles.map(t => `<article class="dx-tile${t.on ? '' : ' soon'}">
+        <div class="dx-ico">${t.ic}</div>
+        <small>${t.tag}</small>
+        <h2>${t.t}</h2>
+        <p>${t.d}</p>
+        ${t.on ? `<a class="dx-btn gold" href="${t.h}">اِبْدَأِ اللَّعِب</a>` : '<span class="dx-btn" aria-disabled="true">قَرِيبًا</span>'}
+      </article>`).join('')}</div>
+    </div>`;
+  }
+
+  /* ---------- لعبة ١: الإملاء المسموع ---------- */
   function dictHome() {
-    const best = Number(S.dictBest) || 0;
-    const stars = Number(S.dictStars) || 0;
-    const streak = Number(S.dictStreakBest) || 0;
-    screenEl().innerHTML = `<div class="dx">
-      <section class="dx-hero">
-        <span class="dx-kicker">◈ وِرْشَةُ الْقِرَاءَةِ وَالْإِمْلَاءِ</span>
-        <h1>الْإِمْلَاءُ <em>الْمَسْمُوعُ</em></h1>
-        <p>اِسْمَعِ الْكَلِمَةَ بِصَوْتِ أُسْتَاذِكَ، ثُمَّ اخْتَرِ الْكِتَابَةَ الصَّحِيحَةَ مِنْ بَيْنِ أَرْبَعِ كِتَابَاتٍ. كُلَّمَا أَجَبْتَ صَحِيحًا زَادَتْ نِقَاطُكَ، وَإِذَا تَابَعْتَ بِدُونِ خَطَأٍ اِشْتَعَلَتْ سِلْسِلَةُ التَّحَدِّي.</p>
-        <div class="dx-stats">
-          <div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
-          <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
-          <div class="dx-stat"><b>${n(streak)}</b><span>أَطْوَلُ سِلْسِلَة</span></div>
-        </div>
-        <div class="dx-cta">
-          <button class="dx-btn gold" id="dx-start">اِبْدَأِ الْجَوْلَةَ · ١٠ أَسْئِلَة</button>
-          <a class="dx-btn" href="#level4">رُجُوعٌ لِلْمُسْتَوَى الرَّابِعِ</a>
-        </div>
-      </section>
+    const best = Number(S.dictBest) || 0, stars = Number(S.dictStars) || 0, streak = Number(S.dictStreakBest) || 0;
+    scr().innerHTML = `<div class="dx">
+      ${hero('اللَّعِبَةُ الْأُولَى', 'الْإِمْلَاءُ', 'الْمَسْمُوع',
+        'اِسْمَعِ الْكَلِمَةَ بِصَوْتِ أُسْتَاذِكَ، ثُمَّ اخْتَرِ الْكِتَابَةَ الصَّحِيحَةَ مِنْ بَيْنِ ثَلَاثِ كِتَابَات. كُلَّمَا تَابَعْتَ بِدُونِ خَطَأٍ اِشْتَعَلَتْ سِلْسِلَةُ التَّحَدِّي.',
+        `<div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
+         <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
+         <div class="dx-stat"><b>${n(streak)}</b><span>أَطْوَلُ سِلْسِلَة</span></div>`,
+        `<button class="dx-btn gold" id="dx-start">اِبْدَأِ الْجَوْلَةَ · ١٠ أَسْئِلَة</button><a class="dx-btn" href="#studio">رُجُوعٌ لِلْوِرْشَة</a>`)}
       <section class="dx-play" style="min-height:0">
         <div class="dx-bar"><span class="dx-pill">كَيْفَ نَلْعَب؟</span></div>
         <div class="dx-why" style="text-align:right;line-height:2">
-          ١ · اِضْغَطِ الزِّرَّ الذَّهَبِيَّ لِتَسْمَعَ الْكَلِمَة.<br>
-          ٢ · اِخْتَرِ الْكِتَابَةَ الصَّحِيحَةَ (يُمْكِنُكَ سَمَاعُهَا مَرَّةً أُخْرَى كُلَّمَا أَرَدْت).<br>
+          ١ · اِضْغَطِ الزِّرَّ الذَّهَبِيَّ لِتَسْمَعَ الْكَلِمَةَ أَوِ الْجُمْلَة.<br>
+          ٢ · اِخْتَرِ الْكِتَابَةَ الصَّحِيحَةَ (يُمْكِنُكَ إِعَادَةُ السَّمَاعِ كُلَّمَا أَرَدْت).<br>
           ٣ · بَعْدَ كُلِّ إِجَابَةٍ نُخْبِرُكَ بِالْقَاعِدَةِ الْإِمْلَائِيَّةِ الَّتِي تُمَيِّزُ الْكِتَابَةَ الصَّحِيحَة.
         </div>
       </section>
@@ -79,14 +129,14 @@
     document.querySelector('#dx-start').onclick = () => { sfx('tap'); dictGame(); };
   }
 
-  /* ---------- اللعبة ---------- */
   function dictGame() {
-    const pool = shuffle(DATA.items).slice(0, 10);
+    const pool = shuffle(dictItems).slice(0, 10);
     const st = { i: 0, score: 0, streak: 0, streakBest: 0, earned: 0 };
-    const stage = () => {
+    function stage() {
       const it = pool[st.i];
-      const opts = shuffle([it.w, ...it.d]);
-      screenEl().innerHTML = `<div class="dx">
+      const opts = shuffle(it.options);
+      const shown = it.kind === 's' ? it.text.replace(it.target, '﴿ … ﴾') : '';
+      scr().innerHTML = `<div class="dx">
         <section class="dx-play">
           <div class="dx-bar">
             <span class="dx-pill">سُؤَال ${n(st.i + 1)} / ${n(pool.length)}</span>
@@ -99,6 +149,7 @@
             <div class="dx-waves" id="dx-waves"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="dx-hintline" id="dx-snd">اِضْغَطْ لِلسَّمَاع</div>
           </div>
+          ${shown ? `<div class="dx-sentence">${shown}</div>` : ''}
           <div class="dx-opts" id="dx-opts">
             ${opts.map((o, k) => `<button class="dx-opt" data-v="${o}" data-k="${k + 1}"><span class="mark">✓</span>${o}</button>`).join('')}
           </div>
@@ -106,9 +157,7 @@
           <div class="dx-why" id="dx-why" hidden></div>
         </section>
       </div>`;
-      const spk = document.querySelector('#dx-spk');
-      const waves = document.querySelector('#dx-waves');
-      const snd = document.querySelector('#dx-snd');
+      const spk = document.querySelector('#dx-spk'), waves = document.querySelector('#dx-waves'), snd = document.querySelector('#dx-snd');
       const playIt = () => play(`audio/dict/${it.id}.mp3`, (on, err) => {
         spk.classList.toggle('on', !!on); waves.classList.toggle('on', !!on);
         snd.textContent = err ? 'الصَّوْتُ لَمْ يَصِلْ بَعْد' : (on ? 'جَارِي السَّمَاع…' : 'اِضْغَطْ لِلسَّمَاع مَرَّةً أُخْرَى');
@@ -116,44 +165,37 @@
       spk.onclick = () => { sfx('tap'); playIt(); };
       setTimeout(playIt, 120);
       let locked = false;
-      const choose = (btn) => {
+      const choose = btn => {
         if (locked) return; locked = true;
-        const ok = btn.dataset.v === it.w;
+        const correctText = it.options[it.answer];
+        const ok = btn.dataset.v === correctText;
         document.querySelectorAll('.dx-opt').forEach(b => {
           b.disabled = true;
-          if (b.dataset.v === it.w) { b.classList.add('ok'); b.querySelector('.mark').textContent = '✓'; }
+          if (b.dataset.v === correctText) { b.classList.add('ok'); b.querySelector('.mark').textContent = '✓'; }
           if (b === btn && !ok) { b.classList.add('bad'); b.querySelector('.mark').textContent = '✕'; }
         });
-        const fb = document.querySelector('#dx-fb');
-        const why = document.querySelector('#dx-why');
-        why.hidden = false; why.textContent = it.why;
+        const fb = document.querySelector('#dx-fb'), why = document.querySelector('#dx-why');
+        why.hidden = false; why.innerHTML = `<b>نَوْعُ الْخَطَأِ: ${it.type}</b><br>${ruleOf(it.type)}`;
         if (ok) {
           st.score += 1; st.streak += 1; st.streakBest = Math.max(st.streakBest, st.streak);
-          const bonus = st.streak >= 3 ? 3 : 0;
-          const gain = 5 + bonus;
+          const bonus = st.streak >= 3 ? 3 : 0, gain = 5 + bonus;
           st.earned += gain; addPoints(gain);
           fb.className = 'dx-feedback good';
           fb.textContent = bonus ? `أَحْسَنْتَ! سِلْسِلَةٌ ×${n(st.streak)} · +${n(gain)}` : `أَحْسَنْتَ! +${n(gain)}`;
-          sfx(streak >= 3 ? 'streak' : 'right');
+          sfx(st.streak >= 3 ? 'streak' : 'right');
           const p = document.querySelector('#dx-pts'); if (p) p.textContent = `+${n(st.earned)}`;
         } else {
           st.streak = 0;
           fb.className = 'dx-feedback bad';
-          fb.textContent = `الْكِتَابَةُ الصَّحِيحَةُ: ${it.w}`;
+          fb.textContent = `الْكِتَابَةُ الصَّحِيحَةُ: ${correctText}`;
           sfx('wrong');
         }
         const sp = document.querySelector('#dx-streak');
         if (sp) { sp.textContent = `🔥 ${n(st.streak)}`; sp.classList.toggle('hot', st.streak >= 3); sp.classList.add('pop'); setTimeout(() => sp.classList.remove('pop'), 460); }
-        setTimeout(() => { st.i += 1; if (st.i >= pool.length) finish(); else stage(); }, 1500);
+        setTimeout(() => { st.i += 1; if (st.i >= pool.length) finish(); else stage(); }, 1700);
       };
       document.querySelectorAll('.dx-opt').forEach(b => { b.onclick = () => choose(b); });
-      document.addEventListener('keydown', function key(e) {
-        const k = Number(e.key);
-        if (k >= 1 && k <= opts.length) { const b = document.querySelector(`.dx-opt[data-k="${k}"]`); if (b && !b.disabled) choose(b); }
-        document.removeEventListener('keydown', key);
-      }, { once: true });
-    };
-
+    }
     function finish() {
       const pct = st.score / pool.length;
       const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
@@ -162,11 +204,11 @@
       S.dictStreakBest = Math.max(Number(S.dictStreakBest) || 0, st.streakBest);
       save(); syncTop();
       if (stars >= 2) sfx('win');
-      screenEl().innerHTML = `<div class="dx"><section class="dx-play dx-end">
+      scr().innerHTML = `<div class="dx"><section class="dx-play dx-end">
         <div class="dx-stars">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'lit' : ''}" style="animation-delay:${k * .18}s">★</span>`).join('')}</div>
         <div class="dx-big">${n(st.score)} / ${n(pool.length)}</div>
         <div class="dx-badge">✦ رَبَحْتَ ${n(st.earned)} نُقْطَة · أَطْوَلُ سِلْسِلَة ${n(st.streakBest)}</div>
-        <div class="dx-why">${stars === 3 ? 'مُمْتَاز! إِمْلَاؤُكَ قَوِيٌّ.' : stars === 2 ? 'جَيِّدٌ جِدًّا، بَقِيَ الْقَلِيل.' : stars === 1 ? 'بِدَايَةٌ طَيِّبَة، أَعِدِ الْمُحَاوَلَةَ.' : 'لَا بَأْس، اِسْمَعْ جَيِّدًا وَحَاوِلْ مَرَّةً أُخْرَى.'}</div>
+        <div class="dx-why">${stars === 3 ? 'مُمْتَاز! إِمْلَاؤُكَ قَوِيٌّ.' : stars === 2 ? 'جَيِّدٌ جِدًّا، بَقِيَ الْقَلِيل.' : stars === 1 ? 'بِدَايَةٌ طَيِّبَة، أَعِدِ الْمُحَاوَلَة.' : 'لَا بَأْس، اِسْمَعْ جَيِّدًا وَحَاوِلْ مَرَّةً أُخْرَى.'}</div>
         <div class="dx-cta" style="justify-content:center">
           <button class="dx-btn gold" id="dx-again">اِلْعَبْ مَرَّةً أُخْرَى</button>
           <a class="dx-btn" href="#dict">رُجُوعٌ</a>
@@ -177,9 +219,107 @@
     stage();
   }
 
-  const ROUTES = { dict: dictHome };
+  /* ---------- لعبة ٢: المقاطع الصوتية ---------- */
+  function sylHome() {
+    const best = Number(S.sylBest) || 0, stars = Number(S.sylStars) || 0;
+    scr().innerHTML = `<div class="dx">
+      ${hero('اللَّعِبَةُ الثَّانِيَة', 'الْمَقَاطِعُ', 'الصَّوْتِيَّة',
+        'اِسْمَعِ الْمَقْطَعَ (حَرْفٌ وَحَرَكَة) ثُمَّ اخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهِ. هَكَذَا تَنْتَقِلُ مِنْ مَعْرِفَةِ الْحَرْفِ إِلَى قِرَاءَةِ الْكَلِمَة.',
+        `<div class="dx-stat"><b>${n(best)}</b><span>أَفْضَلُ نَتِيجَة</span></div>
+         <div class="dx-stat"><b>${n(stars)} ★</b><span>نُجُومُكَ</span></div>
+         <div class="dx-stat"><b>${n(sylStart.length)}</b><span>مَقْطَعًا</span></div>`,
+        `<button class="dx-btn gold" id="sy-start">اِبْدَأِ الْجَوْلَةَ · ١٠ أَسْئِلَة</button><a class="dx-btn" href="#studio">رُجُوعٌ لِلْوِرْشَة</a>`)}
+    </div>`;
+    document.querySelector('#sy-start').onclick = () => { sfx('tap'); sylGame(); };
+  }
+
+  function sylGame() {
+    const pool = shuffle(sylStart).slice(0, 10);
+    const st = { i: 0, score: 0, streak: 0, streakBest: 0, earned: 0 };
+    function stage() {
+      const it = pool[st.i];
+      const good = pick(it.words.filter(w => opening(w) === it.syllable));
+      const bads = shuffle(allWords.filter(w => opening(w) !== it.syllable)).slice(0, 2);
+      const opts = shuffle([good, ...bads]);
+      scr().innerHTML = `<div class="dx"><section class="dx-play">
+        <div class="dx-bar">
+          <span class="dx-pill">سُؤَال ${n(st.i + 1)} / ${n(pool.length)}</span>
+          <span class="dx-pill" id="dx-streak">🔥 ${n(st.streak)}</span>
+          <span class="dx-pill" id="dx-pts">+${n(st.earned)}</span>
+        </div>
+        <div class="dx-prog"><i style="width:${Math.round((st.i / pool.length) * 100)}%"></i></div>
+        <div class="dx-speaker-zone">
+          <button class="dx-spk" id="sy-spk" aria-label="اِسْمَعِ الْمَقْطَع">${SPK}</button>
+          <div class="dx-waves" id="sy-waves"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="dx-hintline" id="sy-snd">اِسْمَعِ الْمَقْطَعَ ثُمَّ اخْتَرِ الْكَلِمَة</div>
+        </div>
+        <div class="dx-opts" id="sy-opts">
+          ${opts.map(o => `<button class="dx-opt dx-word" data-v="${o}"><span class="mark">✓</span>${o}</button>`).join('')}
+        </div>
+        <div class="dx-feedback" id="sy-fb"></div>
+        <div class="dx-why" id="sy-why" hidden></div>
+      </section></div>`;
+      const spk = document.querySelector('#sy-spk'), waves = document.querySelector('#sy-waves'), snd = document.querySelector('#sy-snd');
+      const playIt = () => play(`audio/syl/${String(it.idx).padStart(3, '0')}.mp3`, (on, err) => {
+        spk.classList.toggle('on', !!on); waves.classList.toggle('on', !!on);
+        snd.textContent = err ? 'الصَّوْتُ لَمْ يَصِلْ بَعْد' : (on ? 'جَارِي السَّمَاع…' : 'اِضْغَطْ لِلسَّمَاع مَرَّةً أُخْرَى');
+      });
+      spk.onclick = () => { sfx('tap'); playIt(); };
+      setTimeout(playIt, 120);
+      let locked = false;
+      document.querySelectorAll('.dx-opt').forEach(b => {
+        b.onclick = () => {
+          if (locked) return; locked = true;
+          const ok = b.dataset.v === good;
+          document.querySelectorAll('.dx-opt').forEach(x => {
+            x.disabled = true;
+            if (x.dataset.v === good) { x.classList.add('ok'); x.querySelector('.mark').textContent = '✓'; }
+            if (x === b && !ok) { x.classList.add('bad'); x.querySelector('.mark').textContent = '✕'; }
+          });
+          const fb = document.querySelector('#sy-fb'), why = document.querySelector('#sy-why');
+          why.hidden = false;
+          why.innerHTML = `الْمَقْطَعُ: <b style="font-family:'Abjad Naskh',Arial;font-size:1.6em">${it.syllable}</b> · كَلِمَاتُهُ: ${it.words.filter(w => opening(w) === it.syllable).join(' · ')}`;
+          if (ok) {
+            st.score += 1; st.streak += 1; st.streakBest = Math.max(st.streakBest, st.streak);
+            const bonus = st.streak >= 3 ? 3 : 0, gain = 5 + bonus;
+            st.earned += gain; addPoints(gain);
+            fb.className = 'dx-feedback good';
+            fb.textContent = bonus ? `أَحْسَنْتَ! سِلْسِلَةٌ ×${n(st.streak)} · +${n(gain)}` : `أَحْسَنْتَ! +${n(gain)}`;
+            sfx(st.streak >= 3 ? 'streak' : 'right');
+            const p = document.querySelector('#dx-pts'); if (p) p.textContent = `+${n(st.earned)}`;
+          } else {
+            st.streak = 0; fb.className = 'dx-feedback bad';
+            fb.textContent = `الصَّحِيحُ: ${good}`; sfx('wrong');
+          }
+          const sp = document.querySelector('#dx-streak');
+          if (sp) { sp.textContent = `🔥 ${n(st.streak)}`; sp.classList.toggle('hot', st.streak >= 3); sp.classList.add('pop'); setTimeout(() => sp.classList.remove('pop'), 460); }
+          setTimeout(() => { st.i += 1; if (st.i >= pool.length) finish(); else stage(); }, 1700);
+        };
+      });
+    }
+    function finish() {
+      const pct = st.score / pool.length;
+      const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+      S.sylBest = Math.max(Number(S.sylBest) || 0, st.score);
+      S.sylStars = Math.max(Number(S.sylStars) || 0, stars);
+      save(); syncTop();
+      if (stars >= 2) sfx('win');
+      scr().innerHTML = `<div class="dx"><section class="dx-play dx-end">
+        <div class="dx-stars">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'lit' : ''}" style="animation-delay:${k * .18}s">★</span>`).join('')}</div>
+        <div class="dx-big">${n(st.score)} / ${n(pool.length)}</div>
+        <div class="dx-badge">✦ رَبَحْتَ ${n(st.earned)} نُقْطَة</div>
+        <div class="dx-cta" style="justify-content:center">
+          <button class="dx-btn gold" id="sy-again">اِلْعَبْ مَرَّةً أُخْرَى</button>
+          <a class="dx-btn" href="#syl">رُجُوعٌ</a>
+        </div>
+      </section></div>`;
+      document.querySelector('#sy-again').onclick = () => { sfx('tap'); sylGame(); };
+    }
+    stage();
+  }
+
+  const ROUTES = { studio, dict: dictHome, syl: sylHome };
   window.ABJAD_GAMES2 = ROUTES;
-  // لو الصفحة اتفتحت على مسار من مساراتنا قبل ما الملف يتحمّل، نرسمه دلوقتي
   const boot = () => { const r = (location.hash || '').slice(1); if (ROUTES[r]) ROUTES[r](); };
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
   else window.addEventListener('DOMContentLoaded', boot);
