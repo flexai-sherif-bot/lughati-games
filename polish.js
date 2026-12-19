@@ -507,3 +507,30 @@
   [250, 700, 1400, 2500].forEach(function (t) { setTimeout(fixTop, t); });
   window.addEventListener('resize', function () { setTimeout(fixTop, 200); });
 })();
+
+/* ===== أسئلة «صَحِيح / خَطَأ»: تكبير علامتي ✔ و✘ وتسميتها لقارئ الشاشة ===== */
+(function () {
+  var CSS = ''
+    + '.sg-opt.sg-tf{font-size:34px !important;line-height:1.1 !important;font-weight:900 !important;'
+    + 'min-height:74px;display:flex;align-items:center;justify-content:center;padding:10px 8px !important}'
+    + '.sg-opt.sg-tf-yes{color:#0b7a3b !important}'
+    + '.sg-opt.sg-tf-no{color:#b91c1c !important}'
+    + '.sg-tf-badge{display:block;font-size:13px;font-weight:900;line-height:1.4;opacity:.85;margin-top:2px}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  function tag() {
+    var opts = document.querySelectorAll('.sg-opt');
+    for (var i = 0; i < opts.length; i += 1) {
+      var b = opts[i];
+      if (b.dataset.tfDone === '1') continue;
+      var t = (b.textContent || '').trim();
+      if (t === '\u2714' || t === '\u2713') {
+        b.classList.add('sg-tf', 'sg-tf-yes'); b.setAttribute('aria-label', '\u0635\u064e\u062d\u064a\u062d'); b.dataset.tfDone = '1';
+      } else if (t === '\u2718' || t === '\u2717') {
+        b.classList.add('sg-tf', 'sg-tf-no'); b.setAttribute('aria-label', '\u062e\u064e\u0637\u064e\u0623'); b.dataset.tfDone = '1';
+      }
+    }
+  }
+  setInterval(tag, 350);
+  document.addEventListener('DOMContentLoaded', tag);
+  tag();
+})();

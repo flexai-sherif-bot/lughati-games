@@ -1,4 +1,4 @@
-/* SW_VERSION 2026-12-19a — تحديث المانيفست عند إضافة صفحات جديدة */
+/* SW_VERSION 2026-12-19b — تحديث المانيفست عند إضافة صفحات جديدة */
 var MANIFEST = null, KEY = null;
 function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
 self.addEventListener('install', function () { self.skipWaiting(); });
