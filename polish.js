@@ -558,6 +558,7 @@
   var CSS = ''
     + '.sgtf-ov{position:fixed;inset:0;z-index:99999;background:rgba(8,12,30,.8);display:flex;align-items:center;justify-content:center;padding:14px}'
     + '.sgtf-panel{position:relative;background:#fff;border-radius:22px;max-width:640px;width:100%;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);direction:rtl;text-align:center;max-height:92vh;overflow:auto}'
+    + '.sgtf-ins{font-size:15px;font-weight:800;color:#475569;margin:2px 0 8px}'
     + '.sgtf-h{font-size:17px;font-weight:900;color:#0f4c81;margin-bottom:4px}'
     + '.sgtf-spk{display:none;margin:2px auto 0;width:56px;height:56px;border-radius:50%;border:2px solid #0f4c81;background:#e8f1fb;font-size:24px;cursor:pointer}'
     + '.sgtf-q{font-size:29px;font-weight:900;line-height:1.9;color:#12233d;margin:16px 0 20px}'
@@ -597,6 +598,7 @@
     var x = document.createElement('button'); x.className = 'sgtf-x'; x.textContent = '\u00d7';
     x.onclick = function () { ov.remove(); };
     p.appendChild(x);
+    var ins = document.createElement('div'); ins.className = 'sgtf-ins'; ins.textContent = '\u0627\u0642\u0652\u0631\u064e\u0623\u0650 \u0627\u0644\u0652\u0639\u0650\u0628\u064e\u0627\u0631\u064e\u0629\u064e\u060c \u062b\u064f\u0645\u0651\u064e \u0627\u062e\u0652\u062a\u064e\u0631\u0652: \u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c.';
     var h = document.createElement('div'); h.className = 'sgtf-h';
     var qEl = document.createElement('div'); qEl.className = 'sgtf-q';
     var b1 = document.createElement('button'); b1.className = 'yes'; b1.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c';
@@ -608,7 +610,7 @@
     fetch('/lughati-games/audio/tf/' + SLUG + '/q1.mp3', { method: 'HEAD' }).then(function (r) { if (r.ok) { spk.style.display = 'inline-block'; spk.dataset.ok = '1'; } }).catch(function () {});
     var fb = document.createElement('div'); fb.className = 'sgtf-fb';
     var next = document.createElement('button'); next.className = 'sgtf-next'; next.textContent = '\u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 \u0627\u0644\u062a\u0651\u064e\u0627\u0644\u064a'; next.style.display = 'none';
-    p.appendChild(h); p.appendChild(spk); p.appendChild(qEl); p.appendChild(bw); p.appendChild(fb); p.appendChild(next);
+    p.appendChild(ins); p.appendChild(h); p.appendChild(spk); p.appendChild(qEl); p.appendChild(bw); p.appendChild(fb); p.appendChild(next);
     document.body.appendChild(ov);
 
     function render() {
