@@ -608,7 +608,7 @@
 
     function render() {
       var q = items[i];
-      h.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c \u00b7 \u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 ' + (i + 1) + ' \u0645\u0650\u0646\u0652 ' + items.length;
+      h.textContent = '\u0635\u064e\u062d\u0650\u064a\u062d\u064c \u0623\u064e\u0645\u0652 \u062e\u064e\u0637\u064e\u0623\u064c \u00b7 \u0627\u0644\u0633\u0651\u064f\u0624\u0627\u0644 ' + ar(i + 1) + ' \u0645\u0650\u0646\u0652 ' + ar(items.length);
       qEl.textContent = q.q;
       fb.textContent = ''; next.style.display = 'none';
       b1.disabled = false; b2.disabled = false;
