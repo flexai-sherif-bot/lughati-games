@@ -8,9 +8,26 @@
     if (window.__qShuffled) return;
     window.__qShuffled = true;
     var a = L.all, i, j, t;
-    for (i = a.length - 1; i > 0; i--) {
+    // أسئلة «صحيح/خطأ» (علامتا ✔ و✘) تفضل في أول اللوحة عشان الطالب يلاقيها،
+    // والباقي بيتخلط عشوائيًا زي الأول.
+    var tf = [], rest = [], k;
+    for (k = 0; k < a.length; k++) {
+      var c = a[k] && a[k].correct;
+      if (c === '\u2714' || c === '\u2718') tf.push(a[k]); else rest.push(a[k]);
+    }
+    for (i = rest.length - 1; i > 0; i--) {
       j = Math.floor(Math.random() * (i + 1));
-      t = a[i]; a[i] = a[j]; a[j] = t;
+      t = rest[i]; rest[i] = rest[j]; rest[j] = t;
+    }
+    if (tf.length) {
+      a.length = 0;
+      for (k = 0; k < tf.length; k++) a.push(tf[k]);
+      for (k = 0; k < rest.length; k++) a.push(rest[k]);
+    } else {
+      for (i = a.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1));
+        t = a[i]; a[i] = a[j]; a[j] = t;
+      }
     }
   } catch (e) {}
 })();
