@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/lughati-games/lock/boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقة صفية — أ/ شريف الدمرداش</title>
+<style>
+:root{--gold:#ffd84d}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:'Tajawal','Cairo',system-ui,Tahoma,sans-serif;color:#fff;
+background:radial-gradient(circle at 50% 0%,#1d4ed8 0%,transparent 55%),linear-gradient(160deg,#030f3a,#0a2a8a 55%,#061a4d);
+min-height:100vh}
+h1{font-size:24px;margin:0 0 6px;color:var(--gold)}
+.sub{opacity:.85;font-size:14px;margin:0 0 16px;line-height:1.7}
+.card{background:rgba(255,255,255,.07);border:2px solid rgba(255,216,77,.4);border-radius:20px;padding:16px;margin-bottom:14px}
+select,input,button{font:700 16px/1.5 inherit;color:#fff}
+select,input{width:100%;padding:12px;border-radius:12px;border:2px solid rgba(255,216,77,.5);background:rgba(0,0,0,.35)}
+button{padding:12px 18px;border:0;border-radius:14px;cursor:pointer;color:#3a2600;background:linear-gradient(180deg,#ffe27a,#ffb703);font-weight:800}
+button.alt{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.3)}
+button:disabled{opacity:.45;cursor:default}
+.code{font-size:44px;font-weight:900;letter-spacing:10px;color:var(--gold);text-align:center;direction:ltr}
+.link{font-size:13px;text-align:center;opacity:.9;direction:ltr}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.12);font-size:17px}
+td.pts{text-align:left;color:var(--gold);font-weight:800;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hide{display:none}
+.big{font-size:20px;font-weight:800;line-height:1.7}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.35);font-size:13px;margin:0 0 0 6px}
+</style>
+</head>
+<body>
+<h1>🎯 مسابقة صفية</h1>
+<p class="sub">اختار الدرس، اضغط «ابدأ جلسة»، واعرض الكود على الطلاب. الترتيب بيتحدّث لحظيًا.</p>
+
+<div class="card" id="setup">
+  <label style="font-size:14px;opacity:.9">الدرس</label>
+  <select id="lesson"></select>
+  <div class="row" style="margin-top:12px">
+    <button id="createBtn">ابدأ جلسة جديدة</button>
+    <button class="alt" id="reloadBtn">تحديث قائمة الدروس</button>
+  </div>
+  <p class="sub" id="msg" style="margin:10px 0 0"></p>
+</div>
+
+<div class="card hide" id="live">
+  <div class="code" id="code">-----</div>
+  <div class="link" id="joinLink"></div>
+  <p class="sub" style="text-align:center;margin:10px 0 0">الطلاب يفتحوا الرابط ويكتبوا الكود واسمهم</p>
+  <div class="row" style="margin-top:14px">
+    <button id="startBtn">ابدأ الأسئلة</button>
+    <button class="alt" id="nextBtn">السؤال التالي</button>
+    <button class="alt" id="endBtn">إنهاء المسابقة</button>
+  </div>
+  <p class="big" id="qLine" style="margin:14px 0 6px"></p>
+  <p class="sub" id="qOpts" style="margin:0 0 10px"></p>
+</div>
+
+<div class="card hide" id="board">
+  <p class="big" style="margin:0 0 8px">الترتيب <span class="chip" id="count">٠</span></p>
+  <table><tbody id="rows"></tbody></table>
+</div>
+
+<script>
+(function () {
+  var SERVER = 'https://sherif-platform.onrender.com';
+  var $ = function (i) { return document.getElementById(i); };
+  var state = { code: '', hostKey: '', es: null, total: 0 };
+
+  function api(path, body) {
+    return fetch(SERVER + '/api/comp' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { return r.json().then(function (j) { j.__status = r.status; return j; }); });
+  }
+
+  function lessons() {
+    return fetch('/lughati-games/comp/lessons.json?cb=' + Date.now()).then(function (r) { return r.json(); })
+      .catch(function () { return null; });
+  }
+
+  function fillLessons(list) {
+    var sel = $('lesson');
+    sel.innerHTML = '';
+    var arr = [];
+    if (Array.isArray(list)) arr = list.map(function (s) { return { slug: s, title: s }; });
+    else if (list && typeof list === 'object') {
+      Object.keys(list).forEach(function (k) {
+        var v = list[k];
+        if (Array.isArray(v)) v.forEach(function (x) { arr.push({ slug: x.slug || x.id, title: x.title || x.name }); });
+        else arr.push({ slug: k, title: (v && v.title) || k });
+      });
+    }
+    arr = arr.filter(function (x) { return x && x.slug; });
+    arr.forEach(function (x) {
+      var o = document.createElement('option');
+      o.value = x.slug; o.textContent = (x.title || x.slug) + ' — ' + x.slug;
+      sel.appendChild(o);
+    });
+    if (!arr.length) {
+      var o = document.createElement('option');
+      o.value = 'g4-s2-u1-l1'; o.textContent = 'g4-s2-u1-l1 (افتراضي)';
+      sel.appendChild(o);
+    }
+  }
+
+  function loadLessonQuestions(slug) {
+    return new Promise(function (resolve, reject) {
+      var old = document.getElementById('lessonScript');
+      if (old) old.remove();
+      window.LESSON_SRC = null;
+      var s = document.createElement('script');
+      s.id = 'lessonScript';
+      s.src = '/lughati-games/' + slug + '/lesson.js?v=' + Date.now();
+      s.onload = function () {
+        var src = window.LESSON_SRC || (window.LESSON && window.LESSON.questions ? window.LESSON : null);
+        if (!src || !src.questions) return reject(new Error('مفيش أسئلة في الدرس'));
+        resolve(src);
+      };
+      s.onerror = function () { reject(new Error('فشل تحميل الدرس')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  $('reloadBtn').onclick = function () { lessons().then(fillLessons); };
+
+  $('createBtn').onclick = function () {
+    var slug = $('lesson').value;
+    $('msg').textContent = 'بنجهّز الجلسة…';
+    loadLessonQuestions(slug).then(function (src) {
+      var qs = src.questions.filter(function (q) { return q && q.q && q.correct; }).map(function (q) {
+        return { q: q.q, correct: q.correct, wrong: (q.wrong || []).slice(0, 3), why: q.why || '' };
+      });
+      return api('/create', { title: (src.title || slug), questions: qs });
+    }).then(function (r) {
+      if (r.error) { $('msg').textContent = r.error; return; }
+      state.code = r.code; state.hostKey = r.hostKey; state.total = r.total;
+      $('code').textContent = r.code;
+      $('joinLink').textContent = 'رابط الطلاب: ' + SERVER + '/comp/  —  الكود: ' + r.code;
+      $('setup').classList.add('hide'); $('live').classList.remove('hide'); $('board').classList.remove('hide');
+      $('msg').textContent = '';
+      watch();
+    }).catch(function (e) { $('msg').textContent = e.message || 'حصلت مشكلة'; });
+  };
+
+  function watch() {
+    if (state.es) { try { state.es.close(); } catch (e) {} }
+    var es = new EventSource(SERVER + '/api/comp/stream?code=' + state.code);
+    state.es = es;
+    es.onmessage = function (ev) {
+      var s; try { s = JSON.parse(ev.data); } catch (e) { return; }
+      $('count').textContent = s.players.length;
+      var rows = $('rows'); rows.innerHTML = '';
+      s.players.forEach(function (p, i) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + (i + 1) + '. ' + p.name + '</td><td class="pts">' + p.pts + ' ⭐</td>';
+        rows.appendChild(tr);
+      });
+      if (s.status === 'live' && s.question) {
+        $('qLine').textContent = 'س' + (s.qi + 1) + ' من ' + s.total + ': ' + s.question.q;
+        $('qOpts').textContent = s.question.options.join('  ·  ');
+      } else if (s.status === 'done') {
+        $('qLine').textContent = 'انتهت المسابقة 🎉';
+        $('qOpts').textContent = '';
+      } else {
+        $('qLine').textContent = 'في انتظار الطلاب…';
+        $('qOpts').textContent = '';
+      }
+    };
+  }
+
+  function control(action) {
+    api('/control', { code: state.code, hostKey: state.hostKey, action: action }).then(function (r) {
+      if (r.error) $('msg').textContent = r.error;
+    });
+  }
+  $('startBtn').onclick = function () { control('start'); };
+  $('nextBtn').onclick = function () { control('next'); };
+  $('endBtn').onclick = function () { control('end'); };
+
+  lessons().then(fillLessons);
+})();
+</script>
+</body>
+</html>
