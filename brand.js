@@ -301,7 +301,8 @@
     + 'text-shadow:0 1px 3px rgba(0,0,0,.45)}'
     + '.lg-footcredits .fc-line{font-size:16px;font-weight:800;color:#ffd84d}'
     + '@media(max-width:480px){.lg-footcredits .fc-school{font-size:16px}.lg-footcredits .fc-line{font-size:14px}}'
-    + '.sg-credits{font-size:15px !important;font-weight:800 !important;color:#ffd84d !important;line-height:1.9 !important}';
+    + '.sg-credits{font-size:16.5px !important;font-weight:800 !important;color:#ffd84d !important;line-height:2 !important;gap:4px 18px !important}'
+    + '.sg-credits>span:first-child{font-size:18.5px !important;font-weight:900 !important;color:#ffe9a3 !important}';
 
   function style() {
     if (document.getElementById('lg-foot-css')) return;
