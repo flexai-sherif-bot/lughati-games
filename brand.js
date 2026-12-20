@@ -267,3 +267,13 @@
   else later();
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
 })();
+
+/* ===== تحميل عدّاد أسماء الطلاب ===== */
+(function () {
+  if (window.__namesCounterLoader) return;
+  window.__namesCounterLoader = true;
+  var s = document.createElement('script');
+  s.src = '/lughati-games/names-count.js?v=20261220a';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
