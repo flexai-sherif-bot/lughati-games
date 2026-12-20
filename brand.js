@@ -1,6 +1,6 @@
 /* ===== هوية ابن رشد داخل شاشة السؤال (موقع ألعاب لغتي الجميلة) =====
-   يضيف: لوجو صغير ٣٨px في ركن بطاقة السؤال + سطر التوقيع واسم المدرسة أسفلها.
-   لا يعدّل أي عنصر قائم: يضيف عنصرين فقط، مرة واحدة لكل بطاقة. */
+   يضيف: شريط الاسم الثابت أعلى الصفحة + لوجو المدرسة في بطاقة السؤال + سطر اسم المدرسة أسفل السؤال.
+   لا يعدّل أي عنصر قائم: يضيف عناصر فقط، مرة واحدة لكل بطاقة. */
 (function () {
   if (window.__ibnBrandLg) return;
   window.__ibnBrandLg = true;
@@ -11,23 +11,26 @@
 
   var CSS = ''
     + '.sg-qwrap{position:relative}'
-    + '.ibn-logo{position:absolute;top:6px;right:8px;height:38px;width:auto;background:#fff;'
-    + 'border-radius:6px;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none;z-index:3}'
-    + '.ibn-sig{margin-top:6px;padding:6px 10px 2px;border-top:1px dashed rgba(255,255,255,.45);'
-    + 'text-align:center;font-family:Cairo,Tahoma,sans-serif;line-height:1.7;color:#fff;'
-    + 'text-shadow:0 1px 3px rgba(0,0,0,.45)}'
-    + '.ibn-sig .ibn-s1{display:block;font-size:12px;font-weight:700}'
-    + '.ibn-sig .ibn-s2{display:block;font-size:11.5px;opacity:.95}'
-    + '#lg-namebar{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:center;'
+    + '.ibn-logo{position:absolute;top:4px;left:8px;right:auto;height:60px;width:auto;background:#fff;'
+    + 'border:1px solid rgba(255,216,77,.95);border-radius:9px;padding:3px 6px;'
+    + 'box-shadow:0 2px 7px rgba(0,0,0,.28);pointer-events:none;z-index:3}'
+    + '[data-ibn="1"] .sg-qbox{padding-left:104px}'
+    + '.ibn-sig{margin:8px 0 2px;padding:7px 10px 3px;border-top:1px dashed rgba(255,216,77,.55);'
+    + 'text-align:center;font-family:Cairo,Tahoma,sans-serif;line-height:1.7}'
+    + '.ibn-sig .ibn-s2{display:block;font-size:15px;font-weight:900;color:#ffd84d;'
+    + 'text-shadow:0 1px 3px rgba(0,0,0,.5)}'
+    + '.ibn-sig .ibn-s1{display:block;font-size:12px;font-weight:700;color:#eaf1ff;opacity:.95}'
+    + '#lg-namebar{position:fixed;top:0;left:0;right:0;z-index:8999;display:flex;flex-wrap:wrap;align-items:center;'
     + 'justify-content:center;gap:2px 12px;padding:9px 14px;'
     + 'background:linear-gradient(180deg,#123a8f 0%,#0b2a6b 55%,#071c4a 100%);'
     + 'border-bottom:2px solid #ffd84d;box-shadow:0 6px 18px rgba(4,12,32,.35);'
     + 'text-align:center;line-height:1.55;font-family:Cairo,Tahoma,sans-serif}'
     + '#lg-namebar .nb-t{font-weight:900;font-size:clamp(16px,3.6vw,21px);color:#ffd84d;'
     + 'text-shadow:0 1px 0 rgba(0,0,0,.4)}'
-    + '#lg-namebar .nb-s{font-weight:700;font-size:clamp(11px,2.6vw,13px);color:#dce6ff;opacity:.95}'
+    + '#lg-namebar .nb-s{font-weight:800;font-size:clamp(12px,2.8vw,14.5px);color:#ffe9a3;opacity:.98}'
     + '#lg-namebar .nb-dot{width:5px;height:5px;border-radius:50%;background:#ffd84d;opacity:.9}'
-    + '@media(max-width:480px){#lg-namebar{padding:7px 10px;gap:0 8px}#lg-namebar .nb-dot{display:none}}';
+    + '@media(max-width:480px){#lg-namebar{padding:7px 10px;gap:0 8px}#lg-namebar .nb-dot{display:none}'
+    + '.ibn-logo{height:46px}[data-ibn="1"] .sg-qbox{padding-left:84px}}';
 
   function style() {
     if (document.getElementById('ibn-brand-css')) return;
@@ -49,9 +52,17 @@
       img.setAttribute('aria-hidden', 'true');
       q.appendChild(img);
     }
+    if (!card.querySelector('.ibn-sig')) {
+      var sig = document.createElement('div');
+      sig.className = 'ibn-sig';
+      var s2 = document.createElement('span'); s2.className = 'ibn-s2'; s2.textContent = SCHOOL;
+      var s1 = document.createElement('span'); s1.className = 'ibn-s1'; s1.textContent = SIG;
+      sig.appendChild(s2); sig.appendChild(s1);
+      q.parentNode.insertBefore(sig, q.nextSibling);
+    }
   }
 
-  /* ---------- شريط اسم الأستاذ أعلى كل صفحة ---------- */
+  /* ---------- شريط اسم الأستاذ أعلى كل صفحة (ثابت لا يتحرك مع السكرول) ---------- */
   function namebar() {
     if (document.getElementById('lg-namebar') || !document.body) return;
     style();
@@ -62,25 +73,27 @@
     var sc = document.createElement('span'); sc.className = 'nb-s'; sc.textContent = SCHOOL;
     d.appendChild(t); d.appendChild(dot); d.appendChild(sc);
     document.body.insertBefore(d, document.body.firstChild);
-    // لو فيه شريط تنقّل ثابت فوق الصفحة، ننزّل شريط الاسم تحته ونزود مساحة فوق المحتوى
+
     var tries = 0;
     function offsetBar() {
       tries++;
+      var nh = Math.round(d.getBoundingClientRect().height) || 0;
+      var gb = document.querySelector('.gamebar');
+      var gh = 0, fixed = false;
       try {
-        var gb = document.querySelector('.gamebar');
         if (gb && getComputedStyle(gb).position === 'fixed') {
-          var h = Math.round(gb.getBoundingClientRect().height);
-          if (h > 0) {
-            document.body.style.paddingTop = h + 'px';
-            return true;
-          }
+          fixed = true;
+          gh = Math.round(gb.getBoundingClientRect().height) || 0;
+          gb.style.top = (nh + 8) + 'px';
         }
       } catch (e) {}
-      return false;
+      document.body.style.paddingTop = (nh + (fixed ? gh + 16 : 6)) + 'px';
+      return nh > 0 && (tries > 12 || fixed || !gb);
     }
     if (!offsetBar()) {
-      var t1 = setInterval(function () { if (offsetBar() || tries > 20) clearInterval(t1); }, 250);
+      var t1 = setInterval(function () { if (offsetBar() || tries > 24) clearInterval(t1); }, 250);
     }
+    window.addEventListener('resize', offsetBar);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', namebar);
   else namebar();
@@ -266,6 +279,92 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
   else later();
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+})();
+
+/* ===== فوتر الاعتمادات: اسم المدرسة + إعداد + المشرف + الوكيل + المدير — بالذهب وبخط أكبر =====
+   يظهر مرة واحدة أسفل الصفحة، ولو الصفحة فيها فوتر الاعتمادات الأصلي (.sg-credits) ما يتكررش. */
+(function () {
+  if (window.__lgFootCredits) return;
+  window.__lgFootCredits = true;
+
+  var SCHOOL = 'ابتدائية ابن رشد بالمهدية أهلي بنين';
+  var DEF = [SCHOOL, 'إعداد أ/ شريف الدمرداش', 'المشرف التربوي أ/ كارم إمبابي',
+             'وكيل المدرسة: د/ عبد الرحمن الحداد', 'مدير المدرسة: أ/ سعد الشهراني'];
+
+  var CSS = ''
+    + '.lg-footcredits{margin:26px auto 18px;max-width:920px;padding:14px 18px;'
+    + 'border-top:2px solid #ffd84d;border-radius:14px;'
+    + 'background:linear-gradient(180deg,rgba(9,32,86,.94),rgba(6,22,62,.94));'
+    + 'text-align:center;font-family:Cairo,Tahoma,sans-serif;line-height:1.95;'
+    + 'box-shadow:0 6px 18px rgba(3,12,34,.3)}'
+    + '.lg-footcredits .fc-school{font-size:18px;font-weight:900;color:#ffe9a3;'
+    + 'text-shadow:0 1px 3px rgba(0,0,0,.45)}'
+    + '.lg-footcredits .fc-line{font-size:16px;font-weight:800;color:#ffd84d}'
+    + '@media(max-width:480px){.lg-footcredits .fc-school{font-size:16px}.lg-footcredits .fc-line{font-size:14px}}'
+    + '.sg-credits{font-size:15px !important;font-weight:800 !important;color:#ffd84d !important;line-height:1.9 !important}';
+
+  function style() {
+    if (document.getElementById('lg-foot-css')) return;
+    var s = document.createElement('style');
+    s.id = 'lg-foot-css';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function lines() {
+    var cfg = window.SITE_CONFIG || {};
+    var c = (cfg.credits && cfg.credits.length) ? cfg.credits : DEF;
+    var teacher = cfg.teacher || DEF[1];
+    var out = [];
+    out.push(c[0] || SCHOOL);
+    if (teacher && out.indexOf(teacher) === -1) out.push(teacher);
+    for (var i = 1; i < c.length; i++) if (out.indexOf(c[i]) === -1) out.push(c[i]);
+    return out;
+  }
+
+  function host() {
+    var best = null, bestH = 0;
+    var all = document.querySelectorAll('div,main,section');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var cs;
+      try { cs = getComputedStyle(el); } catch (e) { continue; }
+      if (!/auto|scroll/.test(cs.overflowY)) continue;
+      var h = el.scrollHeight - el.clientHeight;
+      if (h > bestH) { bestH = h; best = el; }
+    }
+    return best || document.querySelector('main') || document.body;
+  }
+
+  function tick() {
+    style();
+    var existing = document.querySelector('.sg-credits');
+    var mine = document.querySelector('.lg-footcredits');
+    if (existing) { if (mine) mine.remove(); return; }
+    if (mine && mine.isConnected) return;
+    var h = host();
+    if (!h || !h.appendChild) return;
+    var box = document.createElement('div');
+    box.className = 'lg-footcredits';
+    var L = lines();
+    for (var i = 0; i < L.length; i++) {
+      var d = document.createElement('div');
+      d.className = i === 0 ? 'fc-school' : 'fc-line';
+      d.textContent = L[i];
+      box.appendChild(d);
+    }
+    h.appendChild(box);
+  }
+
+  var p = false;
+  function later() {
+    if (p) return;
+    p = true;
+    setTimeout(function () { p = false; try { tick(); } catch (e) {} }, 400);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
+  else later();
+  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
 
 /* ===== تحميل عدّاد أسماء الطلاب ===== */
