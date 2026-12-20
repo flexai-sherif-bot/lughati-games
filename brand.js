@@ -273,7 +273,7 @@
   if (window.__namesCounterLoader) return;
   window.__namesCounterLoader = true;
   var s = document.createElement('script');
-  s.src = '/lughati-games/names-count.js?v=20261220a';
+  s.src = '/lughati-games/names-count.js?v=20261220b';
   s.defer = true;
   document.head.appendChild(s);
 })();
