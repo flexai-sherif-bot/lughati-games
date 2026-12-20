@@ -341,7 +341,17 @@
     style();
     var existing = document.querySelector('.sg-credits');
     var mine = document.querySelector('.lg-footcredits');
-    if (existing) { if (mine) mine.remove(); return; }
+    if (existing) {
+      if (mine) mine.remove();
+      var t = (window.SITE_CONFIG && window.SITE_CONFIG.teacher) || DEF[1];
+      if (t && existing.textContent.indexOf(t) === -1) {
+        var sp = document.createElement('span');
+        sp.textContent = t;
+        sp.setAttribute('data-lg-credit', '1');
+        existing.appendChild(sp);
+      }
+      return;
+    }
     if (mine && mine.isConnected) return;
     var h = host();
     if (!h || !h.appendChild) return;
