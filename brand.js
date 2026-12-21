@@ -397,3 +397,34 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* ===== بطاقة «سجل المتابعة» في الصفحة الرئيسية ===== */
+(function () {
+  if (!/^\/lughati-games\/?(\?.*)?$/.test(location.pathname + location.search)) return;
+  var LINK = '/lughati-games/mutaaba3a/';
+  function inject() {
+    var cards = [].slice.call(document.querySelectorAll('a.card'));
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.textContent.indexOf('مُسَابَقَةٌ صَفِّيَّة') < 0) continue;
+      var parent = c.parentNode;
+      if (!parent || parent.querySelector('.mtb-card')) continue;
+      var a = document.createElement('a');
+      a.className = 'card mtb-card';
+      a.href = LINK;
+      a.setAttribute('style', '--c1:#0a2a8a;--c2:#38bdf8;--c3:#ffd84d');
+      a.innerHTML = '<span class="card-glow"></span><b>📋 سِجِلُّ الْمُتَابَعَة</b>' +
+        '<span class="card-meta">حضور · واجبات · مشاركة · مشاريع — وطباعة الورقة</span>' +
+        '<span class="card-go">افتح السجل ←</span>';
+      parent.insertBefore(a, c.nextSibling);
+    }
+  }
+  function start() {
+    inject();
+    try {
+      new MutationObserver(function () { inject(); }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
