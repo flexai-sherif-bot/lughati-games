@@ -352,6 +352,8 @@
     $('#setPrincipal').value = S.settings.principal;
     $('#setNames').value = S.rosters[S.active].students.join('\n');
     $('#setTitle').textContent = 'إعدادات فصل: ' + S.rosters[S.active].name;
+    var un = (MTB_DATA.classes.filter(function (c) { return c.id === S.active; })[0] || {}).unverified || [];
+    $('#setUnv').textContent = un.length ? ('أسماء تحتاج تأكيد من الورقة (' + ar(un.length) + '): ' + un.join(' — ')) : '';
     $('#settings').hidden = false;
   }
   function applySettings() {
