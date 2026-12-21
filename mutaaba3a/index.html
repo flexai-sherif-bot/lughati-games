@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/lughati-games/lock/boot.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل المتابعة — مدارس ابن رشد</title>
+<meta name="theme-color" content="#0a2a8a">
+<link rel="icon" href="../img/ibn-roshd-logo.png">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<style>
+:root{
+  --navy:#0a2a8a; --navy2:#061a4d; --deep:#030f3a; --gold:#ffd84d; --gold2:#ffb703;
+  --cream:#ffe9a8; --ink:#0a1f55; --line:#c9d4ee; --soft:#eef2fb; --ok:#1f7a5a; --warn:#b9770e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo","Tahoma",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(170deg,#f4f7ff,#e8eefb 60%,#f7f9ff);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+header{
+  background:linear-gradient(135deg,var(--deep),var(--navy) 55%,#123a9e);
+  color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  box-shadow:0 6px 20px rgba(3,15,58,.25);position:sticky;top:0;z-index:20
+}
+header img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.htxt{display:flex;flex-direction:column;line-height:1.25}
+.htxt b{font-size:19px;letter-spacing:.2px}
+.htxt span{font-size:12px;color:var(--cream);opacity:.95}
+.hbtns{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer}
+.b{
+  border:0;border-radius:12px;padding:9px 13px;font-size:14px;font-weight:700;
+  background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(3,15,58,.18)
+}
+.b.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2a00}
+.b.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.b:active{transform:translateY(1px)}
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:15
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:999px;
+  padding:7px 14px;font-size:14px;font-weight:700
+}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wk{display:flex;align-items:center;gap:6px;font-size:14px}
+.wk button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--navy)}
+.wk input[type=date]{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:13px;color:var(--navy)}
+.chip{border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--navy)}
+.chip.ok{background:#e7f6ef;color:var(--ok);border-color:#bfe6d6}
+.chip.off{background:#fdf3e3;color:var(--warn);border-color:#f0dcb8}
+main{padding:12px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+@media (max-width:900px){ main{grid-template-columns:1fr} }
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(10,31,85,.06)}
+.gridwrap{overflow:auto;max-height:calc(100vh - 210px);border-radius:16px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#0a2a8a,#123a9e);color:#fff;
+  padding:7px 6px;font-weight:700;font-size:12.5px;text-align:center;white-space:nowrap
+}
+thead tr:nth-child(2) th{top:34px;background:#123a9e;font-size:11.5px;color:var(--cream)}
+th.nm,th.nm2{position:sticky;inset-inline-start:0;z-index:4;background:#0a2a8a;text-align:start;padding-inline-start:10px;min-width:150px}
+thead tr:nth-child(2) th.sub0{background:#123a9e}
+tbody th.nm{
+  position:sticky;inset-inline-start:0;z-index:2;background:#f7f9ff;text-align:start;font-weight:600;
+  padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis
+}
+tbody tr:nth-child(even) th.nm{background:#eef2fb}
+tbody td{border-bottom:1px solid var(--line);border-inline-start:1px solid #e3e9f7;text-align:center;padding:3px}
+tbody tr:nth-child(even) td{background:#fafbff}
+.tog{
+  width:32px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#9aa8c7;
+  font-size:14px;font-weight:700;line-height:1
+}
+.tog.on{background:#e7f6ef;border-color:#9fd8c0;color:var(--ok)}
+.tog.att{min-width:52px;width:auto;padding:0 6px;font-size:11.5px}
+.tog.att.on{background:#e7f6ef;border-color:#9fd8c0;color:var(--ok)}
+.tog.att.off{background:#fdf3e3;border-color:#f0dcb8;color:var(--warn)}
+.tog.att.late{background:#eef4ff;border-color:#c3d6f7;color:#1b4bb5}
+td.tot{font-weight:800;color:var(--navy);background:#fffdf3!important}
+td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
+.side{display:flex;flex-direction:column;gap:12px}
+.side h3{margin:0;padding:12px 14px;font-size:15px;color:var(--navy);border-bottom:1px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px dashed #e3e9f7;font-size:13px}
+.toprow .tn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toprow .tv{font-weight:800;color:var(--navy)}
+.medal{width:20px;text-align:center}
+.muted{color:#8492b4;font-size:13px;padding:12px 14px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 14px;font-size:12.5px;color:#41537d}
+/* الإعدادات */
+.modal{position:fixed;inset:0;background:rgba(3,15,58,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:14px}
+.modal[hidden]{display:none}
+.sheet{background:#fff;border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(3,15,58,.35)}
+.sheet h2{margin:0;padding:14px 16px;font-size:17px;color:var(--navy);border-bottom:1px solid var(--line)}
+.sheet .body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .body .full{grid-column:1/-1}
+.sheet label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#41537d;font-weight:600}
+.sheet input,.sheet textarea{font-family:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--navy)}
+.sheet textarea{min-height:150px;line-height:1.7}
+.sheet .actions{display:flex;gap:8px;justify-content:flex-start;padding:0 16px 16px}
+#printArea{display:none}
+@media print{
+  header,.toolbar,main,.modal{display:none!important}
+  body{background:#fff}
+  #printArea{display:block;padding:0;color:#000;font-size:10.5px}
+  @page{size:A4 landscape;margin:8mm}
+  .ps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .ps-right div,.ps-left div{font-size:10px;line-height:1.55}
+  .ps-left{text-align:start}
+  .ps-mid{text-align:center;flex:1}
+  .ps-mid img{width:52px;height:52px;object-fit:contain}
+  .ps-title{font-size:19px;font-weight:800;margin-top:2px}
+  table.ps-t{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.ps-t th,table.ps-t td{border:1px solid #333;padding:2px 3px;text-align:center;font-size:9.5px}
+  table.ps-t th{background:#eef2fb;font-weight:700}
+  table.ps-t th.nm{width:22px}
+  table.ps-t th.nm2,table.ps-t td.nm2{width:130px;text-align:start;white-space:nowrap;overflow:hidden;font-size:9.5px}
+  .ps-t .dt{display:block;font-size:8.5px;font-weight:600}
+  .ps-foot{display:flex;justify-content:space-between;margin-top:16px;font-size:10.5px;font-weight:700}
+  .ps-foot div{text-align:center;line-height:1.7}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="../img/ibn-roshd-logo.png" alt="شعار مدارس ابن رشد">
+  <div class="htxt">
+    <b>سجل المتابعة</b>
+    <span>ابتدائية ابن رشد بالمهدية الأهلية - بنين — العام ١٤٤٧ / الفصل الأول</span>
+  </div>
+  <div class="hbtns">
+    <button class="b gold" id="btnPrint">🖨️ طباعة</button>
+    <button class="b" id="btnCsv">⬇️ تصدير Excel/CSV</button>
+    <button class="b ghost" id="btnBackup">نسخة احتياطية</button>
+    <button class="b ghost" id="btnRestore">استرجاع</button>
+    <button class="b ghost" id="btnSettings">⚙️ الإعدادات</button>
+    <input type="file" id="fileRestore" accept="application/json" hidden>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="tabs" id="tabs"></div>
+  <div class="wk">
+    <button id="prevW" title="الأسبوع السابق">‹</button>
+    <span id="weekRange"></span>
+    <button id="nextW" title="الأسبوع التالي">›</button>
+    <button id="todayW" title="الأسبوع الحالي">اليوم</button>
+    <input type="date" id="weekStart">
+  </div>
+  <span class="chip" id="autoState"></span>
+  <button class="b" id="btnAward">＋ نقطة مشاركة</button>
+  <span class="chip" id="clsName"></span>
+</div>
+
+<main>
+  <div class="card gridwrap"><table id="grid"></table></div>
+  <aside class="side">
+    <div class="card">
+      <h3>أعلى ٥ في الأسبوع</h3>
+      <div id="top"></div>
+    </div>
+    <div class="card">
+      <h3>طريقة النقاط</h3>
+      <div class="muted">اضغط الخانة مرة تتحوّل إلى ✓، واضغطها تاني ترجع فاضية.<br>
+      المشاريع: ضغطة = ★١، ضغطتين = ★٢، الثالثة ترجع فاضية.<br>
+      خانة الحضور تتقلّب: — ← حاضر ← غائب ← متأخر ← مستأذن.<br>
+      النقاط من عجلة الأسماء والمسابقات بتنزل في خانة «مشاركة» تلقائيًا.</div>
+    </div>
+  </aside>
+</main>
+
+<div class="foot card" style="margin:0 14px 24px">
+  <span id="footInfo"></span>
+</div>
+
+<div class="modal" id="settings" hidden>
+  <div class="sheet">
+    <h2 id="setTitle">الإعدادات</h2>
+    <div class="body">
+      <label>وزن المشاركة<input type="number" id="setWp" min="0" max="10" step="1"></label>
+      <label>وزن الواجبات<input type="number" id="setWhw" min="0" max="10" step="1"></label>
+      <label>وزن المشاريع<input type="number" id="setWpr" min="0" max="10" step="1"></label>
+      <label>نقاط الألعاب تلقائيًا
+        <select id="setAuto" style="padding:8px;border:1px solid var(--line);border-radius:10px;font-family:inherit">
+          <option value="on">تعمل</option><option value="off">موقوفة</option>
+        </select>
+      </label>
+      <label>العام الدراسي<input id="setYear"></label>
+      <label>الفصل الدراسي<input id="setTerm"></label>
+      <label>المادة<input id="setSubject"></label>
+      <label>وكيل المدرسة<input id="setDeputy"></label>
+      <label>مدير المدرسة<input id="setPrincipal"></label>
+      <label class="full">أسماء الطلاب (سطر لكل طالب)
+        <textarea id="setNames" spellcheck="false"></textarea>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="b gold" id="setSave">حفظ</button>
+      <button class="b" id="setClose">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
