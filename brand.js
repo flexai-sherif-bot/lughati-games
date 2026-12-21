@@ -387,3 +387,13 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* ===== جسر نقاط الألعاب → سجل المتابعة ===== */
+(function () {
+  if (window.__mtbBridgeLoader) return;
+  window.__mtbBridgeLoader = true;
+  var s = document.createElement('script');
+  s.src = '/lughati-games/mutaaba3a/bridge.js?v=1';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
