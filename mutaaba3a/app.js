@@ -11,6 +11,7 @@
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dt(d) { return '\u2066' + ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + '\u2069'; }
   function norm(s) {
     return String(s || '').replace(/[\u064B-\u0652\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
@@ -84,7 +85,7 @@
     var out = [];
     for (var i = 0; i < 5; i++) {
       var d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
-      out.push({ i: i, d: d, label: DAYS[i], short: ar(d.getDate()) + '/' + ar(d.getMonth() + 1) });
+      out.push({ i: i, d: d, label: DAYS[i], short: dt(d) });
     }
     return out;
   }
