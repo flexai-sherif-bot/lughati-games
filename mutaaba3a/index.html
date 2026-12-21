@@ -112,19 +112,19 @@ table{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;font-
 /* ورقة الطباعة — نفس التنسيق على الشاشة وفي الطبع */
 #printArea{font-family:"Cairo",Tahoma,sans-serif;color:#000;background:#fff}
   #printArea{display:block;padding:0;color:#000;font-size:10.5px}
-  .ps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .ps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:2px}
   .ps-right div,.ps-left div{font-size:10px;line-height:1.55}
   .ps-left{text-align:start}
   .ps-mid{text-align:center;flex:1}
-  .ps-mid img{width:52px;height:52px;object-fit:contain}
-  .ps-title{font-size:19px;font-weight:800;margin-top:2px}
+  .ps-mid img{width:46px;height:46px;object-fit:contain}
+  .ps-title{font-size:17px;font-weight:800;margin-top:0}
   table.ps-t{width:100%;border-collapse:collapse;table-layout:fixed}
-  table.ps-t th,table.ps-t td{border:1px solid #333;padding:2px 3px;text-align:center;font-size:9.5px}
+  table.ps-t th,table.ps-t td{border:1px solid #333;padding:1px 3px;text-align:center;font-size:9px;line-height:1.25}
   table.ps-t th{background:#eef2fb;font-weight:700}
   table.ps-t th.nm{width:22px}
   table.ps-t th.nm2,table.ps-t td.nm2{width:130px;text-align:start;white-space:nowrap;overflow:hidden;font-size:9.5px}
   .ps-t .dt{display:block;font-size:8.5px;font-weight:600}
-  .ps-foot{display:flex;justify-content:space-between;margin-top:16px;font-size:10.5px;font-weight:700}
+  .ps-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;font-weight:700}
   .ps-foot div{text-align:center;line-height:1.7}
 @media print{
   header,.toolbar,main,.modal,.foot{display:none!important}
@@ -217,6 +217,6 @@ table{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;font-
 <div id="printArea"></div>
 
 <script src="data.js?v=3"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
