@@ -82,6 +82,11 @@ tbody tr:nth-child(even) td{background:#fafbff}
 .tog.att.on{background:#e7f6ef;border-color:#9fd8c0;color:var(--ok)}
 .tog.att.off{background:#fdf3e3;border-color:#f0dcb8;color:var(--warn)}
 .tog.att.late{background:#eef4ff;border-color:#c3d6f7;color:#1b4bb5}
+
+thead th.tot{position:sticky;inset-inline-end:46px;z-index:5}
+thead th.rk{position:sticky;inset-inline-end:0;z-index:5}
+td.tot{position:sticky;inset-inline-end:46px;z-index:2;background:#fffdf3!important;box-shadow:-1px 0 0 var(--line)}
+td.rk{position:sticky;inset-inline-end:0;z-index:2;background:#fffdf3!important}
 td.tot{font-weight:800;color:var(--navy);background:#fffdf3!important}
 td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
 .side{display:flex;flex-direction:column;gap:12px}
@@ -209,6 +214,6 @@ td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
 <div id="printArea"></div>
 
 <script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
