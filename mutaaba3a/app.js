@@ -244,6 +244,7 @@
   }
 
   window.Mutaba3a = {
+    printSheet: printSheet,
     award: function (name, kind, day) {
       var list = [];
       try { list = JSON.parse(localStorage.getItem(QUEUE) || '[]'); } catch (e) {}
