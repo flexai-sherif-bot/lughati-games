@@ -59,20 +59,20 @@ main{padding:12px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(10,31,85,.06)}
 .gridwrap{overflow:auto;max-height:calc(100vh - 210px);border-radius:16px}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:700px;font-size:12px}
-thead th{
+#grid thead th{
   position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#0a2a8a,#123a9e);color:#fff;
   padding:7px 6px;font-weight:700;font-size:12.5px;text-align:center;white-space:nowrap
 }
-thead tr:nth-child(2) th{top:34px;background:#123a9e;font-size:11.5px;color:var(--cream)}
-th.nm,th.nm2{position:sticky;inset-inline-start:0;z-index:4;background:#0a2a8a;text-align:start;padding-inline-start:8px;min-width:120px}
-thead tr:nth-child(2) th.sub0{background:#123a9e}
-tbody th.nm{
+#grid thead tr:nth-child(2) th{top:34px;background:#123a9e;font-size:11.5px;color:var(--cream)}
+#grid th.nm,#grid th.nm2{position:sticky;inset-inline-start:0;z-index:4;background:#0a2a8a;text-align:start;padding-inline-start:8px;min-width:120px}
+#grid thead tr:nth-child(2) th.sub0{background:#123a9e}
+#grid tbody th.nm{
   position:sticky;inset-inline-start:0;z-index:2;background:#f7f9ff;text-align:start;font-weight:600;
   padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis
 }
-tbody tr:nth-child(even) th.nm{background:#eef2fb}
-tbody td{border-bottom:1px solid var(--line);border-inline-start:1px solid #e3e9f7;text-align:center;padding:2px}
-tbody tr:nth-child(even) td{background:#fafbff}
+#grid tbody tr:nth-child(even) th.nm{background:#eef2fb}
+#grid tbody td{border-bottom:1px solid var(--line);border-inline-start:1px solid #e3e9f7;text-align:center;padding:2px}
+#grid tbody tr:nth-child(even) td{background:#fafbff}
 .tog{
   width:24px;height:24px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#9aa8c7;
   font-size:14px;font-weight:700;line-height:1
@@ -83,12 +83,12 @@ tbody tr:nth-child(even) td{background:#fafbff}
 .tog.att.off{background:#fdf3e3;border-color:#f0dcb8;color:var(--warn)}
 .tog.att.late{background:#eef4ff;border-color:#c3d6f7;color:#1b4bb5}
 
-thead th.tot{position:sticky;inset-inline-end:46px;z-index:5}
-thead th.rk{position:sticky;inset-inline-end:0;z-index:5}
-td.tot{position:sticky;inset-inline-end:46px;z-index:2;background:#fffdf3!important;box-shadow:-1px 0 0 var(--line)}
-td.rk{position:sticky;inset-inline-end:0;z-index:2;background:#fffdf3!important}
-td.tot{font-weight:800;color:var(--navy);background:#fffdf3!important}
-td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
+#grid thead th.tot{position:sticky;inset-inline-end:46px;z-index:5}
+#grid thead th.rk{position:sticky;inset-inline-end:0;z-index:5}
+#grid td.tot{position:sticky;inset-inline-end:46px;z-index:2;background:#fffdf3!important;box-shadow:-1px 0 0 var(--line)}
+#grid td.rk{position:sticky;inset-inline-end:0;z-index:2;background:#fffdf3!important}
+#grid td.tot{font-weight:800;color:var(--navy);background:#fffdf3!important}
+#grid td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
 .side{display:flex;flex-direction:column;gap:12px}
 .side h3{margin:0;padding:12px 14px;font-size:15px;color:var(--navy);border-bottom:1px solid var(--line)}
 .toprow{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px dashed #e3e9f7;font-size:13px}
@@ -216,6 +216,6 @@ td.rk{font-weight:700;color:#7a5c00;background:#fffdf3!important}
 <div id="printArea"></div>
 
 <script src="data.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
