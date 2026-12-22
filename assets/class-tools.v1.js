@@ -127,11 +127,10 @@
       var a0 = -90 + i * step, a1 = a0 + step;
       out += '<path d="M' + CX + ' ' + CY + ' L' + pt(a0, R) + ' A' + R + ' ' + R + ' 0 ' + (step > 180 ? 1 : 0) + ' 1 ' + pt(a1, R) + ' Z" fill="' + PAL[i % PAL.length] + '" stroke="#fff" stroke-width="2"/>';
     }
-    var font = n <= 6 ? 22 : n <= 10 ? 19 : n <= 15 ? 16 : 14;
-    var r0 = R * 0.34, maxC = Math.max(5, Math.floor((R - r0 - 8) / (font * 0.56)));
+    var font = n <= 8 ? 22 : n <= 14 ? 18 : 15;
     for (i = 0; i < n; i++) {
-      var mid = -90 + (i + 0.5) * step, lb = names[i].length > maxC ? names[i].slice(0, maxC - 1) + '…' : names[i];
-      out += '<g transform="rotate(' + mid.toFixed(2) + ' ' + CX + ' ' + CY + ')"><text x="' + (CX + 26) + '" y="' + (CY + font * 0.36).toFixed(1) + '" font-size="' + font + '" font-weight="900" fill="#0a1f55" font-family="Cairo,Tahoma" direction="rtl">' + esc(lb) + '</text></g>';
+      var mid = -90 + (i + 0.5) * step;
+      out += '<g transform="rotate(' + mid.toFixed(2) + ' ' + CX + ' ' + CY + ')"><text x="' + (CX + R * 0.62).toFixed(1) + '" y="' + (CY + font * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + font + '" font-weight="900" fill="#0a1f55" font-family="Cairo,Tahoma">' + (i + 1) + '</text></g>';
     }
     out += '<circle cx="150" cy="150" r="30" fill="#fff" stroke="#0a2a8a" stroke-width="4"/><text x="150" y="158" text-anchor="middle" font-size="22" font-weight="900" fill="#0a1f55" font-family="Cairo,Tahoma">★</text>';
     svg.innerHTML = '<g id="ctSpinG" style="transform-box:view-box;transform-origin:150px 150px;transform:rotate(' + rot + 'deg)">' + out + '</g>';
@@ -228,7 +227,7 @@
     if (g) { g.style.transition = 'transform 3.6s cubic-bezier(.14,.85,.06,1)'; g.style.transform = 'rotate(' + rot + 'deg)'; }
     setTimeout(function () {
       spinning = false;
-      resEl.innerHTML = '★ ' + esc(names[i]);
+      resEl.innerHTML = '★ ' + esc(names[i]) + ' <small style="font-size:.6em;opacity:.75">(رقم ' + (i+1) + ')</small>';
       if (window.IMLA_SND) window.IMLA_SND.praise();
     }, 3700);
   }
