@@ -109,7 +109,9 @@
   function speakAnswer(card) {
     if (!on) return;
     var i = card.getAttribute('data-aqi'); if (!i) return;
-    Q = Q.slice(0, qi).concat([BASE + 'qa/' + SLUG + '/a' + i + '.mp3']);
+    var url = BASE + 'qa/' + SLUG + '/a' + i + '.mp3';
+    if (playing && qi < Q.length) { Q = Q.slice(0, qi).concat([url]); return; }
+    startQueue([url], null);
   }
   function decorate() {
     var cards = document.querySelectorAll('.sg-qwrap');
