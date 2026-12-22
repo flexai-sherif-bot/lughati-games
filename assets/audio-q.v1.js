@@ -161,20 +161,9 @@
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         + '<path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor" stroke="currentColor"/>'
         + '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 5.8a8.6 8.6 0 0 1 0 12.4"/></svg>';
-      b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on || !AVAIL;
+      b.setAttribute('aria-label', 'اقرأ السؤال والاختيارات'); b.hidden = !on || !AVAIL;
       b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
-      var sc = scopeOf(card);
-      if (sc && sc.setAttribute && sc.getAttribute('data-aqopt') !== '1') {
-        sc.setAttribute('data-aqopt', '1');
-        sc.addEventListener('click', function (ev) {
-          var t = ev.target;
-          if (t && t.classList && t.classList.contains('sg-opt')) {
-            var c = sc.querySelector('.sg-qwrap[data-aqi]');
-            if (c) speakAnswer(c);
-          }
-        }, true);
-      }
     }
   }
   var tg = document.createElement('button');
