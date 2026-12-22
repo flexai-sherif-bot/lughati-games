@@ -58,10 +58,11 @@
       else { p.pause(); p.muted = false; }
     } catch (e) {}
   }
-  var Q = [], qi = 0, wd = 0, curBtn = null, TM = 0;
+  var Q = [], qi = 0, wd = 0, curBtn = null, TM = 0, PEND = false, curCard = null;
   function nextClip() {
     try {
       if (qi >= Q.length) {
+        if (PEND && curCard) { PEND = false; appendOpts(curCard); if (qi < Q.length) { nextClip(); return; } }
         clearInterval(wd); clearTimeout(TM); playing = false;
         if (curBtn) curBtn.classList.remove('playing');
         return;
@@ -76,6 +77,26 @@
       var wait = (isFinite(p.duration) && p.duration > 0) ? (p.duration * 1000 + 400) : 7000;
       TM = setTimeout(nextClip, wait);
     } catch (e) {}
+  }
+  function appendOpts(card) {
+    var list = optsOf(card);
+    if (!list.length) {
+      setTimeout(function () {
+        if (!playing) return;
+        var l2 = optsOf(card);
+        if (!l2.length) return;
+        buildOpts(card, l2);
+      }, 350);
+      return;
+    }
+    buildOpts(card, list);
+  }
+  function buildOpts(card, list) {
+    loadMap().then(function (m) {
+      var added = 0;
+      list.forEach(function (o) { var h = m[norm(o.textContent)]; if (h) { Q.push(BASE + 'opt/' + h + '.mp3'); added += 1; } });
+      if (added && playing) nextClip();
+    });
   }
   function startQueue(urls, btn) {
     ensurePlayer();
@@ -110,12 +131,8 @@
     if (playing) { stop(); if (curBtn) curBtn.classList.remove('playing'); return; }
     var i = card.getAttribute('data-aqi'); if (!i) return;
     btn.classList.add('playing');
-    var opts = optsOf(card).map(function (o) { return norm(o.textContent); });
-    loadMap().then(function (m) {
-      var urls = [BASE + 'qa/' + SLUG + '/q' + i + '.mp3'];
-      opts.forEach(function (t) { var h = m[t]; if (h) urls.push(BASE + 'opt/' + h + '.mp3'); });
-      startQueue(urls, btn);
-    });
+    PEND = true; curCard = card;
+    startQueue([BASE + 'qa/' + SLUG + '/q' + i + '.mp3'], btn);
   }
   function speakAnswer(card) {
     if (!on) return;
