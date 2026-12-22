@@ -17,9 +17,8 @@
     + '.aq-spk{position:absolute;bottom:10px;left:10px;z-index:6;width:56px;height:56px;border-radius:50%;cursor:pointer;'
     + 'background:#ffd84d;color:#0a1f55;display:flex;align-items:center;justify-content:center;'
     + 'border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.45);padding:0;touch-action:manipulation}'
-    + '.aq-spk.playing{background:#0b7a3b;color:#fff}
+    + '.aq-spk.playing{background:#0b7a3b;color:#fff}'
     + '.aq-spk svg{width:30px;height:30px;display:block;pointer-events:none}'
-    + '
     + '.aq-spk[hidden]{display:none}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
