@@ -10,13 +10,13 @@
   var audio = null, playing = false;
 
   var CSS = ''
-    + '.aq-toggle{position:fixed;left:10px;bottom:14px;z-index:9992;display:inline-flex;align-items:center;gap:6px;'
-    + 'font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:13px;color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);'
-    + 'border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:.92}'
+    + '.aq-toggle{position:fixed;left:10px;bottom:14px;z-index:9992;display:inline-flex;align-items:center;gap:8px;'
+    + 'font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:15px;color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);'
+    + 'border:3px solid #fff;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}'
     + '.aq-toggle.off{background:#e2e8f0;color:#334155;opacity:.75}'
-    + '.aq-spk{position:absolute;bottom:8px;left:8px;z-index:6;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;'
-    + 'background:#ffd84d;color:#0a1f55;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;'
-    + 'box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}'
+    + '.aq-spk{position:absolute;bottom:10px;left:10px;z-index:6;width:46px;height:46px;border-radius:50%;cursor:pointer;'
+    + 'background:#ffd84d;color:#0a1f55;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;'
+    + 'border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.45);padding:0;touch-action:manipulation}'
     + '.aq-spk.playing{background:#0b7a3b;color:#fff}'
     + '.aq-spk[hidden]{display:none}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -39,12 +39,23 @@
     });
   }
   function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
+  function sha1(s) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve('');
+    return crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 12);
+    });
+  }
   function readQuestion(card, btn) {
     if (!AVAIL) return;
     if (playing) { stop(); btn.classList.remove('playing'); return; }
     var i = card.getAttribute('data-aqi'); if (!i) return;
     playing = true; btn.classList.add('playing');
-    play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3').then(function () { playing = false; btn.classList.remove('playing'); });
+    var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
+    var chain = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
+    opts.forEach(function (t) {
+      chain = chain.then(function () { return sha1(t).then(function (h) { return h ? play(BASE + 'opt/' + h + '.mp3') : null; }); });
+    });
+    chain.then(function () { playing = false; btn.classList.remove('playing'); });
   }
   function speakAnswer(card) {
     if (!on) return;
