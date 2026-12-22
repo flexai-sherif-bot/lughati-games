@@ -21,7 +21,11 @@
     + '.aq-spk[hidden]{display:none}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
-  function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function norm(s) {
+    return (s || '').replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640]/g, '')
+      .replace(/\u0623|\u0625|\u0622/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+      .replace(/\s+/g, ' ').trim();
+  }
   function srcList() { return (window.LESSON_SRC && window.LESSON_SRC.questions) || []; }
   function idxOf(text) {
     var L = srcList(), t = norm(text);
