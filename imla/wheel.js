@@ -1,6 +1,7 @@
 /* ===== عجلة اختيار الطالب =====
-   بتقرا الأسماء من خانة الأسماء المحفوظة على الجهاز (imla-names)،
-   ولو مفيش، بتستخدم أسماء الحصة اللي الأستاذ كتبها في صفحات الألعاب (sg-students). */
+   الأساس: اختيار الفصل من كشوف LMS (classes.js) فتحمّل الأسماء كلها.
+   مع حذف فردي محفوظ لكل فصل، وزرار استعادة.
+   والبديل: إدخال الأسماء يدويًا. */
 (function () {
   'use strict';
 
@@ -14,38 +15,56 @@
   var saveBtn = document.getElementById('saveNames');
   var clearBtn = document.getElementById('clearNames');
   var muteBtn = document.getElementById('wheelMute');
+  var classSel = document.getElementById('classSel');
+  var chipsEl = document.getElementById('namesChips');
+  var classCount = document.getElementById('classCount');
+  var restoreBtn = document.getElementById('restoreNames');
 
   var PALETTE = ['#ffd84d', '#ff8a1f', '#5bc0ff', '#ff5d8f', '#4ade80', '#a78bfa', '#22d3ee', '#fb923c', '#f472b6', '#34d399'];
   var R = 140, CX = 150, CY = 150;
   var names = [], rot = 0, spinning = false, lastIdx = -1;
 
   var ROSTER_KEY = 'lughati.roster.v1';
+  var CLASS_KEY = 'lughati.wheel.class.v1';
+  var DEL_PREFIX = 'lughati.wheel.del.v1.';
 
-  function load() {
-    var keys = [ROSTER_KEY, 'imla-names'];
-    for (var i = 0; i < keys.length; i++) {
-      try {
-        var v = JSON.parse(localStorage.getItem(keys[i]) || 'null');
-        if (Array.isArray(v) && v.length) return v.filter(Boolean);
-      } catch (e) {}
-    }
+  var CLASSES = window.LUGHATI_CLASSES || {};
+
+  function getClass() {
+    try { return localStorage.getItem(CLASS_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setClass(id) {
+    try { localStorage.setItem(CLASS_KEY, id); } catch (e) {}
+  }
+  function deletedOf(id) {
     try {
-      var sg = JSON.parse(localStorage.getItem('sg-students') || '[]');
-      if (Array.isArray(sg)) {
-        return sg.map(function (x) { return typeof x === 'string' ? x : (x && x.name) || ''; }).filter(Boolean);
-      }
+      var v = JSON.parse(localStorage.getItem(DEL_PREFIX + id) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function setDeleted(id, list) {
+    try { localStorage.setItem(DEL_PREFIX + id, JSON.stringify(list)); } catch (e) {}
+  }
+  function manualNames() {
+    try {
+      var v = JSON.parse(localStorage.getItem(ROSTER_KEY) || 'null');
+      if (Array.isArray(v)) return v.filter(Boolean);
+    } catch (e) {}
+    try {
+      var alt = JSON.parse(localStorage.getItem('imla-names') || 'null');
+      if (Array.isArray(alt)) return alt.filter(Boolean);
     } catch (e) {}
     return [];
   }
 
-  function save(list) {
-    names = list.slice(0, 60);
-    try {
-      localStorage.setItem(ROSTER_KEY, JSON.stringify(names));
-      localStorage.setItem('imla-names', JSON.stringify(names));
-    } catch (e) {}
-    draw();
-    updateCount();
+  function currentNames() {
+    var id = getClass();
+    if (id && CLASSES[id]) {
+      var del = deletedOf(id);
+      return CLASSES[id].names.filter(function (n) { return del.indexOf(n) === -1; });
+    }
+    if (id === 'manual') return manualNames();
+    return [];
   }
 
   function esc(s) {
@@ -61,8 +80,8 @@
     var n = names.length;
     if (!n) {
       svg.innerHTML = '<circle cx="150" cy="150" r="140" fill="rgba(255,255,255,.08)" stroke="#ffd84d" stroke-width="4"/>' +
-        '<text x="150" y="146" text-anchor="middle" fill="#ffe9a8" font-size="17" font-weight="900" font-family="Cairo,Tahoma,sans-serif">ضيف أسماء الطلاب</text>' +
-        '<text x="150" y="172" text-anchor="middle" fill="#bfe0ff" font-size="12" font-family="Cairo,Tahoma,sans-serif">من الخانة اللي تحت</text>';
+        '<text x="150" y="146" text-anchor="middle" fill="#ffe9a8" font-size="16" font-weight="900" font-family="Cairo,Tahoma,sans-serif">اختر الفصل من فوق</text>' +
+        '<text x="150" y="172" text-anchor="middle" fill="#bfe0ff" font-size="12" font-family="Cairo,Tahoma,sans-serif">والأسماء هتنزل لوحدها</text>';
       spinBtn.disabled = true;
       return;
     }
@@ -87,10 +106,38 @@
     svg.innerHTML = '<g id="wheelSpin" style="transform-box:view-box;transform-origin:150px 150px;transform:rotate(' + rot + 'deg)">' + out + '</g>';
   }
 
-  function updateCount() {
-    if (!cntEl) return;
-    cntEl.textContent = names.length ? names.length + ' اسم' : 'مفيش أسماء محفوظة';
-    if (boxEl && document.activeElement !== boxEl) boxEl.value = names.join('\n');
+  function renderChips() {
+    if (!chipsEl) return;
+    var id = getClass();
+    if (!id || !CLASSES[id]) { chipsEl.innerHTML = ''; return; }
+    var del = deletedOf(id);
+    var total = CLASSES[id].names.length;
+    chipsEl.innerHTML = names.map(function (n) {
+      return '<span class="chip">' + esc(n) + '<button type="button" data-name="' + esc(n) + '" title="حذف من العجلة" aria-label="حذف ' + esc(n) + '">×</button></span>';
+    }).join('');
+    if (classCount) {
+      classCount.textContent = CLASSES[id].label + ' — ' + names.length + ' طالبًا في العجلة' +
+        (del.length ? ' (اتحذف ' + del.length + ' من ' + total + ')' : ' من ' + total);
+    }
+  }
+
+  function refresh() {
+    names = currentNames();
+    if (cntEl) cntEl.textContent = names.length ? names.length + ' اسم' : 'مفيش أسماء';
+    if (boxEl && document.activeElement !== boxEl && getClass() === 'manual') boxEl.value = names.join('\n');
+    draw();
+    renderChips();
+  }
+
+  function fillClassSelect() {
+    if (!classSel) return;
+    var html = '<option value="">— اختر الفصل —</option>';
+    Object.keys(CLASSES).forEach(function (k) {
+      html += '<option value="' + k + '">' + esc(CLASSES[k].label) + ' (' + CLASSES[k].names.length + ' طالبًا)</option>';
+    });
+    html += '<option value="manual">أسماء يدوية (اكتبها بنفسك)</option>';
+    classSel.innerHTML = html;
+    classSel.value = getClass() || '';
   }
 
   function spin() {
@@ -132,17 +179,58 @@
     setTimeout(finishSpin, 4600);
   }
 
+  if (classSel) classSel.addEventListener('change', function () {
+    setClass(classSel.value);
+    lastIdx = -1;
+    refresh();
+    if (classSel.value && CLASSES[classSel.value]) {
+      resEl.innerHTML = '✅ ' + CLASSES[classSel.value].label + ': ' + names.length + ' اسم جاهز';
+    } else if (classSel.value === 'manual') {
+      resEl.innerHTML = 'اكتب أسماءك تحت واضغط حفظ';
+    } else {
+      resEl.innerHTML = '';
+    }
+  });
+
+  if (chipsEl) chipsEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-name]');
+    if (!b) return;
+    var id = getClass();
+    if (!id || !CLASSES[id]) return;
+    var nm = b.getAttribute('data-name');
+    var del = deletedOf(id);
+    if (del.indexOf(nm) === -1) del.push(nm);
+    setDeleted(id, del);
+    refresh();
+    resEl.innerHTML = '🗑 اتشال: <b>' + esc(nm) + '</b> — الباقي ' + names.length;
+  });
+
+  if (restoreBtn) restoreBtn.addEventListener('click', function () {
+    var id = getClass();
+    if (!id || !CLASSES[id]) { resEl.innerHTML = 'اختر الفصل الأول'; return; }
+    setDeleted(id, []);
+    refresh();
+    resEl.innerHTML = '↺ رجعت كل أسماء ' + CLASSES[id].label + ': ' + names.length;
+  });
+
   if (spinBtn) spinBtn.addEventListener('click', spin);
 
   if (saveBtn) saveBtn.addEventListener('click', function () {
     var list = (boxEl.value || '').split(/[\n,،]+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    save(list);
+    try {
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(list));
+      localStorage.setItem('imla-names', JSON.stringify(list));
+    } catch (e) {}
+    setClass('manual');
+    if (classSel) classSel.value = 'manual';
+    refresh();
     resEl.innerHTML = list.length ? '✅ اتحفظ ' + list.length + ' اسم' : 'مسحت الأسماء';
   });
 
   if (clearBtn) clearBtn.addEventListener('click', function () {
     if (boxEl) boxEl.value = '';
-    save([]);
+    try { localStorage.setItem(ROSTER_KEY, '[]'); localStorage.setItem('imla-names', '[]'); } catch (e) {}
+    refresh();
     resEl.innerHTML = '';
   });
 
@@ -163,9 +251,8 @@
     if (ev.key === 'Enter' && document.activeElement !== boxEl) { ev.preventDefault(); spin(); }
   });
 
-  names = load();
-  draw();
-  updateCount();
+  fillClassSelect();
+  refresh();
   var dw = document.getElementById('namesWrap');
-  if (dw && names.length) dw.open = false;
+  if (dw) dw.open = false;
 })();

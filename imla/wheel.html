@@ -11,6 +11,12 @@
 <link rel="stylesheet" href="imla.css">
 <style>
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:2px solid rgba(255,216,77,.55);border-radius:999px;padding:7px 12px;font-weight:900;font-size:1.05rem;color:#fff}
+.chip button{border:0;background:#ff5d8f;color:#fff;width:26px;height:26px;border-radius:50%;font-size:1rem;font-weight:900;line-height:1;cursor:pointer;font-family:inherit}
+.chip button:hover{background:#e11d48}
+#classSel option{background:#0d2f78;color:#fff}
+@media (max-width:520px){.chip{font-size:.95rem;padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -25,6 +31,16 @@
   <h1>عجلة اختيار الطالب</h1>
   <p class="sub">دوّر العجلة وهي تختار طالب عشوائي — تستخدمها على الشاشة التفاعلية عشان تحدد مين يطلع يحل الإملاء أو يقرا.</p>
 
+  <div class="wheel-card" id="classCard">
+    <div class="row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <label for="classSel" style="font-weight:900;font-size:1.15rem">اختر الفصل:</label>
+      <select id="classSel" style="font-family:inherit;font-size:1.15rem;font-weight:900;padding:10px 16px;border-radius:14px;border:2px solid #ffd84d;background:#0d2f78;color:#fff;cursor:pointer"></select>
+      <button type="button" class="btn alt sm" id="restoreNames">↺ استعادة كل الأسماء</button>
+    </div>
+    <div id="namesChips" class="chips"></div>
+    <div class="hintline" id="classCount" style="margin-top:6px"></div>
+  </div>
+
   <div class="wheel-card">
     <div class="wheel-stage">
       <div class="pointer"></div>
@@ -38,8 +54,8 @@
 
   <div class="wheel-card">
     <details class="nameswrap" id="namesWrap" open>
-      <summary>أسماء الطلاب <span class="hintline" id="namesCount"></span></summary>
-      <p class="hintline">كل اسم في سطر. الأسماء بتتحفظ على الجهاز ده بس، ومحدش تاني بيشوفها.</p>
+      <summary>إدخال أسماء يدوي (اختياري) <span class="hintline" id="namesCount"></span></summary>
+      <p class="hintline">لو عايز تكتب أسماء بنفسك بدل اختيار الفصل: كل اسم في سطر. الأسماء بتتحفظ على الجهاز ده بس، ومحدش تاني بيشوفها.</p>
       <textarea class="names" id="namesBox" placeholder="مثال:&#10;محمد القحطاني&#10;سعود العتيبي&#10;عبدالرحمن المطيري"></textarea>
       <div class="row" style="justify-content:flex-start;margin-top:10px">
         <button type="button" class="btn sm" id="saveNames">حفظ الأسماء</button>
@@ -54,7 +70,8 @@
 </div>
 
 <script src="imla.js"></script>
-<script src="wheel.js"></script>
+<script src="classes.js?v=20261222a"></script>
+<script src="wheel.js?v=20261222a"></script>
 <script defer src="/lughati-games/brand.js?v=20261220g"></script>
 </body>
 </html>
