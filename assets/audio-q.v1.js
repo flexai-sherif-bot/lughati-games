@@ -37,9 +37,13 @@
         audio.onended = fin; audio.onerror = fin;
         var p = audio.play();
         if (p && p.catch) p.catch(fin);
+        var last = -1, still = 0;
         var wd = setInterval(function () {
           try {
-            if (audio && isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration - 0.15) { clearInterval(wd); fin(); }
+            if (!audio) { clearInterval(wd); fin(); return; }
+            var ct = audio.currentTime || 0;
+            if (isFinite(audio.duration) && audio.duration > 0 && ct >= audio.duration - 0.15) { clearInterval(wd); fin(); return; }
+            if (ct === last) { still++; if (still >= 6 && (audio.paused || audio.ended)) { clearInterval(wd); fin(); } } else { still = 0; last = ct; }
           } catch (e) {}
         }, 250);
         setTimeout(function () { clearInterval(wd); fin(); }, 25000);
@@ -61,11 +65,12 @@
     var i = card.getAttribute('data-aqi'); if (!i) return;
     playing = true; btn.classList.add('playing');
     var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
-    var chain = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
-    opts.forEach(function (t) {
-      chain = chain.then(function () {
-        return loadMap().then(function (m) { var h = m[t]; return h ? play(BASE + 'opt/' + h + '.mp3') : null; });
+    var chain = loadMap().then(function (m) {
+      var c = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
+      opts.forEach(function (t) {
+        c = c.then(function () { var h = m[t]; return h ? play(BASE + 'opt/' + h + '.mp3') : null; });
       });
+      return c;
     });
     chainP = chain.then(function () { playing = false; btn.classList.remove('playing'); });
   }
