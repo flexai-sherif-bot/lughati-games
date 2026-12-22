@@ -8,6 +8,8 @@
   var LOGO = '/lughati-games/img/ibn-roshd-logo.png';
   var SIG = 'إعداد أ/ شريف الدمرداش';
   var SCHOOL = 'ابتدائية ابن رشد بالمهدية أهلي بنين';
+  /* كلمة «نافس» الصغيرة جنب هوية المدرسة — للصف الثالث (ت١ وت٢) والسادس (ت١ وت٢) فقط */
+  var NAFIS_SCOPE = /^\/lughati-games\/(g3-s1-|g3-s2-|g6-s1-|g6-s2-)/.test(location.pathname);
 
   var CSS = ''
     + '.sg-qwrap{position:relative}'
@@ -29,6 +31,8 @@
     + 'text-shadow:0 1px 0 rgba(0,0,0,.4)}'
     + '#lg-namebar .nb-s{font-weight:800;font-size:clamp(12px,2.8vw,14.5px);color:#ffe9a3;opacity:.98}'
     + '#lg-namebar .nb-dot{width:5px;height:5px;border-radius:50%;background:#ffd84d;opacity:.9}'
+    + '#lg-namebar .nb-nafis{font-size:10.5px;font-weight:700;color:#ffe9a3;opacity:.5;letter-spacing:.4px;'
+    + 'border:1px solid rgba(255,233,163,.3);border-radius:6px;padding:0 5px;line-height:1.65;text-shadow:none}'
     + '@media(max-width:480px){#lg-namebar{padding:7px 10px;gap:0 8px}#lg-namebar .nb-dot{display:none}'
     + '.ibn-logo{height:46px}[data-ibn="1"] .sg-qbox{padding-left:84px}}';
 
@@ -72,6 +76,7 @@
     var dot = document.createElement('span'); dot.className = 'nb-dot'; dot.setAttribute('aria-hidden', 'true');
     var sc = document.createElement('span'); sc.className = 'nb-s'; sc.textContent = SCHOOL;
     d.appendChild(t); d.appendChild(dot); d.appendChild(sc);
+    if (NAFIS_SCOPE) { var nf = document.createElement('span'); nf.className = 'nb-nafis'; nf.textContent = 'نافس'; d.appendChild(nf); }
     document.body.insertBefore(d, document.body.firstChild);
 
     var tries = 0;
@@ -288,6 +293,8 @@
   window.__lgFootCredits = true;
 
   var SCHOOL = 'ابتدائية ابن رشد بالمهدية أهلي بنين';
+  /* كلمة «نافس» الصغيرة جنب هوية المدرسة — للصف الثالث (ت١ وت٢) والسادس (ت١ وت٢) فقط */
+  var NAFIS_SCOPE = /^\/lughati-games\/(g3-s1-|g3-s2-|g6-s1-|g6-s2-)/.test(location.pathname);
   var DEF = [SCHOOL, 'إعداد أ/ شريف الدمرداش', 'المشرف التربوي أ/ كارم إمبابي',
              'وكيل المدرسة: د/ عبد الرحمن الحداد', 'مدير المدرسة: أ/ سعد الشهراني'];
 
