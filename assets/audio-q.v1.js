@@ -14,7 +14,7 @@
     + 'font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:13px;color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);'
     + 'border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:.92}'
     + '.aq-toggle.off{background:#e2e8f0;color:#334155;opacity:.75}'
-    + '.aq-spk{position:absolute;top:8px;right:8px;z-index:6;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;'
+    + '.aq-spk{position:absolute;bottom:8px;left:8px;z-index:6;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;'
     + 'background:#ffd84d;color:#0a1f55;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;'
     + 'box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}'
     + '.aq-spk.playing{background:#0b7a3b;color:#fff}'
