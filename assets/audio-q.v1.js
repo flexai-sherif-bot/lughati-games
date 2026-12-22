@@ -14,10 +14,12 @@
     + 'font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:15px;color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);'
     + 'border:3px solid #fff;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}'
     + '.aq-toggle.off{background:#e2e8f0;color:#334155;opacity:.75}'
-    + '.aq-spk{position:absolute;bottom:10px;left:10px;z-index:6;width:46px;height:46px;border-radius:50%;cursor:pointer;'
-    + 'background:#ffd84d;color:#0a1f55;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;'
+    + '.aq-spk{position:absolute;bottom:10px;left:10px;z-index:6;width:56px;height:56px;border-radius:50%;cursor:pointer;'
+    + 'background:#ffd84d;color:#0a1f55;display:flex;align-items:center;justify-content:center;'
     + 'border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.45);padding:0;touch-action:manipulation}'
-    + '.aq-spk.playing{background:#0b7a3b;color:#fff}'
+    + '.aq-spk.playing{background:#0b7a3b;color:#fff}
+    + '.aq-spk svg{width:30px;height:30px;display:block;pointer-events:none}'
+    + '
     + '.aq-spk[hidden]{display:none}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
@@ -176,7 +178,10 @@
       card.setAttribute('data-aq', '1'); card.setAttribute('data-aqi', String(i));
       if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
       var b = document.createElement('button');
-      b.className = 'aq-spk'; b.type = 'button'; b.innerHTML = '🔊';
+      b.className = 'aq-spk'; b.type = 'button';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        + '<path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor" stroke="currentColor"/>'
+        + '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 5.8a8.6 8.6 0 0 1 0 12.4"/></svg>';
       b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on || !AVAIL;
       b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
@@ -203,13 +208,13 @@
   }
   var tg = document.createElement('button');
   tg.className = 'aq-toggle' + (on ? '' : ' off'); tg.type = 'button';
-  tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
+  tg.textContent = on ? 'الصوت يعمل' : 'الصوت متوقف';
   tg.setAttribute('aria-label', 'تشغيل أو إيقاف صوت الأسئلة');
   tg.onclick = function () {
     unlock();
     on = !on; try { localStorage.setItem(ONKEY, on ? '1' : '0'); } catch (e) {}
     tg.className = 'aq-toggle' + (on ? '' : ' off');
-    tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
+    tg.textContent = on ? 'الصوت يعمل' : 'الصوت متوقف';
     var bs = document.querySelectorAll('.aq-spk');
     for (var j = 0; j < bs.length; j += 1) bs[j].hidden = !on;
     if (!on) stop();
