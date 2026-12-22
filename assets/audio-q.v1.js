@@ -146,26 +146,6 @@
     PEND = true; curCard = card;
     startQueue([BASE + 'qa/' + SLUG + '/q' + i + '.mp3'], btn);
   }
-  function speakAnswer(card) {
-    if (!on) return;
-    var i = liveIdx(card); if (!i) return;
-    card.setAttribute('data-aqi', String(i));
-    if (card.getAttribute('data-ans') === String(i)) return;
-    card.setAttribute('data-ans', String(i));
-    var url = BASE + 'qa/' + SLUG + '/a' + i + '.mp3';
-    if (playing && qi < Q.length) { Q = Q.slice(0, qi).concat([url]); return; }
-    startQueue([url], null);
-  }
-  function maybeAnswer() {
-    if (!on || !AVAIL) return;
-    var card = document.querySelector('.sg-qwrap[data-aqi]');
-    if (!card) return;
-    if (document.body.innerText.indexOf('الإجابة الصحيحة') < 0) return;
-    var i = liveIdx(card); if (!i) return;
-    if (card.getAttribute('data-ans') === String(i)) return;
-    card.setAttribute('data-ans', String(i));
-    startQueue([BASE + 'qa/' + SLUG + '/a' + i + '.mp3'], null);
-  }
   function decorate() {
     var cards = document.querySelectorAll('.sg-qwrap');
     for (var k = 0; k < cards.length; k += 1) {
@@ -185,14 +165,6 @@
       b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
       var sc = scopeOf(card);
-      var opts = sc.querySelectorAll('.sg-opt');
-      for (var q = 0; q < opts.length; q += 1) {
-        if (opts[q].getAttribute('data-aqo') === '1') continue;
-        opts[q].setAttribute('data-aqo', '1');
-        (function (el) {
-          el.addEventListener('click', function () { speakAnswer(card); }, true);
-        })(opts[q]);
-      }
       if (sc && sc.setAttribute && sc.getAttribute('data-aqopt') !== '1') {
         sc.setAttribute('data-aqopt', '1');
         sc.addEventListener('click', function (ev) {
@@ -229,7 +201,7 @@
     document.body.appendChild(tg);
     decorate();
     try {
-      new MutationObserver(function () { decorate(); maybeAnswer(); })
+      new MutationObserver(function () { decorate(); })
         .observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
   }
