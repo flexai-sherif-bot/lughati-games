@@ -47,6 +47,7 @@
     });
   }
   function readQuestion(card, btn) {
+    if (!AVAIL) return;
     if (playing) { stop(); btn.classList.remove('playing'); return; }
     var i = card.getAttribute('data-aqi'); if (!i) return;
     playing = true; btn.classList.add('playing');
@@ -74,7 +75,7 @@
       if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
       var b = document.createElement('button');
       b.className = 'aq-spk'; b.type = 'button'; b.innerHTML = '🔊';
-      b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on;
+      b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on || !AVAIL;
       b.onclick = function (ev) { ev.stopPropagation(); readQuestion(card, b); };
       card.appendChild(b);
       card.addEventListener('click', function (ev) {
@@ -95,8 +96,14 @@
     for (var j = 0; j < bs.length; j += 1) bs[j].hidden = !on;
     if (!on) stop();
   };
+  var AVAIL = false;
   function boot() {
     if (!document.body) return setTimeout(boot, 200);
+    try {
+      fetch(BASE + 'qa/' + SLUG + '/q1.mp3', { method: 'HEAD' }).then(function (r) {
+        AVAIL = !!r.ok; if (!AVAIL && tg) tg.style.display = 'none';
+      }).catch(function () { if (tg) tg.style.display = 'none'; });
+    } catch (e) {}
     document.body.appendChild(tg);
     decorate();
     try {
