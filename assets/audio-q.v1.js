@@ -149,9 +149,21 @@
     if (!on) return;
     var i = liveIdx(card); if (!i) return;
     card.setAttribute('data-aqi', String(i));
+    if (card.getAttribute('data-ans') === String(i)) return;
+    card.setAttribute('data-ans', String(i));
     var url = BASE + 'qa/' + SLUG + '/a' + i + '.mp3';
     if (playing && qi < Q.length) { Q = Q.slice(0, qi).concat([url]); return; }
     startQueue([url], null);
+  }
+  function maybeAnswer() {
+    if (!on || !AVAIL) return;
+    var card = document.querySelector('.sg-qwrap[data-aqi]');
+    if (!card) return;
+    if (document.body.innerText.indexOf('الإجابة الصحيحة') < 0) return;
+    var i = liveIdx(card); if (!i) return;
+    if (card.getAttribute('data-ans') === String(i)) return;
+    card.setAttribute('data-ans', String(i));
+    startQueue([BASE + 'qa/' + SLUG + '/a' + i + '.mp3'], null);
   }
   function decorate() {
     var cards = document.querySelectorAll('.sg-qwrap');
@@ -213,7 +225,7 @@
     document.body.appendChild(tg);
     decorate();
     try {
-      new MutationObserver(function () { decorate(); })
+      new MutationObserver(function () { decorate(); maybeAnswer(); })
         .observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
   }
