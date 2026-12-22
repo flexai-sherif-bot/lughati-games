@@ -51,7 +51,7 @@
   var css = document.createElement('style');
   css.textContent = [
     '#ctFab{position:fixed;bottom:14px;inset-inline-start:14px;z-index:60;background:linear-gradient(135deg,#ffd84d,#ff8a1f);color:#0a1f55;border:0;border-radius:999px;padding:12px 18px;font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}',
-    '#ctWrap{position:fixed;inset:0;z-index:200;background:rgba(3,15,58,.94);display:none;overflow:auto;padding:14px;font-family:Cairo,Tahoma,sans-serif;color:#fff}',
+    '#ctWrap{position:fixed;inset:0;z-index:9500;background:rgba(3,15,58,.94);display:none;overflow:auto;padding:14px;font-family:Cairo,Tahoma,sans-serif;color:#fff}',
     '#ctWrap.on{display:block}',
     '.ct-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:10px;position:sticky;top:0;background:rgba(3,15,58,.98);padding:8px 0;z-index:3}',
     '.ct-bar select,.ct-btn{font-family:inherit;font-weight:900;font-size:15px;border-radius:12px;padding:9px 14px;border:2px solid #ffd84d;background:#0d2f78;color:#fff;cursor:pointer}',
@@ -62,7 +62,7 @@
     '#ctRes{font-size:22px;font-weight:900;color:#ffe9a8;min-height:30px;text-align:center}',
     '.ct-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}',
     '.ct-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:2px solid rgba(255,216,77,.5);border-radius:14px;padding:6px 8px;font-weight:900;font-size:16px}',
-    '.ct-chip b{font-weight:900}',
+    '.ct-chip b{font-size:19px;font-weight:900}',
     '.ct-mini{border:0;border-radius:10px;padding:5px 8px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;background:#1f6feb;color:#fff}',
     '.ct-mini.hw{background:#4ade80;color:#053d1f}',
     '.ct-mini.hwon{background:#16a34a;color:#fff}',
@@ -72,7 +72,7 @@
     '#ctTable th,#ctTable td{border:1px solid rgba(255,255,255,.25);padding:7px 9px;text-align:center}',
     '#ctTable th{background:rgba(255,216,77,.18);font-weight:900}',
     '#ctTable tr:nth-child(even) td{background:rgba(255,255,255,.05)}',
-    '#ctSup{position:fixed;inset:0;z-index:300;background:#fff;color:#0a1f55;display:none;overflow:auto;padding:24px;font-family:Cairo,Tahoma,sans-serif}',
+    '#ctSup{position:fixed;inset:0;z-index:9600;background:#fff;color:#0a1f55;display:none;overflow:auto;padding:24px;font-family:Cairo,Tahoma,sans-serif}',
     '#ctSup.on{display:block}',
     '#ctSup h2{font-size:34px;margin:0 0 6px}',
     '#ctSup .meta{font-size:20px;margin-bottom:14px;color:#334155}',
@@ -127,8 +127,8 @@
       var a0 = -90 + i * step, a1 = a0 + step;
       out += '<path d="M' + CX + ' ' + CY + ' L' + pt(a0, R) + ' A' + R + ' ' + R + ' 0 ' + (step > 180 ? 1 : 0) + ' 1 ' + pt(a1, R) + ' Z" fill="' + PAL[i % PAL.length] + '" stroke="#fff" stroke-width="2"/>';
     }
-    var font = n <= 6 ? 22 : n <= 10 ? 19 : n <= 15 ? 16 : n <= 22 ? 14 : 12;
-    var maxC = Math.max(4, Math.floor((R - 30) / (font * 0.56)));
+    var font = n <= 6 ? 22 : n <= 10 ? 19 : n <= 15 ? 16 : 14;
+    var r0 = R * 0.34, maxC = Math.max(5, Math.floor((R - r0 - 8) / (font * 0.56)));
     for (i = 0; i < n; i++) {
       var mid = -90 + (i + 0.5) * step, lb = names[i].length > maxC ? names[i].slice(0, maxC - 1) + '…' : names[i];
       out += '<g transform="rotate(' + mid.toFixed(2) + ' ' + CX + ' ' + CY + ')"><text x="' + (CX + 26) + '" y="' + (CY + font * 0.36).toFixed(1) + '" font-size="' + font + '" font-weight="900" fill="#0a1f55" font-family="Cairo,Tahoma" direction="rtl">' + esc(lb) + '</text></g>';
