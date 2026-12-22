@@ -1,0 +1,108 @@
+/* ===== صوت الأسئلة: يقرأ السؤال والأجوبة الثلاثة، ويقرأ الإجابة الصحيحة عند ظهورها =====
+   صوت واحد ثابت (نفس صوت العروض)، مفتاح تشغيل/إيقاف، الافتراضي إيقاف.
+   لا يغيّر التصميم: يضيف زر سماعة صغير داخل بطاقة السؤال فقط. */
+(function () {
+  if (window.__aqLoaded) return; window.__aqLoaded = true;
+  var ONKEY = 'lughati.audio.v1';
+  var on = false; try { on = localStorage.getItem(ONKEY) === '1'; } catch (e) {}
+  var SLUG = location.pathname.split('/').filter(Boolean).pop() || '';
+  var BASE = '/lughati-games/audio/';
+  var audio = null, playing = false;
+
+  var CSS = ''
+    + '.aq-toggle{position:fixed;left:10px;bottom:14px;z-index:9992;display:inline-flex;align-items:center;gap:6px;'
+    + 'font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:13px;color:#0a1f55;background:linear-gradient(135deg,#ffd84d,#ffb703);'
+    + 'border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:.92}'
+    + '.aq-toggle.off{background:#e2e8f0;color:#334155;opacity:.75}'
+    + '.aq-spk{position:absolute;top:8px;right:8px;z-index:6;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;'
+    + 'background:#ffd84d;color:#0a1f55;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;'
+    + 'box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}'
+    + '.aq-spk.playing{background:#0b7a3b;color:#fff}'
+    + '.aq-spk[hidden]{display:none}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+  function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function srcList() { return (window.LESSON_SRC && window.LESSON_SRC.questions) || []; }
+  function idxOf(text) {
+    var L = srcList(), t = norm(text);
+    for (var i = 0; i < L.length; i += 1) { if (norm(L[i] && L[i].q) === t) return i + 1; }
+    return 0;
+  }
+  function play(url) {
+    return new Promise(function (res) {
+      try {
+        audio = new Audio(url); audio.preload = 'auto';
+        audio.onended = function () { res(true); };
+        audio.onerror = function () { res(false); };
+        audio.play().catch(function () { res(false); });
+      } catch (e) { res(false); }
+    });
+  }
+  function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
+  function sha1(s) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve('');
+    var buf = new TextEncoder().encode(s);
+    return crypto.subtle.digest('SHA-1', buf).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 12);
+    });
+  }
+  function readQuestion(card, btn) {
+    if (playing) { stop(); btn.classList.remove('playing'); return; }
+    var i = card.getAttribute('data-aqi'); if (!i) return;
+    playing = true; btn.classList.add('playing');
+    var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
+    var chain = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
+    opts.forEach(function (t) {
+      chain = chain.then(function () { return sha1(t).then(function (h) { return h ? play(BASE + 'opt/' + h + '.mp3') : null; }); });
+    });
+    chain.then(function () { playing = false; btn.classList.remove('playing'); });
+  }
+  function speakAnswer(card) {
+    if (!on) return;
+    var i = card.getAttribute('data-aqi'); if (!i) return;
+    setTimeout(function () { stop(); play(BASE + 'qa/' + SLUG + '/a' + i + '.mp3'); }, 900);
+  }
+  function decorate() {
+    var cards = document.querySelectorAll('.sg-qwrap');
+    for (var k = 0; k < cards.length; k += 1) {
+      var card = cards[k];
+      if (card.getAttribute('data-aq') === '1') continue;
+      var qbox = card.querySelector('.sg-qbox') || card;
+      var i = idxOf(qbox.textContent);
+      if (!i) continue;
+      card.setAttribute('data-aq', '1'); card.setAttribute('data-aqi', String(i));
+      if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+      var b = document.createElement('button');
+      b.className = 'aq-spk'; b.type = 'button'; b.innerHTML = '🔊';
+      b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on;
+      b.onclick = function (ev) { ev.stopPropagation(); readQuestion(card, b); };
+      card.appendChild(b);
+      card.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t && t.classList && t.classList.contains('sg-opt')) speakAnswer(card);
+      }, true);
+    }
+  }
+  var tg = document.createElement('button');
+  tg.className = 'aq-toggle' + (on ? '' : ' off'); tg.type = 'button';
+  tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
+  tg.setAttribute('aria-label', 'تشغيل أو إيقاف صوت الأسئلة');
+  tg.onclick = function () {
+    on = !on; try { localStorage.setItem(ONKEY, on ? '1' : '0'); } catch (e) {}
+    tg.className = 'aq-toggle' + (on ? '' : ' off');
+    tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
+    var bs = document.querySelectorAll('.aq-spk');
+    for (var j = 0; j < bs.length; j += 1) bs[j].hidden = !on;
+    if (!on) stop();
+  };
+  function boot() {
+    if (!document.body) return setTimeout(boot, 200);
+    document.body.appendChild(tg);
+    decorate();
+    try {
+      new MutationObserver(function () { decorate(); })
+        .observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
