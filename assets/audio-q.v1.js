@@ -32,6 +32,12 @@
     for (var i = 0; i < L.length; i += 1) { if (norm(L[i] && L[i].q) === t) return i + 1; }
     return 0;
   }
+  function liveIdx(card) {
+    var qbox = card.querySelector('.sg-qbox') || card;
+    var i = idxOf(qbox.textContent);
+    if (!i) i = parseInt(card.getAttribute('data-aqi') || '0', 10) || 0;
+    return i;
+  }
   function scopeOf(card) { return card.closest('.file-card') || card.parentElement || document; }
   function optsOf(card) {
     var sc = scopeOf(card);
@@ -129,14 +135,16 @@
   function readQuestion(card, btn) {
     if (!AVAIL) return;
     if (playing) { stop(); if (curBtn) curBtn.classList.remove('playing'); return; }
-    var i = card.getAttribute('data-aqi'); if (!i) return;
+    var i = liveIdx(card); if (!i) return;
+    card.setAttribute('data-aqi', String(i));
     btn.classList.add('playing');
     PEND = true; curCard = card;
     startQueue([BASE + 'qa/' + SLUG + '/q' + i + '.mp3'], btn);
   }
   function speakAnswer(card) {
     if (!on) return;
-    var i = card.getAttribute('data-aqi'); if (!i) return;
+    var i = liveIdx(card); if (!i) return;
+    card.setAttribute('data-aqi', String(i));
     var url = BASE + 'qa/' + SLUG + '/a' + i + '.mp3';
     if (playing && qi < Q.length) { Q = Q.slice(0, qi).concat([url]); return; }
     startQueue([url], null);
