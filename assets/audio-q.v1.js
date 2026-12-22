@@ -47,11 +47,13 @@
     });
   }
   function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
-  function sha1(s) {
-    if (!(window.crypto && crypto.subtle)) return Promise.resolve('');
-    return crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)).then(function (d) {
-      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 12);
-    });
+  var MAP = null;
+  function loadMap() {
+    if (MAP) return Promise.resolve(MAP);
+    return fetch(BASE + 'qa/' + SLUG + '/map.json', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (m) { MAP = m || {}; return MAP; })
+      .catch(function () { MAP = {}; return MAP; });
   }
   function readQuestion(card, btn) {
     if (!AVAIL) return;
@@ -61,7 +63,9 @@
     var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
     var chain = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
     opts.forEach(function (t) {
-      chain = chain.then(function () { return sha1(t).then(function (h) { return h ? play(BASE + 'opt/' + h + '.mp3') : null; }); });
+      chain = chain.then(function () {
+        return loadMap().then(function (m) { var h = m[t]; return h ? play(BASE + 'opt/' + h + '.mp3') : null; });
+      });
     });
     chainP = chain.then(function () { playing = false; btn.classList.remove('playing'); });
   }
