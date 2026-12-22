@@ -7,7 +7,7 @@
   var on = false; try { on = localStorage.getItem(ONKEY) === '1'; } catch (e) {}
   var SLUG = location.pathname.split('/').filter(Boolean).pop() || '';
   var BASE = '/lughati-games/audio/';
-  var audio = null, playing = false;
+  var audio = null, playing = false, chainP = Promise.resolve();
 
   var CSS = ''
     + '.aq-toggle{position:fixed;left:10px;bottom:14px;z-index:9992;display:inline-flex;align-items:center;gap:8px;'
@@ -55,12 +55,12 @@
     opts.forEach(function (t) {
       chain = chain.then(function () { return sha1(t).then(function (h) { return h ? play(BASE + 'opt/' + h + '.mp3') : null; }); });
     });
-    chain.then(function () { playing = false; btn.classList.remove('playing'); });
+    chainP = chain.then(function () { playing = false; btn.classList.remove('playing'); });
   }
   function speakAnswer(card) {
     if (!on) return;
     var i = card.getAttribute('data-aqi'); if (!i) return;
-    setTimeout(function () { stop(); play(BASE + 'qa/' + SLUG + '/a' + i + '.mp3'); }, 900);
+    chainP = chainP.then(function () { return play(BASE + 'qa/' + SLUG + '/a' + i + '.mp3'); });
   }
   function decorate() {
     var cards = document.querySelectorAll('.sg-qwrap');
