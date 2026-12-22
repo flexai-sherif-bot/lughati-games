@@ -68,9 +68,8 @@
   function nextClip() {
     try {
       if (qi >= Q.length) {
-        if (PEND && curCard) { PEND = false; appendOpts(curCard); if (qi < Q.length) { nextClip(); return; } }
-        clearInterval(wd); clearTimeout(TM); playing = false;
-        if (curBtn) curBtn.classList.remove('playing');
+        if (PEND && curCard) { PEND = false; appendOpts(curCard); return; }
+        finish();
         return;
       }
       var p = ensurePlayer();
@@ -84,13 +83,17 @@
       TM = setTimeout(nextClip, wait);
     } catch (e) {}
   }
+  function finish() {
+    clearInterval(wd); clearTimeout(TM); playing = false;
+    if (curBtn) curBtn.classList.remove('playing');
+  }
   function appendOpts(card) {
     var list = optsOf(card);
     if (!list.length) {
       setTimeout(function () {
         if (!playing) return;
         var l2 = optsOf(card);
-        if (!l2.length) return;
+        if (!l2.length) { finish(); return; }
         buildOpts(card, l2);
       }, 350);
       return;
@@ -101,7 +104,8 @@
     loadMap().then(function (m) {
       var added = 0;
       list.forEach(function (o) { var h = m[norm(o.textContent)]; if (h) { Q.push(BASE + 'opt/' + h + '.mp3'); added += 1; } });
-      if (added && playing) nextClip();
+      if (!added) { finish(); return; }
+      nextClip();
     });
   }
   function startQueue(urls, btn) {
