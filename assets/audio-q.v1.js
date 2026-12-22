@@ -30,12 +30,20 @@
   }
   function play(url) {
     return new Promise(function (res) {
+      var done = false;
+      function fin() { if (done) return; done = true; res(true); }
       try {
         audio = new Audio(url); audio.preload = 'auto';
-        audio.onended = function () { res(true); };
-        audio.onerror = function () { res(false); };
-        audio.play().catch(function () { res(false); });
-      } catch (e) { res(false); }
+        audio.onended = fin; audio.onerror = fin;
+        var p = audio.play();
+        if (p && p.catch) p.catch(fin);
+        var wd = setInterval(function () {
+          try {
+            if (audio && isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration - 0.15) { clearInterval(wd); fin(); }
+          } catch (e) {}
+        }, 250);
+        setTimeout(function () { clearInterval(wd); fin(); }, 25000);
+      } catch (e) { fin(); }
     });
   }
   function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
