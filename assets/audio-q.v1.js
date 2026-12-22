@@ -39,24 +39,12 @@
     });
   }
   function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
-  function sha1(s) {
-    if (!(window.crypto && crypto.subtle)) return Promise.resolve('');
-    var buf = new TextEncoder().encode(s);
-    return crypto.subtle.digest('SHA-1', buf).then(function (d) {
-      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 12);
-    });
-  }
   function readQuestion(card, btn) {
     if (!AVAIL) return;
     if (playing) { stop(); btn.classList.remove('playing'); return; }
     var i = card.getAttribute('data-aqi'); if (!i) return;
     playing = true; btn.classList.add('playing');
-    var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
-    var chain = play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3');
-    opts.forEach(function (t) {
-      chain = chain.then(function () { return sha1(t).then(function (h) { return h ? play(BASE + 'opt/' + h + '.mp3') : null; }); });
-    });
-    chain.then(function () { playing = false; btn.classList.remove('playing'); });
+    play(BASE + 'qa/' + SLUG + '/q' + i + '.mp3').then(function () { playing = false; btn.classList.remove('playing'); });
   }
   function speakAnswer(card) {
     if (!on) return;
