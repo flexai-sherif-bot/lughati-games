@@ -169,6 +169,14 @@
       b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
       var sc = scopeOf(card);
+      var opts = sc.querySelectorAll('.sg-opt');
+      for (var q = 0; q < opts.length; q += 1) {
+        if (opts[q].getAttribute('data-aqo') === '1') continue;
+        opts[q].setAttribute('data-aqo', '1');
+        (function (el) {
+          el.addEventListener('click', function () { speakAnswer(card); }, true);
+        })(opts[q]);
+      }
       if (sc && sc.setAttribute && sc.getAttribute('data-aqopt') !== '1') {
         sc.setAttribute('data-aqopt', '1');
         sc.addEventListener('click', function (ev) {
