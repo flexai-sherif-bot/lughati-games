@@ -32,6 +32,13 @@
     for (var i = 0; i < L.length; i += 1) { if (norm(L[i] && L[i].q) === t) return i + 1; }
     return 0;
   }
+  function scopeOf(card) { return card.closest('.file-card') || card.parentElement || document; }
+  function optsOf(card) {
+    var sc = scopeOf(card);
+    var list = sc.querySelectorAll('.sg-options .sg-opt');
+    if (!list.length) list = sc.querySelectorAll('.sg-opt');
+    return Array.prototype.slice.call(list);
+  }
   var player = null, unlocked = false;
   function ensurePlayer() {
     if (player) return player;
@@ -99,7 +106,7 @@
     if (playing) { stop(); if (curBtn) curBtn.classList.remove('playing'); return; }
     var i = card.getAttribute('data-aqi'); if (!i) return;
     btn.classList.add('playing');
-    var opts = Array.prototype.slice.call(card.querySelectorAll('.sg-opt')).map(function (o) { return norm(o.textContent); });
+    var opts = optsOf(card).map(function (o) { return norm(o.textContent); });
     loadMap().then(function (m) {
       var urls = [BASE + 'qa/' + SLUG + '/q' + i + '.mp3'];
       opts.forEach(function (t) { var h = m[t]; if (h) urls.push(BASE + 'opt/' + h + '.mp3'); });
@@ -128,10 +135,17 @@
       b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on || !AVAIL;
       b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
-      card.addEventListener('click', function (ev) {
-        var t = ev.target;
-        if (t && t.classList && t.classList.contains('sg-opt')) speakAnswer(card);
-      }, true);
+      var sc = scopeOf(card);
+      if (sc && sc.setAttribute && sc.getAttribute('data-aqopt') !== '1') {
+        sc.setAttribute('data-aqopt', '1');
+        sc.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (t && t.classList && t.classList.contains('sg-opt')) {
+            var c = sc.querySelector('.sg-qwrap[data-aqi]');
+            if (c) speakAnswer(c);
+          }
+        }, true);
+      }
     }
   }
   var tg = document.createElement('button');
