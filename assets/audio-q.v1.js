@@ -58,11 +58,11 @@
       else { p.pause(); p.muted = false; }
     } catch (e) {}
   }
-  var Q = [], qi = 0, wd = 0, curBtn = null;
+  var Q = [], qi = 0, wd = 0, curBtn = null, TM = 0;
   function nextClip() {
     try {
       if (qi >= Q.length) {
-        clearInterval(wd); playing = false;
+        clearInterval(wd); clearTimeout(TM); playing = false;
         if (curBtn) curBtn.classList.remove('playing');
         return;
       }
@@ -71,12 +71,16 @@
       (window.__aqlog = window.__aqlog || []).push(url);
       p.src = url;
       var pr = p.play();
-      if (pr && pr.catch) pr.catch(function () {});
+      if (pr && pr.catch) pr.catch(function (e) { (window.__aqerr = window.__aqerr || []).push(String(e)); });
+      clearTimeout(TM);
+      var wait = (isFinite(p.duration) && p.duration > 0) ? (p.duration * 1000 + 400) : 7000;
+      TM = setTimeout(nextClip, wait);
     } catch (e) {}
   }
   function startQueue(urls, btn) {
     ensurePlayer();
     Q = urls; qi = 0; playing = true; curBtn = btn;
+    window.__aqQ = urls.slice();
     clearInterval(wd);
     var p = ensurePlayer();
     p.onended = nextClip;
@@ -92,7 +96,7 @@
     }, 250);
     nextClip();
   }
-  function stop() { try { if (player) { player.pause(); } } catch (e) {} playing = false; }
+  function stop() { try { if (player) { player.pause(); } } catch (e) {} clearTimeout(TM); playing = false; }
   var MAP = null;
   function loadMap() {
     if (MAP) return Promise.resolve(MAP);
