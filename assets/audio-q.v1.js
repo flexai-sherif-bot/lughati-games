@@ -56,7 +56,7 @@
         var p = ensurePlayer();
         p.onended = fin; p.onerror = fin;
         p.muted = false;
-        p.src = url;
+        p.src = url; (window.__aqlog = window.__aqlog || []).push(url);
         var pr = p.play();
         if (pr && pr.catch) pr.catch(fin);
         var last = -1, still = 0;
