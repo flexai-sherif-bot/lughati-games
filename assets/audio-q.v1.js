@@ -7,7 +7,7 @@
   var on = false; try { on = localStorage.getItem(ONKEY) === '1'; } catch (e) {}
   var SLUG = location.pathname.split('/').filter(Boolean).pop() || '';
   var BASE = '/lughati-games/audio/';
-  var audio = null, playing = false, chainP = Promise.resolve();
+  var playing = false, chainP = Promise.resolve();
 
   var CSS = ''
     + '.aq-toggle{position:fixed;left:10px;bottom:14px;z-index:9992;display:inline-flex;align-items:center;gap:8px;'
@@ -28,29 +28,50 @@
     for (var i = 0; i < L.length; i += 1) { if (norm(L[i] && L[i].q) === t) return i + 1; }
     return 0;
   }
+  var player = null, unlocked = false;
+  function ensurePlayer() {
+    if (player) return player;
+    player = new Audio();
+    player.preload = 'auto';
+    player.setAttribute('playsinline', '');
+    return player;
+  }
+  function unlock() {
+    if (unlocked) return; unlocked = true;
+    try {
+      var p = ensurePlayer();
+      p.src = 'data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCA';
+      p.muted = true;
+      var q = p.play();
+      if (q && q.then) q.then(function () { p.pause(); p.muted = false; }).catch(function () { p.muted = false; });
+      else { p.pause(); p.muted = false; }
+    } catch (e) {}
+  }
   function play(url) {
     return new Promise(function (res) {
       var done = false;
-      function fin() { if (done) return; done = true; res(true); }
+      function fin() { if (done) return; done = true; clearInterval(wd); clearTimeout(to); res(true); }
+      var wd = 0, to = 0;
       try {
-        audio = new Audio(url); audio.preload = 'auto';
-        audio.onended = fin; audio.onerror = fin;
-        var p = audio.play();
-        if (p && p.catch) p.catch(fin);
+        var p = ensurePlayer();
+        p.onended = fin; p.onerror = fin;
+        p.muted = false;
+        p.src = url;
+        var pr = p.play();
+        if (pr && pr.catch) pr.catch(fin);
         var last = -1, still = 0;
-        var wd = setInterval(function () {
+        wd = setInterval(function () {
           try {
-            if (!audio) { clearInterval(wd); fin(); return; }
-            var ct = audio.currentTime || 0;
-            if (isFinite(audio.duration) && audio.duration > 0 && ct >= audio.duration - 0.15) { clearInterval(wd); fin(); return; }
-            if (ct === last) { still++; if (still >= 6 && (audio.paused || audio.ended)) { clearInterval(wd); fin(); } } else { still = 0; last = ct; }
+            var ct = p.currentTime || 0;
+            if (isFinite(p.duration) && p.duration > 0 && ct >= p.duration - 0.15) { fin(); return; }
+            if (ct === last) { still++; if (still >= 8) { fin(); } } else { still = 0; last = ct; }
           } catch (e) {}
         }, 250);
-        setTimeout(function () { clearInterval(wd); fin(); }, 25000);
+        to = setTimeout(fin, 30000);
       } catch (e) { fin(); }
     });
   }
-  function stop() { try { if (audio) { audio.pause(); audio.currentTime = 0; } } catch (e) {} playing = false; }
+  function stop() { try { if (player) { player.pause(); } } catch (e) {} playing = false; }
   var MAP = null;
   function loadMap() {
     if (MAP) return Promise.resolve(MAP);
@@ -92,7 +113,7 @@
       var b = document.createElement('button');
       b.className = 'aq-spk'; b.type = 'button'; b.innerHTML = '🔊';
       b.setAttribute('aria-label', 'اقرأ السؤال والأجوبة'); b.hidden = !on || !AVAIL;
-      b.onclick = function (ev) { ev.stopPropagation(); readQuestion(card, b); };
+      b.onclick = function (ev) { ev.stopPropagation(); unlock(); readQuestion(card, b); };
       card.appendChild(b);
       card.addEventListener('click', function (ev) {
         var t = ev.target;
@@ -105,6 +126,7 @@
   tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
   tg.setAttribute('aria-label', 'تشغيل أو إيقاف صوت الأسئلة');
   tg.onclick = function () {
+    unlock();
     on = !on; try { localStorage.setItem(ONKEY, on ? '1' : '0'); } catch (e) {}
     tg.className = 'aq-toggle' + (on ? '' : ' off');
     tg.innerHTML = on ? '🔊 الصوت يعمل' : '🔇 الصوت متوقف';
