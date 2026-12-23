@@ -120,7 +120,7 @@
     loadMap().then(function (m) {
       return Promise.all(list.map(function (o) { return hashOf(m, o.textContent); })).then(function (hs) {
         var added = 0;
-        hs.forEach(function (h) { if (h) { Q.push(BASE + 'opt/' + h + '.mp3'); added += 1; } });
+        hs.forEach(function (h) { if (h) { Q.push(BASE + 'opt/' + String(h).replace(/\.mp3$/i, '') + '.mp3'); added += 1; } });
         if (!added) { finish(); return; }
         nextClip();
       });
