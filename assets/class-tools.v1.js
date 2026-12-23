@@ -5,7 +5,7 @@
   if (window.__CLASS_TOOLS__) return; window.__CLASS_TOOLS__ = true;
 
   var CLASSES = window.LUGHATI_CLASSES || {};
-  var DEL = 'lughati.ct.del.v1.', CLASSK = 'lughati.ct.class.v1', TRACK = 'lughati.ct.track.v1.';
+  var DEL = 'lughati.ct.del.v1.', CLASSK = 'lughati.ct.class.v1', TRACK = 'lughati.ct.track.v1.', WHEEL = 'lughati.ct.wheel.v1.';
   var PAL = ['#ffd84d', '#ff8a1f', '#5bc0ff', '#ff5d8f', '#4ade80', '#a78bfa', '#22d3ee', '#fb923c'];
   var cur = '', names = [], rot = 0, spinning = false, last = -1;
 
@@ -40,10 +40,24 @@
     setTrack(id, today(), t);
     renderChips(); if (openView) renderTable(openView);
   }
-  function loadNames() {
+  function allNames() {
     if (!cur || !CLASSES[cur]) return [];
     var del = delOf(cur);
     return CLASSES[cur].names.filter(function (n) { return del.indexOf(n) === -1; });
+  }
+  function wheelOf(id) { var v = ls(WHEEL + id); return Array.isArray(v) ? v : []; }
+  function setWheel(id, v) { ls(WHEEL + id, v); }
+  function loadNames() {
+    var all = allNames(), w = wheelOf(cur);
+    return all.filter(function (n) { return w.indexOf(n) !== -1; });
+  }
+  function addToWheel(nm) {
+    var w = wheelOf(cur); if (w.indexOf(nm) === -1) { w.push(nm); setWheel(cur, w); }
+    refresh(); resEl.textContent = '✅ اتضاف للعجلة: ' + nm + ' (' + wheelOf(cur).length + ' في العجلة)';
+  }
+  function removeFromWheel(nm) {
+    var w = wheelOf(cur).filter(function (x) { return x !== nm; }); setWheel(cur, w);
+    refresh(); resEl.textContent = '↩ خرج من العجلة: ' + nm;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -68,6 +82,15 @@
     '.ct-mini.hwon{background:#16a34a;color:#fff}',
     '.ct-mini.abs{background:#fb923c;color:#3b1a00}',
     '.ct-mini.x{background:#ff5d8f;color:#fff;border-radius:50%;width:28px;height:28px;padding:0}',
+    '.ct-mini.pres{background:#22c55e;color:#052e16}',
+    '.ct-mini.add{background:#ffd84d;color:#0a1f55}',
+    '#ctRoster{background:#04123a;border:2px solid rgba(255,216,77,.35);border-radius:16px;padding:10px;margin-top:12px}',
+    '#ctRoster h3{margin:2px 0 8px;font-size:17px;color:#ffe9a8}',
+    '.ct-rrow{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:6px 2px;font-weight:900;font-size:16px;cursor:grab}',
+    '.ct-rrow.in{opacity:.55}',
+    '.ct-rlist{max-height:280px;overflow:auto}',
+    '.ct-drop{border:3px dashed rgba(255,216,77,.6);border-radius:16px;padding:10px;text-align:center;color:#ffe9a8;font-weight:900;margin-top:8px}',
+    '.ct-drop.hot{background:rgba(255,216,77,.15)}',
     '#ctTableHost{background:#04123a;border:2px solid rgba(255,216,77,.35);border-radius:16px;padding:10px}',
     '#ctTable{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px;background:#04123a}',
     '#ctTable th,#ctTable td{border:1px solid rgba(255,255,255,.25);padding:7px 9px;text-align:center}',
@@ -102,7 +125,9 @@
       '<button class="ct-btn" id="ctClose" type="button">✕ إغلاق</button>' +
     '</div>' +
     '<div class="ct-stage"><svg id="ctSvg" viewBox="0 0 300 300"></svg><div id="ctRes"></div></div>' +
+    '<div class="ct-drop" id="ctDrop">اسحب اسمًا من قائمة الفصل وأفلته هنا، أو اضغط «أضف» جنب الاسم</div>' +
     '<div class="ct-chips" id="ctChips"></div>' +
+    '<div id="ctRoster"></div>' +
     '<div id="ctTableHost"></div>';
   document.body.appendChild(wrap);
 
@@ -113,7 +138,8 @@
 
   var svg = wrap.querySelector('#ctSvg'), resEl = wrap.querySelector('#ctRes'),
       chipsEl = wrap.querySelector('#ctChips'), sel = wrap.querySelector('#ctClass'),
-      host = wrap.querySelector('#ctTableHost');
+      host = wrap.querySelector('#ctTableHost'), rosterEl = wrap.querySelector('#ctRoster'),
+      dropEl = wrap.querySelector('#ctDrop');
 
   var CX = 150, CY = 150, R = 140;
   function pt(d, r) { var a = d * Math.PI / 180; return (CX + r * Math.cos(a)).toFixed(2) + ' ' + (CY + r * Math.sin(a)).toFixed(2); }
@@ -144,22 +170,41 @@
       return '<span class="ct-chip"><b>' + esc(n) + '</b>' +
         '<button class="ct-mini" data-n="' + esc(n) + '" data-a="p" title="مشاركة +1">＋' + (r.p ? ' ' + r.p : '') + '</button>' +
         '<button class="ct-mini hw' + (r.hw ? ' hwon' : '') + '" data-n="' + esc(n) + '" data-a="hw" title="واجب">' + (r.hw ? 'واجب ✓' : 'واجب') + '</button>' +
+        '<button class="ct-mini pres" data-n="' + esc(n) + '" data-a="att" title="حاضر">حاضر' + (r.att ? ' ' + r.att : '') + '</button>' +
         '<button class="ct-mini abs" data-n="' + esc(n) + '" data-a="abs" title="غياب">غياب' + (r.abs ? ' ' + r.abs : '') + '</button>' +
         '<button class="ct-mini x" data-n="' + esc(n) + '" data-a="del" title="حذف من العجلة">×</button></span>';
     }).join('');
   }
   function rowsOf() {
-    return names.map(function (n) {
+    return allNames().map(function (n) {
       var r = rec(cur, n);
-      return { n: n, p: r.p || 0, hw: r.hw ? 1 : 0, abs: r.abs || 0, tot: (r.p || 0) + (r.hw ? 1 : 0) };
+      return { n: n, p: r.p || 0, hw: r.hw ? 1 : 0, abs: r.abs || 0, att: r.att || 0, tot: (r.p || 0) + (r.hw ? 1 : 0) };
     });
+  }
+  function renderRoster() {
+    if (!cur) { rosterEl.innerHTML = ''; return; }
+    var all = allNames(), w = wheelOf(cur);
+    var rows = all.map(function (n) {
+      var inW = w.indexOf(n) !== -1;
+      return '<div class="ct-rrow' + (inW ? ' in' : '') + '" draggable="true" data-n="' + esc(n) + '">' +
+        '<span>' + esc(n) + (inW ? ' ✓' : '') + '</span>' +
+        '<span><button class="ct-mini add" data-n="' + esc(n) + '" data-a="add" type="button">' + (inW ? 'في العجلة' : 'أضف للعجلة') + '</button></span></div>';
+    }).join('');
+    rosterEl.innerHTML = '<h3>قائمة الفصل (' + all.length + ') — اسحب الاسم أو اضغط «أضف للعجلة»</h3>' +
+      '<div class="ct-bar" style="justify-content:flex-start;margin-bottom:6px">' +
+      '<button class="ct-btn" id="ctAddAll" type="button">أضف الكل للعجلة</button>' +
+      '<button class="ct-btn" id="ctClearWheel" type="button">تفريغ العجلة</button></div>' +
+      '<div class="ct-rlist">' + rows + '</div>';
+    var ab = rosterEl.querySelector('#ctAddAll'), cb = rosterEl.querySelector('#ctClearWheel');
+    if (ab) ab.onclick = function () { setWheel(cur, all.slice()); refresh(); resEl.textContent = '✅ كل الأسماء في العجلة: ' + all.length; };
+    if (cb) cb.onclick = function () { setWheel(cur, []); refresh(); resEl.textContent = 'العجلة فاضية'; };
   }
   function renderTable(target) {
     var rows = rowsOf(), tot = { p: 0, hw: 0, abs: 0, t: 0 };
-    var body = '<table id="ctTable"><thead><tr><th>#</th><th>الاسم</th><th>المشاركات</th><th>الواجب</th><th>الغياب</th><th>المجموع</th></tr></thead><tbody>';
+    var body = '<table id="ctTable"><thead><tr><th>#</th><th>الاسم</th><th>المشاركات</th><th>الواجب</th><th>حضور</th><th>غياب</th><th>المجموع</th></tr></thead><tbody>';
     rows.forEach(function (r, i) {
       tot.p += r.p; tot.hw += r.hw; tot.abs += r.abs; tot.t += r.tot;
-      body += '<tr><td>' + (i + 1) + '</td><td style="text-align:right">' + esc(r.n) + '</td><td>' + r.p + '</td><td>' + (r.hw ? 'تم' : 'لم يتم') + '</td><td>' + r.abs + '</td><td><b>' + r.tot + '</b></td></tr>';
+      body += '<tr><td>' + (i + 1) + '</td><td style="text-align:right">' + esc(r.n) + '</td><td>' + r.p + '</td><td>' + (r.hw ? 'تم' : 'لم يتم') + '</td><td>' + (r.att || 0) + '</td><td>' + r.abs + '</td><td><b>' + r.tot + '</b></td></tr>';
     });
     body += '</tbody></table>';
     if (target === 'sup') {
@@ -213,7 +258,7 @@
 
   function refresh() {
     names = loadNames(); last = -1;
-    drawWheel(); renderChips();
+    drawWheel(); renderChips(); renderRoster();
     if (host.innerHTML) renderTable('main');
   }
   function spin() {
@@ -253,18 +298,32 @@
     renderTable('main'); host.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   wrap.querySelector('#ctRestore').onclick = function () {
-    if (!cur) return; setDel(cur, []); refresh();
-    resEl.textContent = '↺ رجعت كل الأسماء: ' + names.length;
+    if (!cur) return; setDel(cur, []); setWheel(cur, allNames().slice()); refresh();
+    resEl.textContent = '↺ رجعت كل الأسماء للعجلة: ' + names.length;
   };
   chipsEl.addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-n]'); if (!b || !cur) return;
     var nm = b.getAttribute('data-n'), a = b.getAttribute('data-a');
-    if (a === 'del') {
-      var d = delOf(cur); if (d.indexOf(nm) === -1) d.push(nm); setDel(cur, d);
-      refresh(); resEl.textContent = '🗑 اتشال: ' + nm; return;
-    }
+    if (a === 'del') { removeFromWheel(nm); return; }
+    if (a === 'add') { addToWheel(nm); return; }
     if (a === 'hw') bump(cur, nm, 'hw', 0);
+    else if (a === 'att') { bump(cur, nm, 'att', 1); resEl.textContent = '✅ حاضر: ' + nm; }
+    else if (a === 'abs') { bump(cur, nm, 'abs', 1); resEl.textContent = '⚠ غياب: ' + nm; }
     else bump(cur, nm, a, 1);
+  });
+  var dragName = '';
+  rosterEl.addEventListener('dragstart', function (ev) {
+    var row = ev.target.closest('.ct-rrow'); if (!row) return;
+    dragName = row.getAttribute('data-n');
+    try { ev.dataTransfer.setData('text/plain', dragName); ev.dataTransfer.effectAllowed = 'copy'; } catch (e) {}
+  });
+  dropEl.addEventListener('dragover', function (ev) { ev.preventDefault(); dropEl.classList.add('hot'); });
+  dropEl.addEventListener('dragleave', function () { dropEl.classList.remove('hot'); });
+  dropEl.addEventListener('drop', function (ev) {
+    ev.preventDefault(); dropEl.classList.remove('hot');
+    var nm = ''; try { nm = ev.dataTransfer.getData('text/plain'); } catch (e) {}
+    nm = nm || dragName;
+    if (nm && cur) addToWheel(nm);
   });
   sup.addEventListener('click', function (ev) {
     if (ev.target === sup) sup.classList.remove('on');
