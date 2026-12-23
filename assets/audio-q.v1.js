@@ -109,9 +109,12 @@
     } catch (e) { return Promise.resolve(''); }
   }
   function hashOf(m, txt) {
-    var k = norm(txt), h = m[k];
+    var k = norm(txt), raw = String(txt || '').trim(), h = m[k];
     if (h) return Promise.resolve(h);
-    return sha1hex(k).then(function (d) { return (d && m[d]) || ''; });
+    return sha1hex(raw).then(function (d1) {
+      if (d1 && m[d1]) return m[d1];
+      return sha1hex(k).then(function (d2) { return (d2 && m[d2]) || ''; });
+    });
   }
   function buildOpts(card, list) {
     loadMap().then(function (m) {
