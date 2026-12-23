@@ -6,7 +6,7 @@
   var KEY = 'lughati:points';
   var last = { name: '', at: 0 };
 
-  function push(name) {
+  function push(name, classId) {
     name = String(name || '').replace(/\s+/g, ' ').trim();
     if (!name || name.length < 2) return;
     var now = Date.now();
@@ -14,7 +14,7 @@
     last = { name: name, at: now };
     var list = [];
     try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
-    list.push({ name: name, kind: 'participation', ts: now });
+    list.push({ name: name, classId: classId || '', kind: 'participation', ts: now });
     if (list.length > 400) list = list.slice(-400);
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
   }

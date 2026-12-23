@@ -222,22 +222,30 @@
     var list = [];
     try { list = JSON.parse(localStorage.getItem(QUEUE) || '[]'); } catch (e) { list = []; }
     if (!list.length || S.consumed >= list.length) return;
-    var roster = S.rosters[S.active];
     var today = weekStart(new Date()).key === S.week ? new Date().getDay() : -1;
-    var added = 0;
+    var added = 0, prev = S.active, ids = Object.keys(S.rosters);
     for (var i = S.consumed; i < list.length; i++) {
       var it = list[i] || {};
-      if (it.classId && it.classId !== S.active) continue;
-      var target = null, nn = norm(it.name);
-      roster.students.forEach(function (s) { if (!target && norm(s) === nn) target = s; });
-      if (!target) roster.students.forEach(function (s) {
-        if (!target && (norm(s).indexOf(nn) === 0 || nn.indexOf(norm(s)) === 0)) target = s;
-      });
+      var nn = norm(it.name);
+      if (!nn) continue;
+      var hitCls = null, target = null;
+      for (var q = 0; q < ids.length && !target; q++) {
+        var id = ids[q];
+        if (it.classId && it.classId !== id) continue;
+        var st = (S.rosters[id] && S.rosters[id].students) || [];
+        for (var j = 0; j < st.length; j++) { if (norm(st[j]) === nn) { target = st[j]; hitCls = id; break; } }
+        if (!target) for (var j2 = 0; j2 < st.length; j2++) {
+          var sn = norm(st[j2]);
+          if (sn.indexOf(nn) === 0 || nn.indexOf(sn) === 0) { target = st[j2]; hitCls = id; break; }
+        }
+      }
       if (!target) continue;
       var day = (it.day != null && it.day >= 0 && it.day < 5) ? it.day : (today >= 0 && today < 5 ? today : 0);
+      S.active = hitCls;
       cell(target, day).p = 1;
       added++;
     }
+    S.active = prev;
     S.consumed = list.length;
     save();
     if (added) render();

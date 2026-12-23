@@ -276,7 +276,7 @@
       spinning = false;
       resEl.innerHTML = '★ ' + esc(names[i]) + ' <small style="font-size:.6em;opacity:.75">(رقم ' + (i+1) + ')</small>';
       if (window.IMLA_SND) window.IMLA_SND.praise();
-      if (window.LGPoints && window.LGPoints.award) { try { window.LGPoints.award(names[i]); } catch (e) {} }
+      if (window.LGPoints && window.LGPoints.award) { try { window.LGPoints.award(names[i], cur); } catch (e) {} }
     }, 3700);
   }
 
