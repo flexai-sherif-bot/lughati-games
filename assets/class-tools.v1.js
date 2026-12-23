@@ -311,6 +311,10 @@
     else if (a === 'abs') { bump(cur, nm, 'abs', 1); resEl.textContent = '⚠ غياب: ' + nm; }
     else bump(cur, nm, a, 1);
   });
+  rosterEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-a="add"]'); if (!b || !cur) return;
+    addToWheel(b.getAttribute('data-n'));
+  });
   var dragName = '';
   rosterEl.addEventListener('dragstart', function (ev) {
     var row = ev.target.closest('.ct-rrow'); if (!row) return;
