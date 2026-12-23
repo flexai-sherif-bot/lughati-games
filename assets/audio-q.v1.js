@@ -101,12 +101,26 @@
     }
     buildOpts(card, list);
   }
+  function sha1hex(s) {
+    try {
+      return crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 12);
+      });
+    } catch (e) { return Promise.resolve(''); }
+  }
+  function hashOf(m, txt) {
+    var k = norm(txt), h = m[k];
+    if (h) return Promise.resolve(h);
+    return sha1hex(k).then(function (d) { return (d && m[d]) || ''; });
+  }
   function buildOpts(card, list) {
     loadMap().then(function (m) {
-      var added = 0;
-      list.forEach(function (o) { var h = m[norm(o.textContent)]; if (h) { Q.push(BASE + 'opt/' + h + '.mp3'); added += 1; } });
-      if (!added) { finish(); return; }
-      nextClip();
+      return Promise.all(list.map(function (o) { return hashOf(m, o.textContent); })).then(function (hs) {
+        var added = 0;
+        hs.forEach(function (h) { if (h) { Q.push(BASE + 'opt/' + h + '.mp3'); added += 1; } });
+        if (!added) { finish(); return; }
+        nextClip();
+      });
     });
   }
   function startQueue(urls, btn) {
