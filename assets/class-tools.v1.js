@@ -276,7 +276,12 @@
       spinning = false;
       resEl.innerHTML = '★ ' + esc(names[i]) + ' <small style="font-size:.6em;opacity:.75">(رقم ' + (i+1) + ')</small>';
       if (window.IMLA_SND) window.IMLA_SND.praise();
-      if (window.LGPoints && window.LGPoints.award) { try { window.LGPoints.award(names[i], cur); } catch (e) {} }
+      try {
+        var q = JSON.parse(localStorage.getItem('lughati:points') || '[]');
+        q.push({ name: names[i], classId: cur, kind: 'participation', ts: Date.now() });
+        if (q.length > 400) q = q.slice(-400);
+        localStorage.setItem('lughati:points', JSON.stringify(q));
+      } catch (e) {}
     }, 3700);
   }
 
