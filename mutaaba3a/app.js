@@ -229,14 +229,16 @@
       var nn = norm(it.name);
       if (!nn) continue;
       var hitCls = null, target = null;
-      for (var q = 0; q < ids.length && !target; q++) {
-        var id = ids[q];
-        if (it.classId && it.classId !== id) continue;
-        var st = (S.rosters[id] && S.rosters[id].students) || [];
-        for (var j = 0; j < st.length; j++) { if (norm(st[j]) === nn) { target = st[j]; hitCls = id; break; } }
-        if (!target) for (var j2 = 0; j2 < st.length; j2++) {
-          var sn = norm(st[j2]);
-          if (sn.indexOf(nn) === 0 || nn.indexOf(sn) === 0) { target = st[j2]; hitCls = id; break; }
+      var pool = ids.filter(function (id) { return !it.classId || it.classId === id; });
+      for (var q = 0; q < pool.length && !target; q++) {
+        var st = (S.rosters[pool[q]] && S.rosters[pool[q]].students) || [];
+        for (var j = 0; j < st.length; j++) { if (norm(st[j]) === nn) { target = st[j]; hitCls = pool[q]; break; } }
+      }
+      for (var q2 = 0; q2 < pool.length && !target; q2++) {
+        var st2 = (S.rosters[pool[q2]] && S.rosters[pool[q2]].students) || [];
+        for (var j2 = 0; j2 < st2.length; j2++) {
+          var sn = norm(st2[j2]);
+          if (sn.indexOf(nn) === 0 || nn.indexOf(sn) === 0) { target = st2[j2]; hitCls = pool[q2]; break; }
         }
       }
       if (!target) continue;
