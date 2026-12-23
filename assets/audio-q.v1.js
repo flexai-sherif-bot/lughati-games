@@ -30,7 +30,9 @@
   function srcList() { return (window.LESSON_SRC && window.LESSON_SRC.questions) || []; }
   function idxOf(text) {
     var L = srcList(), t = norm(text);
-    for (var i = 0; i < L.length; i += 1) { if (norm(L[i] && L[i].q) === t) return i + 1; }
+    for (var i = 0; i < L.length; i += 1) {
+      if (norm(L[i] && L[i].q) === t) return (L[i] && L[i].__i) || (i + 1);
+    }
     return 0;
   }
   function liveIdx(card) {
