@@ -54,6 +54,14 @@ background:#12224a;color:#eaf1ff;font-family:inherit;font-size:14px}
 #less .item{display:block;width:100%;text-align:right;margin:6px 0;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#12224a;color:#eaf1ff;font-family:inherit;font-size:13px;line-height:1.7}
 #less .item small{display:block;opacity:.6;font-size:11px;direction:ltr}
 #pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#mir{position:fixed;inset:0;z-index:20;background:#050d20;display:none;overflow:auto}
+#mir.on{display:block}
+#mir img{width:100%;display:block;touch-action:manipulation}
+#mir .bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:21}
+#mir .bar button{border:0;border-radius:14px;padding:12px 18px;font-family:inherit;font-weight:900;font-size:15px;
+background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3px 0 #8a6200}
+#mir .zoom{position:fixed;top:12px;left:12px;z-index:21;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;
+font-weight:900;background:#183259;color:#eaf1ff}
 #pf .b{font-size:16px;padding:16px 6px}
 body.plat #jump,body.plat .grid4,body.plat #d-stu{display:none!important}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0d1d36;border:1px solid var(--gold);color:var(--gold);
@@ -135,6 +143,9 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   </div>
 </div>
 
+<div id="mir"><img id="mir-img" alt="شاشة الكمبيوتر"><button class="zoom" id="mir-zoom">تكبير</button>
+  <div class="bar"><button id="mir-panel">التحكم</button></div></div>
+
 <div id="toast"></div>
 
 <script src="/lughati-games/remote/bus.js?v=1"></script>
@@ -165,6 +176,8 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
       },
       onMsg: function(m){
         if (m.k==='state' && m.s) { state = m.s; render(); }
+        else if (m.k==='frame' && m.d) { showFrame(m.d); }
+        else if (m.k==='frameoff') { hideFrame(); }
         else if (m.k==='ack') { afterAck(m); }
       }
     });
@@ -226,6 +239,28 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
       el.onclick = function(){ send({c:'tap', id:b.id}); };
       ex.appendChild(el);
     });
+  }
+
+  var mirOn = false;
+  function showFrame(dataUrl){
+    var box = $('mir');
+    if (!mirOn) { box.classList.add('on'); mirOn = true; }
+    var img = $('mir-img');
+    if (img.getAttribute('src') !== dataUrl) img.setAttribute('src', dataUrl);
+  }
+  function hideFrame(){
+    if (!mirOn) return;
+    mirOn = false;
+    $('mir').classList.remove('on');
+  }
+  function sendTap(ev){
+    var img = $('mir-img');
+    var box = img.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    var x = (ev.clientX - box.left) / box.width;
+    var y = (ev.clientY - box.top) / box.height;
+    if (x < 0 || y < 0 || x > 1 || y > 1) return;
+    send({c:'tap', x: Math.round(x*1000)/1000, y: Math.round(y*1000)/1000});
   }
 
   function afterAck(m){
@@ -298,6 +333,16 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   };
   $('lsearch').addEventListener('input', function(){ drawLessons(this.value); });
   $('d-less').addEventListener('toggle', function(){ if (this.open && !lessons) loadLessons(); });
+
+  $('mir-img').addEventListener('click', sendTap);
+  $('mir-panel').onclick = function(){ hideFrame(); };
+  var zoomed = false;
+  $('mir-zoom').onclick = function(){
+    zoomed = !zoomed;
+    var img = $('mir-img');
+    img.style.width = zoomed ? '200%' : '100%';
+    this.textContent = zoomed ? 'تصغير' : 'تكبير';
+  };
 
   if (/^[A-Z0-9]{4,8}$/.test(code)) connect();
 })();

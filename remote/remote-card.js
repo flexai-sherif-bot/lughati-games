@@ -148,6 +148,7 @@
                 { t: '➡ التالي', c: 'next' },
                 { t: '⬅ السابق', c: 'prev' },
                 { t: '🏠 الرئيسية', c: 'home' },
+                { t: '📱 بث الشاشة', c: 'mirror' },
                 { t: '⛶ ملء الشاشة', c: 'full' },
                 { t: '🔒 اقفل الجلسة', c: 'lock' }
             ],
@@ -209,6 +210,19 @@
         location.href = SCREEN + '#c=' + R.code + '&g=' + clean;
     }
 
+    function startMirror() {
+        if (!window.LRMirror) { R.note = 'البث مش محمّل — حدّث الصفحة'; renderCard(); return; }
+        window.LRMirror.start(function (m) { send(m); }, function (st) {
+            if (st === 'on') { R.note = 'الشاشة بتتبعت على الموبايل — سيب التاب ده مفتوح'; }
+            else if (st === 'denied') { R.note = 'المتصفح رفض مشاركة الشاشة — دوّس تاني واختار الشاشة أو التاب'; }
+            else if (st === 'unsupported') { R.note = 'المتصفح ده مش بيدعم مشاركة الشاشة — استخدم Chrome أو Edge'; }
+            else if (st === 'failed') { R.note = 'مشاركة الشاشة فشلت — جرّب تاني'; }
+            else if (st === 'off') { R.note = 'البث وقف'; }
+            renderCard();
+            setTimeout(function () { if (R.note) { R.note = ''; renderCard(); } }, 6000);
+        });
+    }
+
     function toggleFull() {
         if (document.fullscreenElement) { document.exitFullscreen(); return; }
         if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
@@ -240,6 +254,8 @@
         case 'tab': switchPane(msg.t); break;
         case 'lesson':
         case 'game': openGame(msg.slug); break;
+        case 'mirror': startMirror(); break;
+        case 'tap': if (window.LRMirror) window.LRMirror.applyTap(msg.x, msg.y); break;
         case 'full': toggleFull(); break;
         case 'lock': lockSession(); break;
         default: break;

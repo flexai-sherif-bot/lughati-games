@@ -48,11 +48,13 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
   <button class="mbtn" id="b-audio">الصَّوْت 🔊</button>
   <button class="mbtn" id="b-reveal">الْحَلّ 💡</button>
   <button class="mbtn alt" id="b-back">اللَّوْحَة ⬅</button>
+  <button class="mbtn alt" id="b-mirror">📱 الموبايل</button>
   <button class="mbtn alt" id="b-full">⛶</button>
 </div>
 <div id="wrap"><iframe id="stage" src="about:blank" allow="autoplay; fullscreen"></iframe></div>
 
 <script src="/lughati-games/remote/bus.js?v=1"></script>
+<script src="/lughati-games/remote/mirror.js?v=20261224a"></script>
 <script>
 (function(){
   var qs = new URLSearchParams(location.hash.replace(/^#/,''));
@@ -86,6 +88,8 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     },
     onMsg: function(m){
       if (m.k==='cmd') {
+        if (m.c==='tap') { if (window.LRMirror) window.LRMirror.applyTap(m.x, m.y); return; }
+        if (m.c==='mirror') { startMirror(); return; }
         if (m.c==='lesson' && m.slug) { loadLesson(m.slug); return; }
         toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t, i:m.i, sec:m.sec});
       }
@@ -157,6 +161,18 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
   document.getElementById('b-audio').onclick = function(){ toFrame({__lr:'cmd',c:'audio'}); };
   document.getElementById('b-reveal').onclick = function(){ toFrame({__lr:'cmd',c:'reveal'}); };
   document.getElementById('b-back').onclick = function(){ toFrame({__lr:'cmd',c:'back'}); };
+  function startMirror(){
+    if (!window.LRMirror) return;
+    window.LRMirror.start(function(m){ bus.send(m); }, function(st){
+      var b = document.getElementById('b-mirror');
+      if (!b) return;
+      if (st==='on') { b.textContent = '📱 بيبعت ✓'; setStatus('on', 'الشاشة بتتبعت على الموبايل'); }
+      else if (st==='denied') { b.textContent = '📱 الموبايل'; setStatus('', 'المتصفح رفض مشاركة الشاشة — جرّب تاني'); }
+      else if (st==='unsupported') { b.textContent = '📱 الموبايل'; setStatus('', 'المتصفح مش بيدعم مشاركة الشاشة'); }
+      else { b.textContent = '📱 الموبايل'; }
+    });
+  }
+  document.getElementById('b-mirror').onclick = function(){ startMirror(); };
   document.getElementById('b-full').onclick = function(){
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen();
