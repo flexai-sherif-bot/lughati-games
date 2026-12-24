@@ -100,6 +100,16 @@
         window.scrollBy(0, amount);
     };
 
+    function scrollable(node) {
+        var view = node.ownerDocument && node.ownerDocument.defaultView;
+        if (!view) return false;
+        var style = null;
+        try { style = view.getComputedStyle(node); } catch (e) { return false; }
+        var oy = style ? style.overflowY : '';
+        if (oy !== 'auto' && oy !== 'scroll' && oy !== 'overlay') return false;
+        return node.scrollHeight > node.clientHeight + 4;
+    }
+
     function scrollDeep(doc, x, y, dy, depth) {
         if (!doc || depth > 4) return false;
         var el = null;
@@ -107,7 +117,7 @@
         if (!el) return false;
         var node = el;
         while (node && node !== doc.body && node !== doc.documentElement) {
-            if (node.scrollHeight > node.clientHeight + 4) { node.scrollTop += dy; return true; }
+            if (scrollable(node)) { node.scrollTop += dy; return true; }
             node = node.parentNode;
         }
         if (el.tagName === 'IFRAME') {
