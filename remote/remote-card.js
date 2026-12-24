@@ -157,8 +157,13 @@
         };
     }
 
+    var lastReconnect = 0;
     function publish(force) {
-        if (!R.on || !(R.clients || []).length || R.overlay) return;
+        if (!R.on || R.overlay) return;
+        if (!(R.clients || []).length) {
+            if (Date.now() - lastReconnect > 8000) { lastReconnect = Date.now(); connect(); }
+            return;
+        }
         var payload = { k: 'state', s: stateNow() };
         var text = JSON.stringify(payload.s);
         if (!force && text === R.lastSent) return;
