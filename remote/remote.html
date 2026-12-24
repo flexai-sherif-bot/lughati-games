@@ -53,6 +53,9 @@ background:#12224a;color:#eaf1ff;font-family:inherit;font-size:14px}
 #less{margin-top:8px;max-height:46vh;overflow:auto}
 #less .item{display:block;width:100%;text-align:right;margin:6px 0;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#12224a;color:#eaf1ff;font-family:inherit;font-size:13px;line-height:1.7}
 #less .item small{display:block;opacity:.6;font-size:11px;direction:ltr}
+#pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#pf .b{font-size:16px;padding:16px 6px}
+body.plat #jump,body.plat .grid4,body.plat #d-stu{display:none!important}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0d1d36;border:1px solid var(--gold);color:var(--gold);
 padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 #toast.on{opacity:1}
@@ -80,6 +83,8 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     <div id="qt" class="empty">مستني الشاشة…</div>
     <div id="pg"></div>
   </div>
+
+  <div id="pf"></div>
 
   <div id="tabs" class="grid3" style="margin-bottom:10px"></div>
 
@@ -173,6 +178,17 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
 
   function render(){
     var s = state;
+    var plat = s.mode === 'platform';
+    document.body.classList.toggle('plat', plat);
+    var pf = $('pf'); pf.innerHTML = '';
+    if (plat) {
+      (s.panel||[]).forEach(function(b){
+        var el = document.createElement('button');
+        el.className = 'b s'; el.textContent = b.t;
+        el.onclick = function(){ send({c:b.c, n:b.n, slug:b.slug}); };
+        pf.appendChild(el);
+      });
+    }
     $('qt').textContent = s.q || (s.title ? 'اللوحة: ' + s.title : 'مستني الشاشة…');
     $('qt').className = s.q ? '' : 'empty';
     var pg = [];
