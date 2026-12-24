@@ -143,6 +143,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   </div>
 </div>
 
+<button id="mir-again" class="hide" style="position:fixed;bottom:14px;left:14px;z-index:19;border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-weight:900;background:#2a4b86;color:#eaf1ff">صورة الشاشة</button>
 <div id="mir"><img id="mir-img" alt="شاشة الكمبيوتر"><button class="zoom" id="mir-zoom">تكبير</button>
   <div class="bar"><button id="mir-panel">التحكم</button></div></div>
 
@@ -241,9 +242,10 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     });
   }
 
-  var mirOn = false;
+  var mirOn = false, mirPaused = false;
   function showFrame(dataUrl){
     var box = $('mir');
+    if (mirPaused) { var again = $('mir-again'); if (again) again.classList.remove('hide'); return; }
     if (!mirOn) { box.classList.add('on'); mirOn = true; }
     var img = $('mir-img');
     if (img.getAttribute('src') !== dataUrl) { img.setAttribute('src', dataUrl); resetPending(); }
@@ -366,7 +368,8 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     ev.preventDefault();
     scrollToComputer(ev.deltaY);
   }, {passive:false});
-  $('mir-panel').onclick = function(){ hideFrame(); };
+  $('mir-panel').onclick = function(){ mirPaused = true; hideFrame(); $('mir-again').classList.remove('hide'); };
+  $('mir-again').onclick = function(){ mirPaused = false; this.classList.add('hide'); };
   var zoomed = false;
   $('mir-zoom').onclick = function(){
     zoomed = !zoomed;
