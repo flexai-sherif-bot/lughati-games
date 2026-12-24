@@ -115,6 +115,7 @@
         var list = R.clients || [];
         if (!list.length) return false;
         obj.from = R.me;
+        obj.id = Math.random().toString(36).slice(2, 10);
         var text = JSON.stringify(obj);
         var sent = false;
         for (var i = 0; i < list.length; i += 1) {
@@ -244,8 +245,19 @@
         ack('lock', 'locked');
     }
 
+    var seen = {};
+    function isDup(msg) {
+        if (!msg.id) return false;
+        if (seen[msg.id]) return true;
+        seen[msg.id] = 1;
+        var keys = Object.keys(seen);
+        if (keys.length > 60) { for (var i = 0; i < 30; i += 1) delete seen[keys[i]]; }
+        return false;
+    }
+
     function onMessage(msg) {
         if (!msg) return;
+        if (isDup(msg)) return;
         if (msg.k === 'hi') { publish(true); return; }
         if (msg.k === 'lock') { lockSession(); return; }
         if (msg.k !== 'cmd') return;

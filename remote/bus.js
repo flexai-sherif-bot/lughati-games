@@ -89,6 +89,7 @@
       send: function (obj) {
         if (!clients.length) return false;
         obj.from = me;
+        if (!obj.id) obj.id = Math.random().toString(36).slice(2, 10);
         var text = JSON.stringify(obj);
         var sent = false;
         for (var i = 0; i < clients.length; i += 1) {

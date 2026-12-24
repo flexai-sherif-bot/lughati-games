@@ -53,7 +53,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
 </div>
 <div id="wrap"><iframe id="stage" src="about:blank" allow="autoplay; fullscreen"></iframe></div>
 
-<script src="/lughati-games/remote/bus.js?v=2"></script>
+<script src="/lughati-games/remote/bus.js?v=3"></script>
 <script src="/lughati-games/remote/mirror.js?v=20261224a"></script>
 <script>
 (function(){
@@ -81,6 +81,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     st.innerHTML = text;
   }
 
+  var seenIds = {};
   var bus = LRBus({
     code: code,
     onStatus: function(s){
@@ -91,6 +92,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
       else if (s==='offline') setStatus('','مفيش اتصال — الشاشة شغالة لوحدها');
     },
     onMsg: function(m){
+      if (m && m.id) { if (seenIds[m.id]) return; seenIds[m.id] = 1; }
       if (m.k==='cmd') {
         if (m.c==='tap') { if (window.LRMirror) window.LRMirror.applyTap(m.x, m.y); return; }
         if (m.c==='scroll' && m.dy != null) { if (window.LRMirror) window.LRMirror.applyScroll(m.dy, m.x, m.y); return; }
