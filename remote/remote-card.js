@@ -217,6 +217,9 @@
     }
 
     function startMirror() {
+        if (window.self !== window.top) { try { window.parent.postMessage({ __lr: 'mirror' }, '*'); } catch (e) { /* لا شيء */ } return; }
+        location.href = '/lughati-games/remote/screen.html#g=home&m=1';
+        return;
         if (!window.LRMirror) { R.note = 'البث مش محمّل — حدّث الصفحة'; renderCard(); return; }
         window.LRMirror.start(function (m) { send(m); }, function (st) {
             if (st === 'on') { R.note = 'الشاشة بتتبعت على الموبايل — الكود: ' + R.code + ' — سيب التاب ده مفتوح'; }

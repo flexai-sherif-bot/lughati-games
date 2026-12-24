@@ -54,9 +54,10 @@ background:#12224a;color:#eaf1ff;font-family:inherit;font-size:14px}
 #less .item{display:block;width:100%;text-align:right;margin:6px 0;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#12224a;color:#eaf1ff;font-family:inherit;font-size:13px;line-height:1.7}
 #less .item small{display:block;opacity:.6;font-size:11px;direction:ltr}
 #pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-#mir{position:fixed;inset:0;z-index:20;background:#050d20;display:none;overflow:hidden;touch-action:none}
+#mir{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow:hidden;touch-action:none}
 #mir.on{display:block}
-#mir img{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-drag:none}
+#mir img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;max-width:none;
+touch-action:none;user-select:none;-webkit-user-drag:none}
 #mir .bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:21}
 #mir .bar button{border:0;border-radius:14px;padding:12px 18px;font-family:inherit;font-weight:900;font-size:15px;
 background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3px 0 #8a6200}
@@ -144,7 +145,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
 </div>
 
 <button id="mir-again" class="hide" style="position:fixed;bottom:14px;left:14px;z-index:19;border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-weight:900;background:#2a4b86;color:#eaf1ff">صورة الشاشة</button>
-<div id="mir"><img id="mir-img" alt="شاشة الكمبيوتر"><button class="zoom" id="mir-zoom">تكبير</button>
+<div id="mir"><img id="mir-img" alt="شاشة الكمبيوتر"><button class="zoom" id="mir-zoom">ملء</button>
   <div class="bar"><button id="mir-panel">التحكم</button></div></div>
 
 <div id="toast"></div>
@@ -178,7 +179,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
       },
       onMsg: function(m){
         if (m.k==='state' && m.s) { state = m.s; render(); }
-        else if (m.k==='frame' && m.d) { showFrame(m.d); }
+        else if (m.k==='frame' && m.d) { showFrame(m.d, m.w, m.h); }
         else if (m.k==='frameoff') { hideFrame(); }
         else if (m.k==='ack') { afterAck(m); }
       }
@@ -243,13 +244,26 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     });
   }
 
-  var mirOn = false, mirPaused = false;
-  function showFrame(dataUrl){
+  var mirOn = false, mirPaused = false, mirW = 760, mirH = 428, mirMode = 'cover';
+  function fitMir(){
+    var img = $('mir-img'); if (!img) return;
+    var W = window.innerWidth, H = window.innerHeight, ar = (mirW || 760) / (mirH || 428);
+    var w, h;
+    if (mirMode === 'cover') { h = H; w = h * ar; if (w < W) { w = W; h = w / ar; } }
+    else if (mirMode === 'zoom') { w = W * 1.6; h = w / ar; if (h < H * 1.6) { h = H * 1.6; w = h * ar; } }
+    else { w = W; h = w / ar; if (h > H) { h = H; w = h * ar; } }
+    img.style.width = Math.round(w) + 'px';
+    img.style.height = Math.round(h) + 'px';
+    img.style.transform = 'translate(-50%,-50%) translateY(' + (-pendingY) + 'px)';
+  }
+  function showFrame(dataUrl, fw, fh){
     var box = $('mir');
     if (mirPaused) { var again = $('mir-again'); if (again) again.classList.remove('hide'); return; }
     if (!mirOn) { box.classList.add('on'); mirOn = true; }
+    if (fw && fh) { mirW = fw; mirH = fh; }
     var img = $('mir-img');
     if (img.getAttribute('src') !== dataUrl) { img.setAttribute('src', dataUrl); resetPending(); }
+    fitMir();
   }
   function hideFrame(){
     if (!mirOn) return;
@@ -260,7 +274,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   var lastNX = 0.5, lastNY = 0.5;
   function scrollToComputer(dy, force){
     pendingY += dy;
-    $('mir-img').style.transform = 'translateY(' + (-pendingY) + 'px)';
+    fitMir();
     var now = Date.now();
     if (!force && now - scrollAt < 90) return;
     if (!pendingY) return;
@@ -270,7 +284,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   }
   function resetPending(){
     pendingY = 0;
-    $('mir-img').style.transform = '';
+    fitMir();
   }
   function sendTap(ev){
     if (dragMoved) { dragMoved = false; return; }
@@ -376,13 +390,13 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   }, {passive:false});
   $('mir-panel').onclick = function(){ mirPaused = true; hideFrame(); $('mir-again').classList.remove('hide'); };
   $('mir-again').onclick = function(){ mirPaused = false; this.classList.add('hide'); };
-  var zoomed = false;
   $('mir-zoom').onclick = function(){
-    zoomed = !zoomed;
-    var img = $('mir-img');
-    img.style.width = zoomed ? '200%' : '100%';
-    this.textContent = zoomed ? 'تصغير' : 'تكبير';
+    mirMode = mirMode === 'cover' ? 'fit' : mirMode === 'fit' ? 'zoom' : 'cover';
+    this.textContent = mirMode === 'cover' ? 'ملء' : mirMode === 'fit' ? 'كامل' : 'تكبير';
+    fitMir();
   };
+  window.addEventListener('resize', fitMir);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitMir, 300); });
 
   if (/^[A-Z0-9]{4,8}$/.test(code)) connect();
 })();
