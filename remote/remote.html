@@ -167,6 +167,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     $('entry').classList.add('hide');
     $('app').classList.remove('hide');
     $('code2').textContent = code;
+    try { localStorage.setItem('lg.remote.code', code); } catch (e) {}
     bus = LRBus({
       code: code,
       onStatus: function(s){
