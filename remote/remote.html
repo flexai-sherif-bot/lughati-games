@@ -259,7 +259,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   function showFrame(dataUrl, fw, fh){
     var box = $('mir');
     if (mirPaused) { var again = $('mir-again'); if (again) again.classList.remove('hide'); return; }
-    if (!mirOn) { box.classList.add('on'); mirOn = true; }
+    if (!mirOn) { box.classList.add('on'); mirOn = true; try { if (window.LRApp && LRApp.landscape) LRApp.landscape(); } catch (e) {} }
     if (fw && fh) { mirW = fw; mirH = fh; }
     var img = $('mir-img');
     if (img.getAttribute('src') !== dataUrl) { img.setAttribute('src', dataUrl); resetPending(); }
@@ -268,6 +268,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   function hideFrame(){
     if (!mirOn) return;
     mirOn = false;
+    try { if (window.LRApp && LRApp.auto) LRApp.auto(); } catch (e) {}
     $('mir').classList.remove('on');
   }
   var dragMoved = false, touchY = 0, pendingY = 0, scrollAt = 0;
