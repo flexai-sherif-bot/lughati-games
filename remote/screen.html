@@ -89,6 +89,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     onMsg: function(m){
       if (m.k==='cmd') {
         if (m.c==='tap') { if (window.LRMirror) window.LRMirror.applyTap(m.x, m.y); return; }
+        if (m.c==='scroll' && m.dy != null) { if (window.LRMirror) window.LRMirror.applyScroll(m.dy); return; }
         if (m.c==='mirror') { startMirror(); return; }
         if (m.c==='lesson' && m.slug) { loadLesson(m.slug); return; }
         toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t, i:m.i, sec:m.sec});

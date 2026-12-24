@@ -246,7 +246,10 @@
         if (msg.k !== 'cmd') return;
 
         switch (msg.c) {
-        case 'scroll': scrollScreens(msg.n || 1); break;
+        case 'scroll':
+            if (msg.dy != null && window.LRMirror) window.LRMirror.applyScroll(msg.dy);
+            else scrollScreens(msg.n || 1);
+            break;
         case 'next': stepCard(1); break;
         case 'prev': stepCard(-1); break;
         case 'back': if (window.history.length > 1) window.history.back(); else window.scrollTo(0, 0); break;

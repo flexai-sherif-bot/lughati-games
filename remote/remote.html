@@ -246,14 +246,29 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     var box = $('mir');
     if (!mirOn) { box.classList.add('on'); mirOn = true; }
     var img = $('mir-img');
-    if (img.getAttribute('src') !== dataUrl) img.setAttribute('src', dataUrl);
+    if (img.getAttribute('src') !== dataUrl) { img.setAttribute('src', dataUrl); resetPending(); }
   }
   function hideFrame(){
     if (!mirOn) return;
     mirOn = false;
     $('mir').classList.remove('on');
   }
+  var dragMoved = false, touchY = 0, pendingY = 0, scrollAt = 0;
+  function scrollToComputer(dy){
+    pendingY += dy;
+    $('mir-img').style.transform = 'translateY(' + (-pendingY) + 'px)';
+    var now = Date.now();
+    if (now - scrollAt < 90) return;
+    scrollAt = now;
+    send({c:'scroll', dy: Math.round(pendingY)});
+    pendingY = 0;
+  }
+  function resetPending(){
+    pendingY = 0;
+    $('mir-img').style.transform = '';
+  }
   function sendTap(ev){
+    if (dragMoved) { dragMoved = false; return; }
     var img = $('mir-img');
     var box = img.getBoundingClientRect();
     if (!box.width || !box.height) return;
@@ -335,6 +350,22 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   $('d-less').addEventListener('toggle', function(){ if (this.open && !lessons) loadLessons(); });
 
   $('mir-img').addEventListener('click', sendTap);
+  $('mir').addEventListener('touchstart', function(ev){
+    if (!ev.touches.length) return;
+    touchY = ev.touches[0].clientY; dragMoved = false;
+  }, {passive:true});
+  $('mir').addEventListener('touchmove', function(ev){
+    if (!ev.touches.length) return;
+    var y = ev.touches[0].clientY;
+    var dy = touchY - y;
+    if (Math.abs(dy) > 6) { dragMoved = true; ev.preventDefault(); }
+    if (dragMoved) { scrollToComputer(dy); touchY = y; }
+  }, {passive:false});
+  $('mir').addEventListener('touchend', function(){ setTimeout(function(){ dragMoved = false; }, 60); });
+  $('mir').addEventListener('wheel', function(ev){
+    ev.preventDefault();
+    scrollToComputer(ev.deltaY);
+  }, {passive:false});
   $('mir-panel').onclick = function(){ hideFrame(); };
   var zoomed = false;
   $('mir-zoom').onclick = function(){

@@ -90,6 +90,13 @@
     M.running_ = function () { return M.running; };
 
     /* دوسة من الموبايل: بنحوّل النسبة لمكانها على شاشة الكمبيوتر وندوس هناك */
+    M.applyScroll = function (dy) {
+        M.activeUntil = Date.now() + 3500;
+        var amount = Number(dy) || 0;
+        if (!amount) return;
+        window.scrollBy(0, amount);
+    };
+
     M.applyTap = function (nx, ny) {
         M.activeUntil = Date.now() + 3500;
         var x = Math.max(0, Math.min(1, Number(nx))) * window.innerWidth;
