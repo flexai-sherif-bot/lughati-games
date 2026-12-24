@@ -213,7 +213,7 @@
     function startMirror() {
         if (!window.LRMirror) { R.note = 'البث مش محمّل — حدّث الصفحة'; renderCard(); return; }
         window.LRMirror.start(function (m) { send(m); }, function (st) {
-            if (st === 'on') { R.note = 'الشاشة بتتبعت على الموبايل — سيب التاب ده مفتوح'; }
+            if (st === 'on') { R.note = 'الشاشة بتتبعت على الموبايل — الكود: ' + R.code + ' — سيب التاب ده مفتوح'; }
             else if (st === 'denied') { R.note = 'المتصفح رفض مشاركة الشاشة — دوّس تاني واختار الشاشة أو التاب'; }
             else if (st === 'unsupported') { R.note = 'المتصفح ده مش بيدعم مشاركة الشاشة — استخدم Chrome أو Edge'; }
             else if (st === 'failed') { R.note = 'مشاركة الشاشة فشلت — جرّب تاني'; }
@@ -247,7 +247,7 @@
 
         switch (msg.c) {
         case 'scroll':
-            if (msg.dy != null && window.LRMirror) window.LRMirror.applyScroll(msg.dy);
+            if (msg.dy != null && window.LRMirror) window.LRMirror.applyScroll(msg.dy, msg.x, msg.y);
             else scrollScreens(msg.n || 1);
             break;
         case 'next': stepCard(1); break;
@@ -423,6 +423,15 @@
             if (ev.target && ev.target.closest && ev.target.closest('.tabbtn')) {
                 R.lastSent = '';
                 setTimeout(function () { publish(true); }, 300);
+            }
+        });
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === STORE_CODE && e.newValue && e.newValue !== R.code) {
+                R.code = String(e.newValue).toUpperCase();
+                R.lastSent = '';
+                if (R.on) connect();
+                renderCard();
             }
         });
 

@@ -90,12 +90,41 @@
     M.running_ = function () { return M.running; };
 
     /* دوسة من الموبايل: بنحوّل النسبة لمكانها على شاشة الكمبيوتر وندوس هناك */
-    M.applyScroll = function (dy) {
+    M.applyScroll = function (dy, nx, ny) {
         M.activeUntil = Date.now() + 3500;
         var amount = Number(dy) || 0;
         if (!amount) return;
+        var px = (nx == null ? 0.5 : Number(nx)) * window.innerWidth;
+        var py = (ny == null ? 0.5 : Number(ny)) * window.innerHeight;
+        if (scrollDeep(document, px, py, amount, 0)) return;
         window.scrollBy(0, amount);
     };
+
+    function scrollDeep(doc, x, y, dy, depth) {
+        if (!doc || depth > 4) return false;
+        var el = null;
+        try { el = doc.elementFromPoint(x, y); } catch (e) { el = null; }
+        if (!el) return false;
+        var node = el;
+        while (node && node !== doc.body && node !== doc.documentElement) {
+            if (node.scrollHeight > node.clientHeight + 4) { node.scrollTop += dy; return true; }
+            node = node.parentNode;
+        }
+        if (el.tagName === 'IFRAME') {
+            var box = el.getBoundingClientRect();
+            try {
+                var inner = el.contentDocument;
+                if (inner) {
+                    if (scrollDeep(inner, x - box.left, y - box.top, dy, depth + 1)) return true;
+                    var root = inner.scrollingElement || inner.documentElement;
+                    if (root) { root.scrollTop += dy; if (inner.body) inner.body.scrollTop += dy; return true; }
+                }
+            } catch (e) { /* لا شيء */ }
+        }
+        var self = doc.scrollingElement || doc.documentElement;
+        if (self && self.scrollHeight > self.clientHeight + 4) { self.scrollTop += dy; return true; }
+        return false;
+    }
 
     M.applyTap = function (nx, ny) {
         M.activeUntil = Date.now() + 3500;

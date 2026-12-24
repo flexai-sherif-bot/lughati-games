@@ -61,10 +61,14 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
   var game = qs.get('g') || 'g3-s2-u8-l1';
   var code = (qs.get('c') || '').toUpperCase();
   if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+    try { code = String(localStorage.getItem('lg.remote.code') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); } catch (e) { code = ''; }
+  }
+  if (!/^[A-Z0-9]{4,8}$/.test(code)) {
     var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; code='';
     for (var i=0;i<6;i++) code += A[Math.floor(Math.random()*A.length)];
-    location.hash = 'c='+code+'&g='+game;
   }
+  try { localStorage.setItem('lg.remote.code', code); } catch (e) {}
+  location.hash = 'c='+code+'&g='+game;
   document.getElementById('code').textContent = code;
 
   var frame = document.getElementById('stage');
@@ -89,7 +93,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     onMsg: function(m){
       if (m.k==='cmd') {
         if (m.c==='tap') { if (window.LRMirror) window.LRMirror.applyTap(m.x, m.y); return; }
-        if (m.c==='scroll' && m.dy != null) { if (window.LRMirror) window.LRMirror.applyScroll(m.dy); return; }
+        if (m.c==='scroll' && m.dy != null) { if (window.LRMirror) window.LRMirror.applyScroll(m.dy, m.x, m.y); return; }
         if (m.c==='mirror') { setStatus('wait', 'دوس على زرار الموبايل فوق عشان تبدأ البث'); return; }
         if (m.c==='lesson' && m.slug) { loadLesson(m.slug); return; }
         toFrame({__lr:'cmd', c:m.c, n:m.n, id:m.id, t:m.t, i:m.i, sec:m.sec});
@@ -167,7 +171,7 @@ background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3p
     window.LRMirror.start(function(m){ bus.send(m); }, function(st){
       var b = document.getElementById('b-mirror');
       if (!b) return;
-      if (st==='on') { b.textContent = '📱 بيبعت ✓'; setStatus('on', 'الشاشة بتتبعت على الموبايل'); }
+      if (st==='on') { b.textContent = '📱 بيبعت ✓'; setStatus('on', 'الشاشة بتتبعت على الموبايل — الكود: <b>' + code + '</b>'); }
       else if (st==='denied') { b.textContent = '📱 الموبايل'; setStatus('', 'المتصفح رفض مشاركة الشاشة — جرّب تاني'); }
       else if (st==='unsupported') { b.textContent = '📱 الموبايل'; setStatus('', 'المتصفح مش بيدعم مشاركة الشاشة'); }
       else { b.textContent = '📱 الموبايل'; }

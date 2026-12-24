@@ -54,9 +54,9 @@ background:#12224a;color:#eaf1ff;font-family:inherit;font-size:14px}
 #less .item{display:block;width:100%;text-align:right;margin:6px 0;padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#12224a;color:#eaf1ff;font-family:inherit;font-size:13px;line-height:1.7}
 #less .item small{display:block;opacity:.6;font-size:11px;direction:ltr}
 #pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-#mir{position:fixed;inset:0;z-index:20;background:#050d20;display:none;overflow:auto}
+#mir{position:fixed;inset:0;z-index:20;background:#050d20;display:none;overflow:hidden;touch-action:none}
 #mir.on{display:block}
-#mir img{width:100%;display:block;touch-action:manipulation}
+#mir img{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-drag:none}
 #mir .bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:21}
 #mir .bar button{border:0;border-radius:14px;padding:12px 18px;font-family:inherit;font-weight:900;font-size:15px;
 background:linear-gradient(180deg,#ffe27a,#f0b429);color:#3a2600;box-shadow:0 3px 0 #8a6200}
@@ -256,13 +256,15 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     $('mir').classList.remove('on');
   }
   var dragMoved = false, touchY = 0, pendingY = 0, scrollAt = 0;
-  function scrollToComputer(dy){
+  var lastNX = 0.5, lastNY = 0.5;
+  function scrollToComputer(dy, force){
     pendingY += dy;
     $('mir-img').style.transform = 'translateY(' + (-pendingY) + 'px)';
     var now = Date.now();
-    if (now - scrollAt < 90) return;
+    if (!force && now - scrollAt < 90) return;
+    if (!pendingY) return;
     scrollAt = now;
-    send({c:'scroll', dy: Math.round(pendingY)});
+    send({c:'scroll', dy: Math.round(pendingY), x: Math.round(lastNX*1000)/1000, y: Math.round(lastNY*1000)/1000});
     pendingY = 0;
   }
   function resetPending(){
@@ -355,6 +357,9 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
   $('mir').addEventListener('touchstart', function(ev){
     if (!ev.touches.length) return;
     touchY = ev.touches[0].clientY; dragMoved = false;
+    var r = $('mir-img').getBoundingClientRect();
+    lastNX = (ev.touches[0].clientX - r.left) / (r.width || 1);
+    lastNY = (ev.touches[0].clientY - r.top) / (r.height || 1);
   }, {passive:true});
   $('mir').addEventListener('touchmove', function(ev){
     if (!ev.touches.length) return;
@@ -363,7 +368,7 @@ padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:opacity
     if (Math.abs(dy) > 6) { dragMoved = true; ev.preventDefault(); }
     if (dragMoved) { scrollToComputer(dy); touchY = y; }
   }, {passive:false});
-  $('mir').addEventListener('touchend', function(){ setTimeout(function(){ dragMoved = false; }, 60); });
+  $('mir').addEventListener('touchend', function(){ scrollToComputer(0, true); setTimeout(function(){ dragMoved = false; }, 60); });
   $('mir').addEventListener('wheel', function(ev){
     ev.preventDefault();
     scrollToComputer(ev.deltaY);
