@@ -257,7 +257,11 @@
         case 'tab': switchPane(msg.t); break;
         case 'lesson':
         case 'game': openGame(msg.slug); break;
-        case 'mirror': startMirror(); break;
+        case 'mirror':
+            R.note = 'دوس على زرار «بث الشاشة للموبايل» على الكمبيوتر واختار الشاشة';
+            renderCard();
+            setTimeout(function () { R.note = ''; renderCard(); }, 6000);
+            break;
         case 'tap': if (window.LRMirror) window.LRMirror.applyTap(msg.x, msg.y); break;
         case 'full': toggleFull(); break;
         case 'lock': lockSession(); break;
@@ -292,6 +296,7 @@
                     '<button type="button" class="rmt-btn" data-rmt="new">كود جديد</button>' +
                     '<button type="button" class="rmt-btn alt" data-rmt="copy">انسخ الكود</button>' +
                     '<button type="button" class="rmt-btn ghost" data-rmt="toggle">' + (R.on ? 'إيقاف الريموت' : 'تشغيل الريموت') + '</button>' +
+                    '<button type="button" class="rmt-btn" data-rmt="mirror">بث الشاشة للموبايل</button>' +
                 '</div>' +
                 (R.note ? '<p class="rmt-note">' + esc(R.note) + '</p>' : '') +
             '</div>';
@@ -401,6 +406,7 @@
                     if (act === 'new') newCode();
                     else if (act === 'copy') copyCode();
                     else if (act === 'toggle') toggleOn();
+                    else if (act === 'mirror') startMirror();
                     return;
                 }
                 target = target.parentNode;
