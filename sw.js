@@ -1,4 +1,4 @@
-/* SW_VERSION 2026-12-22a — إضافة ٣٧ صفحة درس كانت ناقصة من المانيفست (كانت تفتح بـ٠ سؤال) */
+/* SW_VERSION 2026-12-26a — إضافة ٤ صور تهيئة خامس (ص١٨–٢١) للمانيفست — إضافة ٣٧ صفحة درس كانت ناقصة من المانيفست (كانت تفتح بـ٠ سؤال) */
 var MANIFEST = null, KEY = null;
 function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
 self.addEventListener('install', function () { self.skipWaiting(); });
